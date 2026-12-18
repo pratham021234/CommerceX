@@ -29,3 +29,9 @@ Enforce Clean / Hexagonal Architecture boundaries inside domain modules (`domain
 ## Consequences
 
 - Workspace lint rules and TypeScript project references will forbid importing Prisma, Fastify, React, or Redis inside `packages/domain`.
+
+## Related Architecture Documents
+
+- [Domain Architecture](../02-architecture/domain-architecture.md)
+- [Package Boundaries](../02-architecture/package-boundaries.md)
+- [Engineering Standards](../04-engineering-standards/engineering-standards.md)

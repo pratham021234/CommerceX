@@ -29,3 +29,9 @@ Use **Fastify** on Node.js LTS as the HTTP framework for `apps/api`, paired with
 ## Security & Operational Implications
 
 - Centralized Fastify `onRequest` / `preHandler` hooks enforce request IDs, CORS, rate limiting, cookie authentication, RBAC guards, and redacted error serialization uniformly.
+
+## Related Architecture Documents
+
+- [System Architecture](../02-architecture/system-architecture.md)
+- [API Architecture](../02-architecture/api-architecture.md)
+- [Observability Architecture](../02-architecture/observability-architecture.md)

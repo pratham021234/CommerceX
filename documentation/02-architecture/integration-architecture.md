@@ -111,3 +111,17 @@ sequenceDiagram
 - **Idempotent Job Handlers:** Every BullMQ job checks database state before mutating (e.g., "is `email_outbox` row still `PENDING`?", "is `order.status` still `PAYMENT_PENDING_RECONCILIATION`?", "was `webhook_event_id` already processed?"). Retried or duplicated jobs produce zero duplicate business actions.
 - **Dead-Letter / Failed Job Recovery:** Jobs exhausting max attempts transition to a persisted failed state (`dead_letter` / `FAILED_PERMANENTLY`), surface in Operations diagnostics and structured `error` logs, and support safe manual replay after root-cause remediation.
 - **Job Monitoring:** Expose queue depth, active/delayed/failed counts, and worker heartbeat status via internal Operations diagnostics and readiness checks.
+
+### Background Job & Transactional Outbox Flow
+
+```mermaid
+flowchart LR
+    UseCase["Application Use Case\n(Checkout / Catalog / Webhook)"] -->|"Single ACID TX"| PG[("PostgreSQL\nBusiness Tables + email_outbox")]
+    PG -->|"Post-Commit Dispatch"| Queue["BullMQ Queues (Redis)\n(email-outbox / reconciliation / expiry / search-reindex)"]
+    Queue -->|"Idempotent Worker"| Check{"Already Processed\nin PostgreSQL?"}
+    Check -->|"Yes"| Skip["No-Op Ack (Zero Duplicate Action)"]
+    Check -->|"No"| Adapter["Execute Port Adapter\n(MockEmail / MockPayment / SearchPort)"]
+    Adapter -->|"Success"| MarkDone["Update Outbox / State in PostgreSQL"]
+    Adapter -->|"Transient Error"| Retry["Exponential Backoff Retry"]
+    Retry -->|"Max Attempts Exhausted"| DLQ["Dead-Letter / Failed State + Alert Log"]
+```

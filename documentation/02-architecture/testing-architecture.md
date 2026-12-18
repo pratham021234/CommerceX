@@ -2,7 +2,7 @@
 
 This document defines the multi-layered testing strategy, test ownership, determinism rules, and mandatory high-value commerce failure/concurrency scenarios for CommerceX.
 
-> **Status Note:** No test runner or test files are installed/implemented in Step 0.2. Coverage percentages or benchmark results are intentionally omitted until real suites run.
+> **Status Note:** In Phase 0, only `scripts/check-env.test.mjs` (`node --test`, executed via `pnpm run env:test`) is implemented for local environment validation. Vitest, `fastify.inject()`, Playwright, and k6 remain planned for Phase 1+; coverage percentages or benchmark results are omitted until real application suites run.
 
 ---
 

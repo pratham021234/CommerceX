@@ -31,3 +31,9 @@ Adopt **Prisma ORM** inside `apps/api` infrastructure repositories, using explic
 ## Consequences
 
 - Status remains **Proposed** until Phase 1/2 validates Prisma interactive transactions and locking behavior under concurrent integration tests in `tests/integration/`.
+
+## Related Architecture Documents
+
+- [Data Architecture](../02-architecture/data-architecture.md)
+- [Package Boundaries](../02-architecture/package-boundaries.md)
+- [Implementation Traceability](../02-architecture/implementation-traceability.md)

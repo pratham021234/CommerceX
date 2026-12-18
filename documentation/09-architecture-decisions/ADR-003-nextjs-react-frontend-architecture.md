@@ -30,3 +30,9 @@ Use **Next.js (React + TypeScript)** with **CSS Modules / SCSS** for both `apps/
 ## Security & Operational Implications
 
 - Frontend applications must forward HTTP-only session cookies safely to `apps/api` and never embed database connections or secret API keys in client bundles.
+
+## Related Architecture Documents
+
+- [System Architecture](../02-architecture/system-architecture.md)
+- [Package Boundaries](../02-architecture/package-boundaries.md)
+- [Security Architecture](../02-architecture/security-architecture.md)

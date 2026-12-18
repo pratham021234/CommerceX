@@ -29,3 +29,9 @@ Develop CommerceX strictly as an **independent, locally runnable TypeScript comm
 ## Consequences
 
 - Every major architectural and product document must preserve the positioning notice that CommerceX is an independent project and not an official Salesforce product.
+
+## Related Architecture Documents
+
+- [CommerceX vs. SFCC Boundary](../03-sfcc-concepts/commercex-vs-sfcc.md)
+- [Product Vision](../01-product/product-vision.md)
+- [System Architecture](../02-architecture/system-architecture.md)

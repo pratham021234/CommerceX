@@ -31,3 +31,9 @@ Adopt a **modular monolith** architecture for the backend (`apps/api` + `package
 
 - Cross-module collaboration inside `apps/api` uses explicit application facades/ports.
 - Future extraction of high-volume or async capabilities (e.g., Search or Notifications) remains straightforward via existing `SearchPort` and outbox patterns.
+
+## Related Architecture Documents
+
+- [System Architecture](../02-architecture/system-architecture.md)
+- [Domain Architecture](../02-architecture/domain-architecture.md)
+- [Package Boundaries](../02-architecture/package-boundaries.md)

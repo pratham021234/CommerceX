@@ -55,3 +55,14 @@ When adding deep-dive notes under `documentation/03-sfcc-concepts/` (for example
 - Clearly separate **"Native SFCC Architecture (Reference Study)"** from **"CommerceX Independent Equivalent"** in distinct sections.
 - Cite CommerceX modules by their actual paths (`packages/domain`, `apps/api`, `apps/operations`).
 - Never label local code comments, schemas, or API routes as "SFCC-compatible" unless referring strictly to conceptual domain alignment.
+
+---
+
+## 5. Transferring CommerceX Concepts to a Native SFCC Environment
+
+Engineers using CommerceX to prepare for Salesforce B2C Commerce (SFCC) roles can transfer core domain and architectural skills directly without confusing the two stacks:
+
+- **Domain Modeling Transfer:** Understanding CommerceX's separation of master vs. variant SKUs, scheduled `PriceBook` resolution, `AvailableToSell` inventory accounting, promotion stackability/exclusions, and immutable order snapshots translates directly to SFCC Catalogs, Price Books, Inventory Lists, Campaigns/Promotions, and `Basket`/`Order` lifecycles.
+- **Separation of Concerns Transfer:** Clean boundaries between HTTP controllers, application use cases, domain rules, and provider ports (`PaymentProviderPort`, `ShippingProviderPort`, `TaxProviderPort`) mirror how well-architected SFRA cartridges separate controllers, models/helpers, and `hooks.json` service integrations (`dw.svc.*`).
+- **Operational & Security Transfer:** Designing least-privilege RBAC, audit logging, and server-authoritative pricing/checkout in `apps/operations` and `apps/api` prepares engineers to configure Business Manager permissions, protect storefront endpoints, and avoid client-trust pitfalls when working in genuine SFCC sandboxes later.
+- **Key Mental Boundary to Keep Clear:** When stepping into a real SFCC codebase, expect synchronous Rhino JS execution, cartridge-path precedence, ISML templates, XML object metadata, and `dw.*` Script APIs or SLAS/SCAPI—none of which exist in CommerceX.

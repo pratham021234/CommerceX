@@ -29,3 +29,9 @@ Enforce explicit **State Machines** (`OrderStateMachine`, `PaymentStateMachine`,
 ## Consequences
 
 - Status remains **Proposed** until checkout, timeout simulation, and reconciliation worker integration tests are implemented and verified.
+
+## Related Architecture Documents
+
+- [Domain Architecture](../02-architecture/domain-architecture.md)
+- [Integration Architecture](../02-architecture/integration-architecture.md)
+- [Commerce Invariants](../02-architecture/commerce-invariants.md)

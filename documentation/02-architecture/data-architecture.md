@@ -95,6 +95,30 @@ sequenceDiagram
   2. For each line item in the guest cart: validate SKU is `ACTIVE`, merge quantities into the customer cart capped by max line-item quantity and current `AvailableToSell`, and surface adjustment warnings if capped.
   3. Mark the guest cart status as `MERGED` and clear/rotate the guest cart cookie.
 
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Shopper
+    participant API as "apps/api (Auth + CartMergeUseCase)"
+    participant PG as "PostgreSQL (Carts + Catalogue + Inventory)"
+
+    Shopper->>API: POST /api/v1/storefront/auth/login (with guest_cart cookie)
+    API->>PG: Verify credentials & create sf_sid session
+    API->>PG: BEGIN TRANSACTION
+    API->>PG: Lock guest cart + active customer cart (FOR UPDATE)
+    loop For each guest cart line item
+        API->>PG: Check SKU status (ACTIVE) & AvailableToSell
+        alt SKU DISCONTINUED or out of stock
+            API-->>API: Skip/adjust item & record merge warning
+        else SKU ACTIVE
+            API->>PG: Upsert into customer cart (capped by maxQty & AvailableToSell)
+        end
+    end
+    API->>PG: UPDATE guest cart SET status = 'MERGED'
+    API->>PG: COMMIT
+    API-->>Shopper: 200 OK + Set-Cookie (sf_sid, cleared guest_cart) + merge warnings
+```
+
 ### E. Transactional Outbox for Side Effects
 
 - Order confirmation emails and search-index update triggers are written to `email_outbox` (or outbox tables) within the **same PostgreSQL transaction** as the order creation or catalog mutation, guaranteeing that committed database state is never lost if Redis/BullMQ is momentarily unavailable.

@@ -29,3 +29,9 @@ Adopt **Redis** for non-authoritative caching and rate limiting, paired with **B
 ## Consequences
 
 - Status remains **Proposed** until Redis outage fallback, cache invalidation, and BullMQ dead-letter recovery are verified in integration tests.
+
+## Related Architecture Documents
+
+- [Integration Architecture](../02-architecture/integration-architecture.md)
+- [Caching and Performance](../02-architecture/caching-and-performance.md)
+- [Local Development Environment](../05-infrastructure/local-development-environment.md)

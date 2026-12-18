@@ -67,6 +67,8 @@ CommerceX uses a **modular monolith** architecture structured inside a TypeScrip
   - [Domain Architecture](documentation/02-architecture/domain-architecture.md)
   - [Package Boundaries & Dependency Matrix](documentation/02-architecture/package-boundaries.md)
   - [Data Architecture](documentation/02-architecture/data-architecture.md)
+  - [Commerce Invariants](documentation/02-architecture/commerce-invariants.md)
+  - [Implementation Traceability Matrix](documentation/02-architecture/implementation-traceability.md)
   - [API Architecture](documentation/02-architecture/api-architecture.md)
   - [Integration & Background Processing](documentation/02-architecture/integration-architecture.md)
   - [Security Architecture](documentation/02-architecture/security-architecture.md)
@@ -74,6 +76,8 @@ CommerceX uses a **modular monolith** architecture structured inside a TypeScrip
   - [Testing Architecture](documentation/02-architecture/testing-architecture.md)
   - [Observability & Debugging](documentation/02-architecture/observability-architecture.md)
 - [SFCC vs. CommerceX Boundary](documentation/03-sfcc-concepts/commercex-vs-sfcc.md)
+- [Engineering Standards](documentation/04-engineering-standards/README.md) ([Git Workflow](documentation/04-engineering-standards/git-workflow.md), [GitHub Settings Guide](documentation/04-engineering-standards/github-repository-settings.md))
+- [Local Infrastructure & Phase 0 Completion](documentation/05-infrastructure/README.md) ([Phase 0 Summary](documentation/05-infrastructure/phase-0-foundation-completion.md))
 - [Architecture Decision Records (ADRs 001–012)](documentation/09-architecture-decisions/README.md)
 
 ---
@@ -160,14 +164,14 @@ CommerceX plans a multi-layered testing pyramid organized under `tests/`:
 
 ## Development Roadmap
 
-| Phase                                           | Focus                                                                                                                         | Status                              |
-| :---------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------- | :---------------------------------- |
-| **Phase 0 — Foundation, Architecture & CI**     | Repository structure, governance, standards, architecture, ADRs, pnpm, TS, ESLint, Prettier, Docker, env/secrets, CI pipeline | **In Progress (Step 0.7 Complete)** |
-| **Phase 1 — App Scaffolding & Database Schema** | App framework setup, Prisma schema/migrations, seed data, and runtime integration tests                                       | Planned                             |
-| **Phase 2 — Core Domain & API**                 | Catalog, pricing, promotions, inventory, cart, checkout, and REST API foundation                                              | Planned                             |
-| **Phase 3 — Storefront & Ops Console**          | Customer storefront and Business Manager-inspired Operations Console                                                          | Planned                             |
-| **Phase 4 — Providers, Orders & Security**      | Simulated payment/shipping/tax providers, order/return lifecycle, RBAC, and audit logging                                     | Planned                             |
-| **Phase 5 — Quality, Performance & CI/CD**      | Full test suites, security verification, performance benchmarks, and automated pipelines                                      | Planned                             |
+| Phase                                           | Focus                                                                                                                       | Status                          |
+| :---------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------- | :------------------------------ |
+| **Phase 0 — Foundation, Architecture & CI**     | Repository structure, governance, standards, architecture, ADRs, pnpm, TS, ESLint, Prettier, Docker, env/secrets, CI, audit | **Complete (Step 0.8 Audited)** |
+| **Phase 1 — App Scaffolding & Database Schema** | App framework setup, Prisma schema/migrations, seed data, and runtime integration tests                                     | Planned                         |
+| **Phase 2 — Core Domain & API**                 | Catalog, pricing, promotions, inventory, cart, checkout, and REST API foundation                                            | Planned                         |
+| **Phase 3 — Storefront & Ops Console**          | Customer storefront and Business Manager-inspired Operations Console                                                        | Planned                         |
+| **Phase 4 — Providers, Orders & Security**      | Simulated payment/shipping/tax providers, order/return lifecycle, RBAC, and audit logging                                   | Planned                         |
+| **Phase 5 — Quality, Performance & CI/CD**      | Full test suites, security verification, performance benchmarks, and automated pipelines                                    | Planned                         |
 
 ---
 
@@ -191,6 +195,7 @@ CommerceX/
 │   ├── 02-architecture/                 # System architecture, C4 diagrams, and data models
 │   ├── 03-sfcc-concepts/                # Accurate SFCC concept notes and local architectural mappings
 │   ├── 04-engineering-standards/        # Coding conventions, SOLID/OOP rules, Git & PR standards
+│   ├── 05-infrastructure/               # Local Docker, env/secrets guides, and Phase 0 completion summary
 │   ├── 05-quality-and-testing/          # Test strategy, coverage standards, and QA plans
 │   ├── 06-security/                     # Threat models, auth/RBAC design, and audit requirements
 │   ├── 07-performance/                  # Performance budgets, caching strategy, and load test plans
@@ -224,9 +229,9 @@ CommerceX/
 
 ## Current Project Status
 
-- **Phase:** Phase 0, Step 0.7 — Git Workflow, Pull Request Standards & CI Pipeline Complete.
-- **Implemented:** Repository foundation (Step 0.1), architecture & ADR documentation (Step 0.2), pnpm workspaces & strict TypeScript foundation (Step 0.3), ESLint & Prettier quality foundation (Step 0.4), local Docker Compose services for PostgreSQL (`postgres:16-alpine`) and Redis (`redis:7-alpine`) (Step 0.5), environment/secrets management with `scripts/check-env.mjs` (Step 0.6), and contributor Git workflow ([git-workflow.md](documentation/04-engineering-standards/git-workflow.md)), recommended GitHub settings ([github-repository-settings.md](documentation/04-engineering-standards/github-repository-settings.md)), enhanced PR template, `env:test`, `check` script, and GitHub Actions CI ([ci.yml](.github/workflows/ci.yml)) (Step 0.7).
-- **Not Yet Implemented:** Application framework installation (Next.js, React, Fastify), Prisma ORM & migrations, BullMQ workers, Redis application caching, functional storefront/console/API code, and deployment pipelines (note: GitHub branch protection rules must be enabled manually in repository settings).
+- **Phase:** Phase 0, Step 0.8 — Architecture Documentation & Technical Blueprint Audit Complete (**Phase 0 Complete**).
+- **Implemented:** Repository foundation (Step 0.1), architecture & ADR documentation (Step 0.2), pnpm workspaces & strict TypeScript foundation (Step 0.3), ESLint & Prettier quality foundation (Step 0.4), local Docker Compose services for PostgreSQL (`postgres:16-alpine`) and Redis (`redis:7-alpine`) (Step 0.5), environment/secrets management with `scripts/check-env.mjs` (Step 0.6), Git workflow, PR template, `env:test`, `check` script, and GitHub Actions CI (`ci.yml`) (Step 0.7), and audited blueprints with commerce invariants, traceability matrix, 12 Mermaid diagrams, and [Phase 0 Foundation Completion](documentation/05-infrastructure/phase-0-foundation-completion.md) (Step 0.8).
+- **Not Yet Implemented:** Application framework installation (Next.js, React, Fastify), Prisma ORM & migrations, BullMQ workers, Redis application caching, functional storefront/console/API code, and deployment pipelines (note: GitHub Actions CI has not yet executed on a hosted runner, and GitHub branch protection rules must be enabled manually).
 
 ---
 

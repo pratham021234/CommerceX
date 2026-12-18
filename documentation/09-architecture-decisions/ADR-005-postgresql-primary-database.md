@@ -31,3 +31,9 @@ Use **PostgreSQL** as the single authoritative relational database for all comme
 ## Security & Operational Implications
 
 - Only `apps/api` connects to PostgreSQL using parameterized queries and least-privilege credentials configured via environment variables.
+
+## Related Architecture Documents
+
+- [Data Architecture](../02-architecture/data-architecture.md)
+- [Commerce Invariants](../02-architecture/commerce-invariants.md)
+- [Local Development Environment](../05-infrastructure/local-development-environment.md)

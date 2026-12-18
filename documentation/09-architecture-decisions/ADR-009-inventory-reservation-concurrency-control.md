@@ -33,3 +33,9 @@ Model stock explicitly using `OnHand`, `Reserved`, and `SafetyStock` (`Available
 ## Consequences
 
 - Status remains **Proposed** until Phase 2 validates lock behavior, deadlock avoidance, and reservation expiry under concurrent `tests/integration/` and `tests/performance/` tests.
+
+## Related Architecture Documents
+
+- [Data Architecture](../02-architecture/data-architecture.md)
+- [Commerce Invariants](../02-architecture/commerce-invariants.md)
+- [Testing Architecture](../02-architecture/testing-architecture.md)

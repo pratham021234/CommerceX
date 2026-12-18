@@ -301,3 +301,56 @@ Each complex module follows a layered internal structure while keeping simple CR
 - **Must Not Own:** Business domain state of audited entities.
 - **Interacts With:** Authorization and all Operations-managed modules.
 - **Invariants:** Audit entries are append-only (no update/delete endpoints); every entry records `actorId`, `actorRole`, `action`, `resourceType`, `resourceId`, `requestId`, `timestamp`, and redacted before/after metadata.
+
+---
+
+## 4. Order Lifecycle & State Transitions
+
+Orders are governed by an explicit `OrderStateMachine` in `packages/domain`. Illegal transitions fail deterministically with `InvalidOrderTransitionError`, and payment timeouts transition to `PAYMENT_PENDING_RECONCILIATION` rather than auto-failing.
+
+```mermaid
+stateDiagram-v2
+    [*] --> PENDING_PAYMENT: Checkout TX creates order + reserves stock
+    PENDING_PAYMENT --> CONFIRMED: Payment captured
+    PENDING_PAYMENT --> PAYMENT_FAILED: Payment definitively declined (release stock)
+    PENDING_PAYMENT --> PAYMENT_PENDING_RECONCILIATION: Payment timeout / unknown outcome
+    PAYMENT_PENDING_RECONCILIATION --> CONFIRMED: Reconciliation confirms capture
+    PAYMENT_PENDING_RECONCILIATION --> PAYMENT_FAILED: Reconciliation confirms failure (release stock)
+    CONFIRMED --> PROCESSING: Fulfillment started
+    CONFIRMED --> CANCELLED: Operator/customer cancel before shipment (release/restock)
+    PROCESSING --> SHIPPED: Shipment dispatched
+    PROCESSING --> CANCELLED: Cancelled before dispatch (restock)
+    SHIPPED --> DELIVERED: Delivery confirmed
+    DELIVERED --> [*]: Eligible for ReturnRequest lifecycle
+    PAYMENT_FAILED --> [*]
+    CANCELLED --> [*]
+```
+
+---
+
+## 5. Cross-Module Application, Ports & Security/Consistency Matrix (Modules 1–20)
+
+Cross-module collaboration inside `apps/api` must invoke another module's **application use case or explicit port**—never query or mutate another module's internal database tables directly.
+
+|   #    | Module                   | Application / Use-Case Ownership                                     | Infrastructure Ports / Adapters                                                   | Key Security or Consistency Concern                                               |
+| :----: | :----------------------- | :------------------------------------------------------------------- | :-------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------- |
+| **1**  | Identity & Auth          | Register, login, logout, session rotation, password reset            | `AuthAccountRepository`, `SessionRepository`, `PasswordHasherPort`                | Argon2id hashing, HTTP-only cookies, generic auth errors, lockout counters        |
+| **2**  | Authorization            | Role assignment, endpoint permission evaluation                      | `RoleRepository`, `PermissionGuard`                                               | Default-deny RBAC; customer tokens strictly isolated from operations roles        |
+| **3**  | Customer                 | Profile CRUD, address book, wishlist management                      | `CustomerRepository`, `AddressRepository`, `WishlistRepository`                   | Ownership scoping (`customerId === session.customerId`) preventing BOLA/IDOR      |
+| **4**  | Catalogue                | Master/variant CRUD, SKU lifecycle (`DRAFT`/`ACTIVE`/`DISCONTINUED`) | `ProductRepository`, `SearchIndexTriggerPort`                                     | Prevent purchase/cart-add of discontinued SKUs; admin RBAC + audit                |
+| **5**  | Category & Merchandising | Category tree management, product assignments                        | `CategoryRepository`                                                              | Enforce acyclic parent-child tree; invalidate cached navigation on commit         |
+| **6**  | Search                   | Query execution, facet aggregation, projection indexing              | `SearchPort` (`PostgresSearchAdapter`)                                            | Exclude non-`ACTIVE` SKUs; graceful fallback without breaking checkout            |
+| **7**  | Pricing                  | Price book CRUD, deterministic active price resolution               | `PriceBookRepository`, `ClockPort`                                                | Integer minor-unit `Money` math; server-authoritative resolution only             |
+| **8**  | Promotions               | Coupon validation, discount evaluation, atomic redemption            | `PromotionRepository`, `CouponRepository`, `ClockPort`                            | Atomic redemption limit enforcement; non-negative totals; explainable rejection   |
+| **9**  | Inventory                | Stock adjustments, `AvailableToSell`, atomic reserve/release/expiry  | `InventoryRepository`, `InventoryLedgerRepository`                                | Ordered `SELECT ... FOR UPDATE` locking; `CHECK` constraints; TTL expiry job      |
+| **10** | Cart                     | Guest/customer cart CRUD, coupon apply, guest-to-customer merge      | `CartRepository`                                                                  | Durable PostgreSQL persistence; server-side revalidation on every read/write      |
+| **11** | Checkout                 | Checkout validation, idempotent submission, orchestration            | `IdempotencyRepository` + orchestrates Cart/Pricing/Inventory/Tax/Ship/Pay/Orders | Mandatory `Idempotency-Key`; request-hash verification; atomic reservation        |
+| **12** | Payment                  | Authorize/capture, status query, simulated refunds, webhook intake   | `PaymentProviderPort` (`MockPaymentAdapter`), `PaymentRepository`                 | Zero raw PAN/CVV storage; timeout -> `UNKNOWN`; HMAC webhook verification         |
+| **13** | Shipping                 | Method quoting, serviceability, simulated shipment records           | `ShippingProviderPort` (`MockShippingAdapter`), `ShipmentRepository`              | Outage aborts checkout (`503`) before inventory reservation                       |
+| **14** | Tax                      | Simulated line/shipping tax calculation                              | `TaxProviderPort` (`MockTaxAdapter`)                                              | Minor-unit deterministic rounding; explicitly demo-only (not certified tax)       |
+| **15** | Orders                   | Order creation snapshot, customer order lookup, status transitions   | `OrderRepository`, `OrderStateMachine`                                            | Immutable price snapshots; strict customer ownership checks; status history       |
+| **16** | Returns                  | RMA creation, operator approval, partial refund & restock trigger    | `ReturnRepository`, `ReturnStateMachine`                                          | Cumulative returned qty & refund amount capped at original order purchase         |
+| **17** | Content                  | Content slot CRUD, publishing schedules                              | `ContentRepository`, `ClockPort`                                                  | HTML/XSS sanitization; hide draft blocks from storefront endpoints                |
+| **18** | Reviews                  | Review submission, moderation, average rating aggregation            | `ReviewRepository`                                                                | Rating bounded `1..5`; hide unapproved reviews; one review per customer/product   |
+| **19** | Notifications            | Transactional outbox persistence, async delivery & retries           | `EmailOutboxRepository`, `EmailProviderPort` (`MockEmailAdapter`)                 | Transactional outbox durability; idempotent BullMQ worker; no token leaks in logs |
+| **20** | Audit & Operations       | Append-only audit recording, filtered audit/job diagnostics          | `AuditLogRepository`                                                              | Append-only storage (no updates/deletes); redact secrets/PII in diff metadata     |

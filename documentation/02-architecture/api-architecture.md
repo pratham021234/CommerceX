@@ -2,7 +2,7 @@
 
 This document defines the REST API design, versioning strategy, validation boundaries, error contracts, security controls, and representative endpoint groups exposed by `apps/api`.
 
-> **Scope Note:** No Fastify routes or OpenAPI runtime generators are implemented yet in Step 0.2.
+> **Scope Note:** No Fastify routes or OpenAPI runtime generators are implemented yet in Phase 0.
 
 ---
 
@@ -114,3 +114,22 @@ All `4xx` and `5xx` responses conform to one deterministic JSON envelope:
 
 - `GET /health/live`, `GET /health/ready`
 - `POST /webhooks/payments` (HMAC-verified simulated provider callback)
+
+---
+
+## 7. Request Lifecycle Through the API
+
+Every HTTP request entering `apps/api` follows a deterministic Fastify pipeline before reaching domain logic:
+
+```mermaid
+flowchart LR
+    Req["Incoming HTTP Request"] --> ReqId["1. Attach X-Request-Id & correlationId"]
+    ReqId --> Rate["2. Redis Rate Limiter"]
+    Rate --> Cors["3. CORS / CSRF Origin Check"]
+    Cors --> Auth["4. HTTP-Only Cookie Session Auth"]
+    Auth --> Authz["5. RBAC Guard (Ops) or Ownership Scope (Storefront)"]
+    Authz --> Zod["6. Zod Params/Query/Body Validation"]
+    Zod --> UseCase["7. Application Use Case & Domain Logic"]
+    UseCase --> Repo["8. PostgreSQL / Port Adapter"]
+    Repo --> Resp["9. Typed DTO Response or Standard Error Envelope + Pino Log"]
+```

@@ -29,5 +29,11 @@ Adopt **TypeScript (strict mode)** on Node.js LTS as the primary language across
 
 ## Consequences
 
-- `packages/config` will define shared strict `tsconfig` presets.
+- Root `tsconfig.base.json` defines the shared strict compiler baseline (`tsconfig` project references across `apps/*` and `packages/*`); `packages/config` handles future runtime config validation schemas.
 - All runtime boundary inputs must pair TypeScript types with Zod schemas in `packages/contracts`.
+
+## Related Architecture Documents
+
+- [System Architecture](../02-architecture/system-architecture.md)
+- [Package Boundaries](../02-architecture/package-boundaries.md)
+- [Engineering Standards](../04-engineering-standards/engineering-standards.md)

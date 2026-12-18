@@ -30,3 +30,9 @@ Define a `PaymentProviderPort` interface in `packages/domain` / `apps/api` appli
 
 - No real card charges ever occur; raw card numbers and CVVs are never accepted or persisted in PostgreSQL or logs.
 - All simulated webhook callbacks still exercise HMAC-SHA256 signature verification and replay protection.
+
+## Related Architecture Documents
+
+- [Integration Architecture](../02-architecture/integration-architecture.md)
+- [Security Architecture](../02-architecture/security-architecture.md)
+- [Commerce Invariants](../02-architecture/commerce-invariants.md)
