@@ -1,0 +1,23 @@
+{
+  "name": "@commercex/test-utils",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Development and test-only fixtures, factories, and deterministic stubs for CommerceX",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "devDependencies": {
+    "@commercex/contracts": "workspace:*",
+    "@commercex/domain": "workspace:*",
+    "@commercex/shared": "workspace:*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

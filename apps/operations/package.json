@@ -1,0 +1,15 @@
+{
+  "name": "@commercex/operations",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CommerceX internal Operations Console web application (inspired by commerce admin workflows, not SFCC Business Manager)",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@commercex/config": "workspace:*",
+    "@commercex/contracts": "workspace:*",
+    "@commercex/shared": "workspace:*"
+  }
+}

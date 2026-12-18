@@ -1,0 +1,15 @@
+{
+  "name": "@commercex/storefront",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CommerceX customer-facing B2C storefront web application",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@commercex/config": "workspace:*",
+    "@commercex/contracts": "workspace:*",
+    "@commercex/shared": "workspace:*"
+  }
+}

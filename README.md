@@ -80,12 +80,12 @@ CommerceX uses a **modular monolith** architecture structured inside a TypeScrip
 
 ## Proposed Technology Stack (Not Yet Implemented)
 
-> **Status Note:** No application dependencies, frameworks, or runtime services have been installed or configured in Phase 0 (Steps 0.1–0.2). The stack below reflects the architectural decisions documented in [ADRs 001–012](documentation/09-architecture-decisions/README.md).
+> **Status Note:** In Phase 0, Step 0.3, only the **pnpm workspace structure** and **strict TypeScript foundation** (`typescript` devDependency) have been initialized. Application frameworks (Next.js, React, Fastify, Prisma, Redis, BullMQ), runtime services, and business logic are **not** installed or implemented yet. The stack below reflects the architectural target documented in [ADRs 001–012](documentation/09-architecture-decisions/README.md).
 
 | Layer | Proposed Technology |
 | :--- | :--- |
-| Language | TypeScript (strict mode) on Node.js LTS |
-| Monorepo & Tooling | Workspace package manager + ESLint, Prettier |
+| Language | TypeScript (strict mode) on Node.js 24 LTS (`tsconfig.base.json` initialized) |
+| Monorepo & Tooling | **pnpm workspaces** (`pnpm-workspace.yaml` initialized); ESLint & Prettier planned |
 | Frontend (Storefront & Ops Console) | Next.js, React, TypeScript, CSS Modules / SCSS |
 | Backend API & Validation | Fastify (`/api/v1` REST), Zod runtime schemas, OpenAPI, Pino structured logging |
 | Persistence | PostgreSQL (authoritative store + initial full-text search behind `SearchPort`), Prisma ORM, integer minor-unit money |
@@ -131,8 +131,8 @@ CommerceX plans a multi-layered testing pyramid organized under `tests/`:
 
 | Phase | Focus | Status |
 | :--- | :--- | :--- |
-| **Phase 0 — Foundation & Architecture** | Repository structure, governance, standards, product vision, architecture blueprints, and ADRs | **In Progress (Step 0.2 Complete)** |
-| **Phase 1 — Workspace & Infrastructure Tooling** | Monorepo tooling, TypeScript configuration, local Docker/Postgres/Redis setup | Planned |
+| **Phase 0 — Foundation, Architecture & Monorepo** | Repository structure, governance, standards, architecture blueprints, ADRs, pnpm workspaces, and TypeScript foundation | **In Progress (Step 0.3 Complete)** |
+| **Phase 1 — Tooling & Local Infrastructure** | ESLint, Prettier, Docker/PostgreSQL/Redis local environment, and CI quality gates | Planned |
 | **Phase 2 — Core Domain & API** | Catalog, pricing, promotions, inventory, cart, checkout, and REST API foundation | Planned |
 | **Phase 3 — Storefront & Ops Console** | Customer storefront and Business Manager-inspired Operations Console | Planned |
 | **Phase 4 — Providers, Orders & Security** | Simulated payment/shipping/tax providers, order/return lifecycle, RBAC, and audit logging | Planned |
@@ -144,8 +144,16 @@ CommerceX plans a multi-layered testing pyramid organized under `tests/`:
 
 ```text
 CommerceX/
-├── apps/                                # Future deployable applications (storefront, ops console, API)
-├── packages/                            # Future shared domain, application, and infrastructure packages
+├── apps/
+│   ├── storefront/                      # @commercex/storefront — Storefront UI workspace (scaffold only)
+│   ├── operations/                      # @commercex/operations — Operations Console workspace (scaffold only)
+│   └── api/                             # @commercex/api — Commerce REST API & workers workspace (scaffold only)
+├── packages/
+│   ├── domain/                          # @commercex/domain — Pure domain models & ports (scaffold only)
+│   ├── contracts/                       # @commercex/contracts — Shared /api/v1 DTO contracts (scaffold only)
+│   ├── shared/                          # @commercex/shared — Minimal pure primitives (scaffold only)
+│   ├── config/                          # @commercex/config — Shared tooling/config boundaries (scaffold only)
+│   └── test-utils/                      # @commercex/test-utils — Dev/test fixtures & stubs (scaffold only)
 ├── infrastructure/                      # Future Docker, database, and local environment configurations
 ├── documentation/
 │   ├── 01-product/                      # Product vision, personas, and functional scope
@@ -166,19 +174,24 @@ CommerceX/
 │   └── performance/                     # Load and performance test scripts
 ├── scripts/                             # Repository automation and developer utility scripts
 ├── postman/                             # API collections and environment templates
-└── .github/
-    ├── workflows/                       # CI/CD pipeline definitions
-    ├── ISSUE_TEMPLATE/                  # Bug report and feature request templates
-    └── pull_request_template.md         # Pull request checklist and template
+├── .github/
+│   ├── workflows/                       # CI/CD pipeline definitions
+│   ├── ISSUE_TEMPLATE/                  # Bug report and feature request templates
+│   └── pull_request_template.md         # Pull request checklist and template
+├── package.json                         # Root private monorepo manifest & typecheck scripts
+├── pnpm-workspace.yaml                  # Workspace discovery (apps/* and packages/*)
+├── pnpm-lock.yaml                       # Deterministic workspace lockfile
+├── tsconfig.base.json                   # Strict shared TypeScript compiler baseline
+└── tsconfig.json                        # Root TypeScript project references
 ```
 
 ---
 
 ## Current Project Status
 
-- **Phase:** Phase 0, Step 0.2 — Architecture and Technology Decisions Complete.
-- **Implemented:** Repository foundation (Step 0.1), full system/domain/package/data/API/integration/security/caching/testing/observability architecture specifications, SFCC-to-CommerceX boundary mapping, and ADRs 001–012.
-- **Not Yet Implemented:** Workspace initialization, package installation, backend API code, Prisma schema/migrations, storefront UI, Operations Console, Docker configuration, and automated CI workflows.
+- **Phase:** Phase 0, Step 0.3 — Monorepo, pnpm Workspaces, and TypeScript Foundation Complete.
+- **Implemented:** Repository foundation (Step 0.1), full architecture & ADR documentation (Step 0.2), pnpm workspace configuration (`apps/*`, `packages/*`), all 8 private workspace packages with dependency boundaries, strict `tsconfig` foundations (browser vs. server), minimal placeholder entry points, and passing `typecheck` / `typecheck:workspaces` verification.
+- **Not Yet Implemented:** Functional storefront pages, Operations Console UI, backend API routes, business domain logic, Prisma schema/migrations, ESLint/Prettier, Docker Compose, PostgreSQL/Redis runtime, and GitHub Actions workflows.
 
 ---
 
