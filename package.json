@@ -16,6 +16,7 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc -b tsconfig.json",
     "typecheck:workspaces": "pnpm -r --workspace-concurrency=1 typecheck",
+    "env:check": "node scripts/check-env.mjs",
     "infra:up": "docker compose up -d",
     "infra:down": "docker compose down",
     "infra:restart": "docker compose restart",

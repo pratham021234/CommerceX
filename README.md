@@ -117,7 +117,8 @@ pnpm run typecheck:workspaces   # Run tsc --noEmit across all 8 workspaces
 ### Local Infrastructure Commands
 
 ```text
-Copy-Item .env.example .env      # Create local non-committed environment config
+Copy-Item .env.example .env      # Create local non-committed environment config (if absent)
+pnpm run env:check               # Validate local infrastructure variables in .env safely
 pnpm run infra:config            # Validate and render resolved Docker Compose config
 pnpm run infra:up                # Start local PostgreSQL & Redis containers
 pnpm run infra:ps                # Inspect container status and health checks
@@ -127,7 +128,7 @@ pnpm run infra:logs:redis        # View Redis logs
 pnpm run infra:down              # Stop containers while preserving named volumes
 ```
 
-See [Local Development Environment](documentation/05-infrastructure/local-development-environment.md) for host vs. container ports, health probes, and destructive volume reset warnings (`docker compose down -v`).
+See [Local Development Environment](documentation/05-infrastructure/local-development-environment.md) and [Environment & Secrets Management](documentation/05-infrastructure/environment-and-secrets-management.md) for host vs. container ports, environment classification, secret rules, health probes, and destructive volume reset warnings (`docker compose down -v`).
 
 > On Windows systems where PowerShell blocks `.ps1` shims, invoke `pnpm.cmd run <script>`.
 
@@ -157,14 +158,14 @@ CommerceX plans a multi-layered testing pyramid organized under `tests/`:
 
 ## Development Roadmap
 
-| Phase                                           | Focus                                                                                                                         | Status                              |
-| :---------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------- | :---------------------------------- |
-| **Phase 0 — Foundation, Architecture & Infra**  | Repository structure, governance, standards, architecture, ADRs, pnpm workspaces, TS, ESLint, Prettier, Docker Postgres/Redis | **In Progress (Step 0.5 Complete)** |
-| **Phase 1 — App Scaffolding & Database Schema** | App framework setup, Prisma schema/migrations, seed data, and CI quality gates                                                | Planned                             |
-| **Phase 2 — Core Domain & API**                 | Catalog, pricing, promotions, inventory, cart, checkout, and REST API foundation                                              | Planned                             |
-| **Phase 3 — Storefront & Ops Console**          | Customer storefront and Business Manager-inspired Operations Console                                                          | Planned                             |
-| **Phase 4 — Providers, Orders & Security**      | Simulated payment/shipping/tax providers, order/return lifecycle, RBAC, and audit logging                                     | Planned                             |
-| **Phase 5 — Quality, Performance & CI/CD**      | Full test suites, security verification, performance benchmarks, and automated pipelines                                      | Planned                             |
+| Phase                                           | Focus                                                                                                                       | Status                              |
+| :---------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------- | :---------------------------------- |
+| **Phase 0 — Foundation, Architecture & Infra**  | Repository structure, governance, standards, architecture, ADRs, pnpm workspaces, TS, ESLint, Prettier, Docker, env/secrets | **In Progress (Step 0.6 Complete)** |
+| **Phase 1 — App Scaffolding & Database Schema** | App framework setup, Prisma schema/migrations, seed data, and CI quality gates                                              | Planned                             |
+| **Phase 2 — Core Domain & API**                 | Catalog, pricing, promotions, inventory, cart, checkout, and REST API foundation                                            | Planned                             |
+| **Phase 3 — Storefront & Ops Console**          | Customer storefront and Business Manager-inspired Operations Console                                                        | Planned                             |
+| **Phase 4 — Providers, Orders & Security**      | Simulated payment/shipping/tax providers, order/return lifecycle, RBAC, and audit logging                                   | Planned                             |
+| **Phase 5 — Quality, Performance & CI/CD**      | Full test suites, security verification, performance benchmarks, and automated pipelines                                    | Planned                             |
 
 ---
 
@@ -200,7 +201,7 @@ CommerceX/
 │   ├── e2e/                             # End-to-end browser and workflow tests
 │   ├── security/                        # Security and authorization test suites
 │   └── performance/                     # Load and performance test scripts
-├── scripts/                             # Repository automation and developer utility scripts
+├── scripts/                             # Repository utility scripts (includes check-env.mjs)
 ├── postman/                             # API collections and environment templates
 ├── .github/
 │   ├── workflows/                       # CI/CD pipeline definitions
@@ -221,8 +222,8 @@ CommerceX/
 
 ## Current Project Status
 
-- **Phase:** Phase 0, Step 0.5 — Local Infrastructure Foundation (Docker, PostgreSQL & Redis) Complete.
-- **Implemented:** Repository foundation (Step 0.1), architecture & ADR documentation (Step 0.2), pnpm workspaces & strict TypeScript foundation (Step 0.3), ESLint & Prettier quality foundation (Step 0.4), and reproducible local Docker Compose services for PostgreSQL (`postgres:16-alpine`) and Redis (`redis:7-alpine`) with loopback bindings, health checks, and persistent named volumes.
+- **Phase:** Phase 0, Step 0.6 — Environment Configuration & Secrets Management Complete.
+- **Implemented:** Repository foundation (Step 0.1), architecture & ADR documentation (Step 0.2), pnpm workspaces & strict TypeScript foundation (Step 0.3), ESLint & Prettier quality foundation (Step 0.4), local Docker Compose services for PostgreSQL (`postgres:16-alpine`) and Redis (`redis:7-alpine`) (Step 0.5), and environment/secrets management foundation with `scripts/check-env.mjs` (`env:check`), categorized `.env.example`, hardened `.gitignore`, and configuration boundary documentation (Step 0.6).
 - **Not Yet Implemented:** Application framework installation (Next.js, React, Fastify), Prisma ORM & migrations, BullMQ workers, Redis application caching, functional storefront/console/API code, and GitHub Actions workflows.
 
 ---

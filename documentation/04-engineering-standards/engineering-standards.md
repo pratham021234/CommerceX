@@ -140,7 +140,8 @@ Apply design patterns deliberately to solve concrete commerce complexity—never
 
 ## 11. Security Requirements
 
-- **Zero Secrets in Git:** Credentials, private keys, and tokens must never be committed. Use `.env.example` solely for documented placeholders.
+- **Zero Secrets in Git:** Credentials, private keys, and tokens must never be committed. Use `.env.example` solely for documented placeholders; see [Environment & Secrets Management](../05-infrastructure/environment-and-secrets-management.md).
+- **Configuration Ownership Boundary:** Read environment variables only at application composition boundaries (`apps/*`), inject validated configuration into infrastructure adapters, never read `process.env` inside `packages/domain`, keep frontend variables strictly public (`NEXT_PUBLIC_*` non-secrets only), isolate test configuration from dev/prod data, and report configuration errors by variable name without printing secret values.
 - **Authentication & Authorization:**
   - Storefront customer authentication and Operations Console operator authentication must maintain clear role and session boundaries.
   - Enforce Role-Based Access Control (RBAC) server-side on every Operations Console endpoint—UI hiding is never a security control.

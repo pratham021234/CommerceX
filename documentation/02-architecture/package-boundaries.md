@@ -87,7 +87,7 @@ Legend: **Allowed** (runtime import permitted), **Dev Only** (permitted in `devD
 
 1. **API-Exclusive Database Access:** `apps/api` is the **only** workspace permitted to import PrismaClient, execute SQL queries, or connect to PostgreSQL and Redis.
 2. **No Frontend Backend Coupling:** `apps/storefront` and `apps/operations` must never import from `apps/api` or `packages/domain` infrastructure. All communication crosses the `/api/v1` HTTP boundary typed via `packages/contracts`.
-3. **Pure Domain Core:** `packages/domain` may depend **only** on `packages/shared`. It must **never** depend on `packages/config`, React, Next.js, Fastify, Prisma, Redis, or BullMQ so domain logic remains completely independent of runtime configuration and infrastructure.
+3. **Pure Domain Core & No `process.env` Reads:** `packages/domain` may depend **only** on `packages/shared`. It must **never** depend on `packages/config`, React, Next.js, Fastify, Prisma, Redis, or BullMQ, and must never read `process.env` directly. Environment configuration is resolved at application composition boundaries and passed into infrastructure adapters via Dependency Injection.
 4. **No Circular Dependencies:** The dependency graph is a strict Directed Acyclic Graph (DAG): `apps -> {domain, contracts, config} -> shared` (and `test-utils` dev-only on `{domain, contracts, shared}`).
 5. **Anti-Dumping-Ground Rule for `packages/shared`:** Any helper involving commerce concepts (e.g., tax rounding rules, cart item limits, SKU formatting) belongs in `packages/domain`, never in `packages/shared`.
 6. **Automated Enforcement:** Workspace manifests (`workspace:*`) and TypeScript `tsconfig` project references enforce the DAG today, with ESLint boundary rules planned as modules expand.

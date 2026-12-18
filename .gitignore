@@ -21,7 +21,12 @@ out/
 *.pem
 *.key
 *.crt
+*.p8
 *.p12
+*.pfx
+*.jks
+*.keystore
+*.secret
 *.secrets
 
 # Logs
