@@ -63,6 +63,9 @@ jobs:
       - name: Run storefront wishlist tests
         run: pnpm run wishlist:test
 
+      - name: Run storefront cart tests
+        run: pnpm run cart:test
+
       - name: Build API
         run: pnpm run build:api
 

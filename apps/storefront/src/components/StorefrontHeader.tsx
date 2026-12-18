@@ -9,12 +9,14 @@ import {
   STOREFRONT_PRIMARY_NAV,
   STOREFRONT_UTILITY_NAV,
 } from '../navigation/routes';
+import { useCart } from './cart/CartProvider';
 import styles from './StorefrontShell.module.css';
 import { useWishlist } from './wishlist/WishlistProvider';
 
 export function StorefrontHeader() {
   const pathname = usePathname() ?? '/';
-  const { count, isHydrated } = useWishlist();
+  const { count: wishlistCount, isHydrated: isWishlistHydrated } = useWishlist();
+  const { totalQuantity: cartTotalQuantity, isHydrated: isCartHydrated } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
 
@@ -99,7 +101,9 @@ export function StorefrontHeader() {
             <ul className={styles.navList}>
               {STOREFRONT_UTILITY_NAV.map((item) => {
                 const active = isRouteActive(pathname, item.href, item.matchMode);
-                const showWishlistCount = item.id === 'wishlist' && isHydrated && count > 0;
+                const showWishlistCount =
+                  item.id === 'wishlist' && isWishlistHydrated && wishlistCount > 0;
+                const showCartCount = item.id === 'cart' && isCartHydrated && cartTotalQuantity > 0;
                 return (
                   <li key={item.id}>
                     <Link
@@ -112,11 +116,23 @@ export function StorefrontHeader() {
                       {showWishlistCount ? (
                         <>
                           <span className={styles.navCountPill} aria-hidden="true">
-                            {count}
+                            {wishlistCount}
                           </span>
                           <span className={styles.srOnly}>
                             {' '}
-                            ({count} {count === 1 ? 'saved item' : 'saved items'})
+                            ({wishlistCount} {wishlistCount === 1 ? 'saved item' : 'saved items'})
+                          </span>
+                        </>
+                      ) : null}
+                      {showCartCount ? (
+                        <>
+                          <span className={styles.navCountPill} aria-hidden="true">
+                            {cartTotalQuantity}
+                          </span>
+                          <span className={styles.srOnly}>
+                            {' '}
+                            ({cartTotalQuantity}{' '}
+                            {cartTotalQuantity === 1 ? 'item in cart' : 'items in cart'})
                           </span>
                         </>
                       ) : null}
@@ -228,7 +244,10 @@ export function StorefrontHeader() {
               <ul className={styles.mobileNavList}>
                 {STOREFRONT_UTILITY_NAV.map((item) => {
                   const active = isRouteActive(pathname, item.href, item.matchMode);
-                  const showWishlistCount = item.id === 'wishlist' && isHydrated && count > 0;
+                  const showWishlistCount =
+                    item.id === 'wishlist' && isWishlistHydrated && wishlistCount > 0;
+                  const showCartCount =
+                    item.id === 'cart' && isCartHydrated && cartTotalQuantity > 0;
                   return (
                     <li key={item.id}>
                       <Link
@@ -241,11 +260,23 @@ export function StorefrontHeader() {
                         {showWishlistCount ? (
                           <>
                             <span className={styles.navCountPill} aria-hidden="true">
-                              {count}
+                              {wishlistCount}
                             </span>
                             <span className={styles.srOnly}>
                               {' '}
-                              ({count} {count === 1 ? 'saved item' : 'saved items'})
+                              ({wishlistCount} {wishlistCount === 1 ? 'saved item' : 'saved items'})
+                            </span>
+                          </>
+                        ) : null}
+                        {showCartCount ? (
+                          <>
+                            <span className={styles.navCountPill} aria-hidden="true">
+                              {cartTotalQuantity}
+                            </span>
+                            <span className={styles.srOnly}>
+                              {' '}
+                              ({cartTotalQuantity}{' '}
+                              {cartTotalQuantity === 1 ? 'item in cart' : 'items in cart'})
                             </span>
                           </>
                         ) : null}

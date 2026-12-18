@@ -46,6 +46,7 @@ export function ProductInformation({ product }: ProductInformationProps) {
       <Divider />
 
       <ProductVariantSelector
+        productId={product.id}
         productName={product.name}
         colors={product.colors}
         sizes={product.sizes}

@@ -110,7 +110,7 @@ CommerceX uses a **modular monolith** architecture structured inside a TypeScrip
 ### Quality Verification Commands
 
 ```text
-pnpm run check                  # Run format:check, lint, typecheck, typecheck:workspaces, env:test, ui:test, routes:test, homepage:test, catalogue:test, and wishlist:test
+pnpm run check                  # Run format:check, lint, typecheck, typecheck:workspaces, env:test, ui:test, routes:test, homepage:test, catalogue:test, wishlist:test, and cart:test
 pnpm run lint                   # Run type-aware ESLint checks across the repository
 pnpm run lint:fix               # Auto-fix safe ESLint issues
 pnpm run format                 # Format files with Prettier
@@ -123,6 +123,7 @@ pnpm run routes:test            # Run Storefront and Operations route & navigati
 pnpm run homepage:test          # Run Storefront homepage component & content tests
 pnpm run catalogue:test         # Run Storefront catalogue, search, filter, and PDP tests
 pnpm run wishlist:test          # Run Storefront wishlist state, storage, and UI tests
+pnpm run cart:test              # Run Storefront cart domain, minor-unit pricing, and UI tests
 ```
 
 ### Application Run & Build Commands
@@ -182,14 +183,14 @@ CommerceX plans a multi-layered testing pyramid organized under `tests/`:
 
 ## Development Roadmap
 
-| Phase                                        | Focus                                                                                                                                                                  | Status                              |
-| :------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------- |
-| **Phase 0 — Foundation, Architecture & CI**  | Repository structure, governance, standards, architecture, ADRs, pnpm, TS, ESLint, Prettier, Docker, env/secrets, CI, audit                                            | **Complete (Step 0.8 Audited)**     |
-| **Phase 1 — App Shells, Config & DB Schema** | App runtime shells (`storefront`, `operations`, `api`), design system (`@commercex/ui`), routing, homepage, catalogue & PDP, local wishlist, Prisma schema & seed data | **In Progress (Step 1.7 Complete)** |
-| **Phase 2 — Core Domain & API**              | Catalog, pricing, promotions, inventory, cart, checkout, and REST API foundation                                                                                       | Planned                             |
-| **Phase 3 — Storefront & Ops Console**       | Customer storefront and Business Manager-inspired Operations Console                                                                                                   | Planned                             |
-| **Phase 4 — Providers, Orders & Security**   | Simulated payment/shipping/tax providers, order/return lifecycle, RBAC, and audit logging                                                                              | Planned                             |
-| **Phase 5 — Quality, Performance & CI/CD**   | Full test suites, security verification, performance benchmarks, and automated pipelines                                                                               | Planned                             |
+| Phase                                        | Focus                                                                                                                                                                         | Status                              |
+| :------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------- |
+| **Phase 0 — Foundation, Architecture & CI**  | Repository structure, governance, standards, architecture, ADRs, pnpm, TS, ESLint, Prettier, Docker, env/secrets, CI, audit                                                   | **Complete (Step 0.8 Audited)**     |
+| **Phase 1 — App Shells, Config & DB Schema** | App runtime shells (`storefront`, `operations`, `api`), design system (`@commercex/ui`), routing, homepage, catalogue & PDP, local wishlist & cart, Prisma schema & seed data | **In Progress (Step 1.8 Complete)** |
+| **Phase 2 — Core Domain & API**              | Catalog, pricing, promotions, inventory, cart, checkout, and REST API foundation                                                                                              | Planned                             |
+| **Phase 3 — Storefront & Ops Console**       | Customer storefront and Business Manager-inspired Operations Console                                                                                                          | Planned                             |
+| **Phase 4 — Providers, Orders & Security**   | Simulated payment/shipping/tax providers, order/return lifecycle, RBAC, and audit logging                                                                                     | Planned                             |
+| **Phase 5 — Quality, Performance & CI/CD**   | Full test suites, security verification, performance benchmarks, and automated pipelines                                                                                      | Planned                             |
 
 ---
 
@@ -248,9 +249,9 @@ CommerceX/
 
 ## Current Project Status
 
-- **Phase:** Phase 1, Step 1.7 — Wishlist & Saved Products Experience Complete.
-- **Implemented:** Phase 0 foundations (Steps 0.1–0.8), Step 1.1 runnable shells (`storefront`, `operations`, `api`), Step 1.2 `@commercex/ui` design system, Step 1.3 routing/navigation (`routes:test`), Step 1.4 retail Storefront homepage (`homepage:test`), Step 1.5 illustrative Storefront catalogue (`catalogue:test`, SSG categories & products with genuine 404s), Step 1.6 upgraded PDP ([storefront-product-detail.md](documentation/04-engineering-standards/storefront-product-detail.md)), plus Step 1.7 client-side Wishlist (`WishlistProvider`, `commercex:wishlist:v1` local persistence, `ProductCard` & PDP toggles, `/wishlist` management page, nav count badge, `wishlist:test`, and [storefront-wishlist.md](documentation/04-engineering-standards/storefront-wishlist.md)).
-- **Not Yet Implemented:** Prisma ORM & database migrations, PostgreSQL/Redis application clients, BullMQ workers, authentication/RBAC, `/api/v1` commerce routes, and live cart/checkout workflows.
+- **Phase:** Phase 1, Step 1.8 — Shopping Cart Experience & Cart Management Complete.
+- **Implemented:** Phase 0 foundations (Steps 0.1–0.8), Step 1.1 runnable shells (`storefront`, `operations`, `api`), Step 1.2 `@commercex/ui` design system, Step 1.3 routing/navigation (`routes:test`), Step 1.4 retail Storefront homepage (`homepage:test`), Step 1.5 illustrative Storefront catalogue (`catalogue:test`, SSG categories & products with genuine 404s), Step 1.6 upgraded PDP ([storefront-product-detail.md](documentation/04-engineering-standards/storefront-product-detail.md)), Step 1.7 client-side Wishlist (`wishlist:test`, [storefront-wishlist.md](documentation/04-engineering-standards/storefront-wishlist.md)), plus Step 1.8 local Shopping Cart (`CartProvider`, `commercex:cart:v1` storage with catalogue price reconciliation, variant-aware PDP `Add to Cart`, integer minor-unit calculations, `/cart` management UI, header quantity badge, `cart:test`, and [storefront-cart.md](documentation/04-engineering-standards/storefront-cart.md)).
+- **Not Yet Implemented:** Prisma ORM & database migrations, PostgreSQL/Redis application clients, BullMQ workers, authentication/RBAC, `/api/v1` commerce routes, and live checkout/payment workflows.
 
 ---
 

@@ -277,7 +277,8 @@ void describe('@commercex/storefront catalogue & discovery', () => {
     assert.match(infoHtml, /Illustrative Variants Only/);
     assert.match(infoHtml, /Materials and care/);
     assert.match(infoHtml, /Specifications/);
-    assert.match(infoHtml, /Purchasing Unavailable \(Demo Only\)/);
+    assert.match(infoHtml, /Add to Cart/);
+    assert.match(infoHtml, /Local demo cart only/);
     assert.match(infoHtml, /\(Unavailable\)/);
 
     const emptyRelatedHtml = renderToStaticMarkup(<RelatedProducts products={[]} />);

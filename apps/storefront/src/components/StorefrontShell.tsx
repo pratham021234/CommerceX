@@ -2,6 +2,7 @@ import { Container, Stack, Text } from '@commercex/ui';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { STOREFRONT_FOOTER_GROUPS } from '../navigation/routes';
+import { CartProvider } from './cart/CartProvider';
 import { AnnouncementBar } from './homepage/AnnouncementBar';
 import { StorefrontHeader } from './StorefrontHeader';
 import styles from './StorefrontShell.module.css';
@@ -71,17 +72,19 @@ export interface StorefrontShellProps {
 export function StorefrontShell({ children }: StorefrontShellProps) {
   return (
     <WishlistProvider>
-      <div className={styles.shell}>
-        <a className={styles.skipLink} href="#main-content">
-          Skip to main content
-        </a>
-        <AnnouncementBar />
-        <StorefrontHeader />
-        <main id="main-content" className={styles.main}>
-          <Container size="lg">{children}</Container>
-        </main>
-        <StorefrontFooter />
-      </div>
+      <CartProvider>
+        <div className={styles.shell}>
+          <a className={styles.skipLink} href="#main-content">
+            Skip to main content
+          </a>
+          <AnnouncementBar />
+          <StorefrontHeader />
+          <main id="main-content" className={styles.main}>
+            <Container size="lg">{children}</Container>
+          </main>
+          <StorefrontFooter />
+        </div>
+      </CartProvider>
     </WishlistProvider>
   );
 }

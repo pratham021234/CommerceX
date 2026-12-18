@@ -1,0 +1,234 @@
+.cartHeaderMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cx-space-3);
+  padding: var(--cx-space-4);
+  background-color: var(--cx-color-surface-elevated);
+  border: var(--cx-border-width-thin) solid var(--cx-color-border-muted);
+  border-radius: var(--cx-radius-md);
+}
+
+.cartLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 1fr);
+  gap: var(--cx-space-6);
+  align-items: start;
+}
+
+.cartLinesList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--cx-space-4);
+}
+
+.cartLineCard {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: var(--cx-space-4);
+  padding: var(--cx-space-4);
+  background-color: var(--cx-color-surface);
+  border: var(--cx-border-width-thin) solid var(--cx-color-border-muted);
+  border-radius: var(--cx-radius-md);
+}
+
+.cartLineMedia {
+  width: 7rem;
+  border-radius: var(--cx-radius-sm);
+  overflow: hidden;
+  border: var(--cx-border-width-thin) solid var(--cx-color-border-muted);
+  background-color: var(--cx-color-surface-elevated);
+}
+
+.cartLineBody {
+  display: grid;
+  gap: var(--cx-space-3);
+  min-width: 0;
+}
+
+.cartLineTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--cx-space-3);
+}
+
+.cartLineTitleLink {
+  color: var(--cx-color-text-primary);
+  text-decoration: none;
+  font-weight: var(--cx-weight-semibold);
+}
+
+.cartLineTitleLink:hover {
+  color: var(--cx-color-primary);
+  text-decoration: underline;
+}
+
+.cartLineCategory {
+  font-size: var(--cx-text-label-size);
+  color: var(--cx-color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--cx-tracking-wide);
+}
+
+.cartVariantMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cx-space-3);
+  font-size: var(--cx-text-sm-size);
+  color: var(--cx-color-text-secondary);
+}
+
+.cartVariantTag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cx-space-2);
+  padding: 0.2rem var(--cx-space-2);
+  border: var(--cx-border-width-thin) solid var(--cx-color-border-muted);
+  border-radius: var(--cx-radius-sm);
+  background-color: var(--cx-color-surface-elevated);
+}
+
+.cartSwatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 999px;
+  border: var(--cx-border-width-thin) solid var(--cx-color-border);
+  flex-shrink: 0;
+}
+
+.cartLineControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cx-space-3);
+  padding-block-start: var(--cx-space-2);
+  border-block-start: var(--cx-border-width-thin) solid var(--cx-color-border-muted);
+}
+
+.qtyStepperGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cx-space-1);
+}
+
+.qtyButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  border: var(--cx-border-width-thin) solid var(--cx-color-border);
+  border-radius: var(--cx-radius-sm);
+  background-color: var(--cx-color-surface);
+  color: var(--cx-color-text-primary);
+  font-family: var(--cx-font-sans);
+  font-size: var(--cx-text-body-size);
+  font-weight: var(--cx-weight-semibold);
+  cursor: pointer;
+}
+
+.qtyButton:hover:not(:disabled) {
+  border-color: var(--cx-color-primary);
+  background-color: var(--cx-color-surface-elevated);
+}
+
+.qtyButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.qtyInput {
+  width: 3.25rem;
+  min-height: 2.25rem;
+  padding-inline: var(--cx-space-1);
+  border: var(--cx-border-width-thin) solid var(--cx-color-border);
+  border-radius: var(--cx-radius-sm);
+  background-color: var(--cx-color-surface);
+  color: var(--cx-color-text-primary);
+  font-family: var(--cx-font-sans);
+  font-size: var(--cx-text-sm-size);
+  text-align: center;
+}
+
+.cartLinePriceBlock {
+  text-align: end;
+}
+
+.cartLineTotal {
+  font-size: var(--cx-text-body-size);
+  font-weight: var(--cx-weight-semibold);
+  color: var(--cx-color-text-primary);
+}
+
+.cartSummaryCard {
+  position: sticky;
+  top: var(--cx-space-6);
+}
+
+.cartSummaryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--cx-space-3);
+}
+
+.pdpCartControls {
+  display: grid;
+  gap: var(--cx-space-3);
+  padding: var(--cx-space-4);
+  background-color: var(--cx-color-surface-elevated);
+  border: var(--cx-border-width-thin) solid var(--cx-color-border-muted);
+  border-radius: var(--cx-radius-md);
+}
+
+.pdpAddRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cx-space-3);
+}
+
+.pdpInlineLink {
+  font-size: var(--cx-text-sm-size);
+  color: var(--cx-color-primary);
+  font-weight: var(--cx-weight-medium);
+  text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  .cartLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .cartSummaryCard {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .cartLineCard {
+    grid-template-columns: 1fr;
+  }
+
+  .cartLineMedia {
+    width: 100%;
+    max-width: 12rem;
+  }
+
+  .cartLinePriceBlock {
+    text-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qtyButton {
+    transition: none;
+  }
+}

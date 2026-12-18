@@ -38,7 +38,7 @@ The PDP maintains clean Server/Client separation under `apps/storefront/src/comp
 - **Deterministic Helpers (`src/lib/catalogue.ts`):** `getDefaultAvailableColorId`, `getDefaultAvailableSize`, `isVariantOptionUnavailable`, and `validateVariantSelection`.
 - **Unavailable Options:** When `unavailableColorIds` or `unavailableSizes` includes an option (for example, `charcoal` on `merino-wool-overshirt` or `XL` on `relaxed-linen-chore-jacket`), the control is disabled (`disabled` + `aria-disabled="true"`) and explicitly labeled `(Unavailable)` in visible text rather than color alone.
 - **Required Option Validation & Reset:** Clicking `"Reset options"` or toggling off an active color/size immediately surfaces an accessible warning `Alert` (`role="alert"`) identifying which required option (`color`, `size`) needs selection before previewing a complete demo configuration.
-- **Purchase Control Honesty:** A clearly disabled primary control (`Purchasing Unavailable (Demo Only)`) reinforces that no cart or checkout action is active.
+- **Purchase Control Honesty:** Step 1.6 initially used a disabled `"Purchasing Unavailable (Demo Only)"` button; Step 1.8 replaced it with the local demo quantity stepper and `Add to Cart` action paired with explicit `"Local demo cart only—live SKU stock checks, checkout, and payment processing are not active."` messaging.
 
 ---
 
