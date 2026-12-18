@@ -22,4 +22,5 @@ Customer-facing B2C retail web application built with Next.js App Router, React,
 ## Current Implementation Status
 
 - **Phase 1, Step 1.1:** Runnable Next.js 16 App Router application shell (`layout.tsx`, `page.tsx`, `not-found.tsx`, `error.tsx`, `loading.tsx`, `StorefrontShell`, CSS Modules).
-- **Phase 1, Step 1.2:** Styled with `@commercex/ui` storefront theme tokens and shared accessible primitives, plus `StorefrontHeader`, `StorefrontSection`, `StorefrontFooter`, and `StorefrontShell` retail layout components. No commerce features (catalogue, search, cart, auth, checkout) are implemented yet.
+- **Phase 1, Step 1.2:** Styled with `@commercex/ui` storefront theme tokens and shared accessible primitives, plus `StorefrontHeader`, `StorefrontSection`, `StorefrontFooter`, and `StorefrontShell` retail layout components.
+- **Phase 1, Step 1.3:** Centralized 29-route App Router architecture (`(store)`, `(checkout)`, `(auth)`, `(account)` with sub-navigation, `(content)`), responsive mobile navigation drawer, keyboard/click Categories disclosure, breadcrumb resolution, `StorefrontPlaceholderPage`, and automated route/navigation tests (`pnpm.cmd run routes:test`). No commerce workflows (catalogue, search, cart, auth, checkout) are implemented yet.

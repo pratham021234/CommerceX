@@ -84,3 +84,44 @@
 .tabPanel {
   padding-block: var(--cx-space-4);
 }
+
+.pageTitleBar {
+  display: grid;
+  gap: var(--cx-space-3);
+  padding-block-end: var(--cx-space-5);
+  border-block-end: var(--cx-border-width-thin) solid var(--cx-color-border-muted);
+}
+
+.pageTitleBarCompact {
+  gap: var(--cx-space-2);
+  padding-block-end: var(--cx-space-4);
+}
+
+.pageTitleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--cx-space-4);
+}
+
+.pageTitleMain {
+  display: grid;
+  gap: var(--cx-space-2);
+  min-width: 0;
+  max-width: 48rem;
+}
+
+.pageTitleEyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cx-space-2);
+}
+
+.pageTitleActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cx-space-2);
+}

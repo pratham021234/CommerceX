@@ -16,3 +16,4 @@ This section defines the technical architecture, module boundaries, commerce inv
 - [Caching and Performance](caching-and-performance.md) — Authoritative vs. cacheable data, customer isolation, invalidation, Redis outage behavior, and future targets.
 - [Testing Architecture](testing-architecture.md) — Test pyramid, determinism strategy, and mandatory high-value commerce failure/concurrency scenarios.
 - [Observability Architecture](observability-architecture.md) — Structured Pino logging, request/correlation IDs, health checks, and checkout tracing workflow.
+- [Routing and Navigation Architecture](routing-and-navigation.md) — Storefront and Operations App Router route maps, centralized navigation configs, breadcrumbs, responsive menus, and future auth boundaries.

@@ -18,6 +18,7 @@ import {
   Inline,
   Input,
   Label,
+  PageTitleBar,
   Pagination,
   Radio,
   Select,
@@ -40,6 +41,11 @@ import {
   buildPaginationPages,
   getNextFocusTrapIndex,
   getNextTabIndex,
+  includeExpandedGroup,
+  isRouteActive,
+  resolveBreadcrumbs,
+  shouldCloseOnEscape,
+  toggleExpandedGroup,
 } from '../src/index.js';
 
 void describe('@commercex/ui component rendering and accessibility contracts', () => {
@@ -238,5 +244,69 @@ void describe('@commercex/ui component rendering and accessibility contracts', (
     assert.match(operationsCss, /\[data-theme='operations'\]/);
     assert.notEqual(storefrontCss, operationsCss);
     assert.match(layoutModuleCss, /@media\s*\(max-width:\s*640px\)/);
+  });
+
+  void it('renders PageTitleBar and resolves routes, breadcrumbs, and group states without exposing raw IDs', () => {
+    const html = renderToStaticMarkup(
+      <PageTitleBar
+        title="Product Catalogue"
+        description="Managed inventory structure"
+        breadcrumbs={[{ label: 'Workspace', href: '/' }, { label: 'Products' }]}
+        actions={<Button variant="primary">Filter</Button>}
+      />,
+    );
+
+    assert.match(html, /aria-label="Breadcrumb"/);
+    assert.match(html, /<h1[^>]*>Product Catalogue<\/h1>/);
+    assert.match(html, /aria-current="page"[^>]*>Products<\/span>/);
+
+    assert.equal(
+      isRouteActive('/catalogue/products/prod-42', '/catalogue/products', 'prefix'),
+      true,
+    );
+    assert.equal(isRouteActive('/catalogue/products/prod-42', '/catalogue', 'exact'), false);
+    assert.equal(isRouteActive('/shop/?sort=asc', '/shop', 'exact'), true);
+
+    const rules = [
+      { pattern: '/catalogue', label: 'Catalogue' },
+      { pattern: '/catalogue/products', label: 'Products' },
+      { pattern: '/catalogue/products/[productId]', label: 'Product Details' },
+      { pattern: '/administration', label: 'Administration', routable: false },
+      { pattern: '/administration/users', label: 'Users' },
+    ];
+
+    const dynamicTrail = resolveBreadcrumbs('/catalogue/products/raw-id-999', rules, {
+      rootLabel: 'Workspace',
+      rootHref: '/',
+    });
+    assert.deepEqual(dynamicTrail, [
+      { label: 'Workspace', href: '/' },
+      { label: 'Catalogue', href: '/catalogue' },
+      { label: 'Products', href: '/catalogue/products' },
+      { label: 'Product Details', href: undefined },
+    ]);
+
+    const overriddenTrail = resolveBreadcrumbs('/catalogue/products/raw-id-999', rules, {
+      rootLabel: 'Workspace',
+      rootHref: '/',
+      dynamicLabels: { '/catalogue/products/raw-id-999': 'Merino Overshirt' },
+    });
+    assert.equal(overriddenTrail[3]?.label, 'Merino Overshirt');
+
+    const nonRoutableParentTrail = resolveBreadcrumbs('/administration/users', rules, {
+      rootLabel: 'Workspace',
+      rootHref: '/',
+    });
+    assert.deepEqual(nonRoutableParentTrail, [
+      { label: 'Workspace', href: '/' },
+      { label: 'Administration', href: undefined },
+      { label: 'Users', href: undefined },
+    ]);
+
+    assert.deepEqual(toggleExpandedGroup(['workspace'], 'catalogue'), ['workspace', 'catalogue']);
+    assert.deepEqual(toggleExpandedGroup(['workspace', 'catalogue'], 'catalogue'), ['workspace']);
+    assert.deepEqual(includeExpandedGroup(['workspace'], 'workspace'), ['workspace']);
+    assert.equal(shouldCloseOnEscape('Escape'), true);
+    assert.equal(shouldCloseOnEscape('Enter'), false);
   });
 });

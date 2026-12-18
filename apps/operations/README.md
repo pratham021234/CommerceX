@@ -23,4 +23,5 @@ Independent internal Commerce Operations Console web application built with Next
 ## Current Implementation Status
 
 - **Phase 1, Step 1.1:** Runnable Next.js 16 App Router application shell (`layout.tsx`, `page.tsx`, `not-found.tsx`, `error.tsx`, `loading.tsx`, `OperationsShell`, CSS Modules).
-- **Phase 1, Step 1.2:** Styled with `@commercex/ui` operations theme tokens and shared accessible primitives, plus `OperationsSidebar`, `OperationsTopbar`, `OperationsPageHeader`, `OperationsToolbar`, `OperationsDataWorkspace`, and `OperationsShell` layout components. No management modules, RBAC, or operational data are implemented yet.
+- **Phase 1, Step 1.2:** Styled with `@commercex/ui` operations theme tokens and shared accessible primitives, plus `OperationsSidebar`, `OperationsTopbar`, `OperationsPageHeader`, `OperationsToolbar`, `OperationsDataWorkspace`, and `OperationsShell` layout components.
+- **Phase 1, Step 1.3:** Centralized 34-route App Router architecture across 8 expandable/collapsible navigation groups, responsive mobile sidebar drawer, active nested route highlighting, safe breadcrumb resolution, `OperationsPlaceholderPage`, and automated route/navigation tests (`pnpm.cmd run routes:test`). No management data, RBAC enforcement, or operational workflows are implemented yet.

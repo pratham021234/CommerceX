@@ -51,6 +51,9 @@ jobs:
       - name: Run UI component and accessibility tests
         run: pnpm run ui:test
 
+      - name: Run storefront and operations route and navigation tests
+        run: pnpm run routes:test
+
       - name: Build API
         run: pnpm run build:api
 

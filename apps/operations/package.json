@@ -9,7 +9,8 @@
     "build": "tsc -b ../../packages/contracts ../../packages/shared ../../packages/config && next build",
     "start": "next start -p 3001 -H 127.0.0.1",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc -p tests/tsconfig.json",
+    "test": "tsx --tsconfig tests/tsconfig.json --import ../../packages/ui/tests/css-module-loader.mjs --test tests/routing-navigation.test.ts"
   },
   "dependencies": {
     "@commercex/config": "workspace:*",
@@ -23,6 +24,7 @@
   "devDependencies": {
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
-    "@types/react-dom": "19.3.0"
+    "@types/react-dom": "19.3.0",
+    "tsx": "4.23.16"
   }
 }

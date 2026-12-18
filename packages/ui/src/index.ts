@@ -87,13 +87,26 @@ export {
 
 export {
   Breadcrumbs,
-  Tabs,
-  getNextTabIndex,
+  PageTitleBar,
   type BreadcrumbItem,
   type BreadcrumbsProps,
-  type TabItem,
-  type TabsProps,
+  type PageTitleBarProps,
 } from './components/navigation/Navigation';
+
+export { Tabs, getNextTabIndex, type TabItem, type TabsProps } from './components/navigation/Tabs';
+
+export {
+  includeExpandedGroup,
+  isRouteActive,
+  normalizeRoutePath,
+  resolveBreadcrumbs,
+  shouldCloseOnEscape,
+  toggleExpandedGroup,
+  type BreadcrumbRouteRule,
+  type BreadcrumbTrailItem,
+  type ResolveBreadcrumbsOptions,
+  type RouteMatchMode,
+} from './utils/navigation';
 
 export {
   Pagination,

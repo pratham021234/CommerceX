@@ -1,57 +1,40 @@
-import { Badge, Container, Inline, Stack, Text } from '@commercex/ui';
-import type { ReactNode } from 'react';
+import { Container, Stack, Text } from '@commercex/ui';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { STOREFRONT_FOOTER_GROUPS } from '../navigation/routes';
+import { StorefrontHeader } from './StorefrontHeader';
 import styles from './StorefrontShell.module.css';
-
-const PLANNED_NAV_ITEMS = ['Categories', 'Search', 'Cart', 'Account'] as const;
-
-export function StorefrontHeader() {
-  return (
-    <header className={styles.header}>
-      <Container size="lg" className={styles.headerInner}>
-        <Inline gap="md" align="center">
-          <Link href="/" className={styles.brand}>
-            <span className={styles.brandTitle}>CommerceX</span>
-            <span className={styles.brandSubtitle}>Customer Storefront</span>
-          </Link>
-        </Inline>
-        <nav aria-label="Storefront navigation">
-          <ul className={styles.navList}>
-            <li>
-              <Link href="/" className={styles.navLink}>
-                Home
-              </Link>
-            </li>
-            {PLANNED_NAV_ITEMS.map((item) => (
-              <li key={item}>
-                <span className={styles.navPlaceholder} aria-disabled="true">
-                  {item}
-                </span>
-              </li>
-            ))}
-            <li>
-              <Badge tone="neutral" size="sm">
-                Design Foundation
-              </Badge>
-            </li>
-          </ul>
-        </nav>
-      </Container>
-    </header>
-  );
-}
 
 export function StorefrontFooter() {
   return (
     <footer className={styles.footer}>
       <Container size="lg" className={styles.footerInner}>
-        <Stack gap="xs">
-          <Text variant="sm">CommerceX — Customer Storefront</Text>
-          <Text variant="muted">
-            Independently developed B2C commerce engineering platform. Not an official Salesforce
-            B2C Commerce product.
-          </Text>
-        </Stack>
+        <div className={styles.footerGrid}>
+          <Stack gap="xs" className={styles.footerBrandCol}>
+            <Text variant="sm" className={styles.footerBrandTitle}>
+              CommerceX — Customer Storefront
+            </Text>
+            <Text variant="muted">
+              Independently developed B2C commerce engineering platform. Not an official Salesforce
+              B2C Commerce product.
+            </Text>
+          </Stack>
+
+          {STOREFRONT_FOOTER_GROUPS.map((group) => (
+            <nav key={group.id} aria-label={group.title} className={styles.footerGroup}>
+              <h2 className={styles.footerHeading}>{group.title}</h2>
+              <ul className={styles.footerList}>
+                {group.items.map((item) => (
+                  <li key={item.id}>
+                    <Link href={item.href} className={styles.footerLink}>
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
       </Container>
     </footer>
   );

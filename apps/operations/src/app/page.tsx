@@ -18,11 +18,14 @@ import {
   OperationsPageHeader,
   OperationsToolbar,
 } from '../components/OperationsShell';
+import { OPERATIONS_ROUTES, createOperationsMetadata } from '../navigation/routes';
+
+export const metadata = createOperationsMetadata('home');
 
 const SHELL_READINESS_ROWS = [
   {
     area: 'Operations UI Shell',
-    scope: 'Layout, sidebar, topbar, header, toolbar, data workspace',
+    scope: 'Collapsible sidebar groups, mobile drawer, topbar, breadcrumbs, workspace',
     tone: 'success' as const,
     status: 'Foundation Ready',
   },
@@ -33,6 +36,12 @@ const SHELL_READINESS_ROWS = [
     status: 'Connected',
   },
   {
+    area: 'Route Architecture',
+    scope: `${String(Object.keys(OPERATIONS_ROUTES).length)} centralized Operations routes wired`,
+    tone: 'success' as const,
+    status: 'Foundation Ready',
+  },
+  {
     area: 'Operations API (/api/v1/operations)',
     scope: 'Authentication, RBAC, catalog, pricing, inventory, orders, audit',
     tone: 'neutral' as const,
@@ -40,20 +49,21 @@ const SHELL_READINESS_ROWS = [
   },
 ] as const;
 
-export default function OperationsOverviewPage() {
+export default function OperationsWorkspacePage() {
   return (
     <Stack gap="lg">
       <OperationsPageHeader
-        title="Overview"
+        title={OPERATIONS_ROUTES.home.title}
         description={`Operations Console workspace foundation. Future management endpoints will connect under ${API_PREFIX_V1}/operations with server-enforced RBAC.`}
-        actions={<StatusIndicator tone="success" label="Console Shell Ready" />}
+        breadcrumbs={[{ label: 'Workspace' }]}
+        actions={<StatusIndicator tone="success" label="Navigation Foundation Ready" />}
       />
 
       <OperationsToolbar
         filters={
           <>
             <Badge tone="info" size="sm">
-              Phase 1, Step 1.2
+              Phase 1, Step 1.3
             </Badge>
             <Text variant="muted">Filter bar foundation (no active business filters yet)</Text>
           </>
@@ -63,8 +73,8 @@ export default function OperationsOverviewPage() {
       <OperationsDataWorkspace>
         <Alert tone="info" title="Management Modules Not Yet Connected">
           Catalogue, pricing, promotions, inventory, order lifecycle, customer lookup, RBAC user
-          management, and audit log inspection will be implemented in subsequent phases. This is an
-          independent Operations Console—not Salesforce Business Manager.
+          management, and audit log routes are scaffolded cleanly. No management records are active
+          yet. This is an independent Operations Console—not Salesforce Business Manager.
         </Alert>
 
         <Surface variant="default" padding="none">
