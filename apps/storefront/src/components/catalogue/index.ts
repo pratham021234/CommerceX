@@ -1,5 +1,9 @@
 export { ActiveFilterChips, type ActiveFilterChipsProps } from './ActiveFilterChips';
 export { CatalogueExplorer, type CatalogueExplorerProps } from './CatalogueExplorer';
+export {
+  CategoryCatalogueClient,
+  type CategoryCatalogueClientProps,
+} from './CategoryCatalogueClient';
 export { CataloguePageHeader, type CataloguePageHeaderProps } from './CataloguePageHeader';
 export { FilterGroup, type FilterGroupOption, type FilterGroupProps } from './FilterGroup';
 export { ProductBadge, type ProductBadgeProps } from './ProductBadge';

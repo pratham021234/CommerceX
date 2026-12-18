@@ -1,9 +1,14 @@
 import { Stack } from '@commercex/ui';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { CatalogueExplorer, CataloguePageHeader } from '../../../../components/catalogue';
+import { Suspense } from 'react';
+import {
+  CatalogueExplorer,
+  CataloguePageHeader,
+  CategoryCatalogueClient,
+} from '../../../../components/catalogue';
 import { DEMO_CATEGORIES } from '../../../../data/catalogue';
-import { getCategoryBySlug, parseCatalogueSearchParams } from '../../../../lib/catalogue';
+import { getCategoryBySlug } from '../../../../lib/catalogue';
 
 export const dynamicParams = false;
 
@@ -13,7 +18,6 @@ export function generateStaticParams() {
 
 export interface CategoryPageProps {
   readonly params: Promise<{ readonly slug: string }>;
-  readonly searchParams: Promise<Readonly<Record<string, string | string[] | undefined>>>;
 }
 
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
@@ -30,7 +34,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   };
 }
 
-export default async function CategoryDetailPage({ params, searchParams }: CategoryPageProps) {
+export default async function CategoryDetailPage({ params }: CategoryPageProps) {
   const { slug } = await params;
   const category = getCategoryBySlug(slug);
 
@@ -38,8 +42,12 @@ export default async function CategoryDetailPage({ params, searchParams }: Categ
     notFound();
   }
 
-  const resolvedSearchParams = await searchParams;
-  const initialState = parseCatalogueSearchParams(resolvedSearchParams, category.slug);
+  const defaultState = {
+    q: '',
+    category: category.slug,
+    sort: 'featured' as const,
+    page: 1,
+  };
 
   return (
     <Stack gap="xl">
@@ -51,12 +59,18 @@ export default async function CategoryDetailPage({ params, searchParams }: Categ
         categoryBanner={category}
       />
 
-      <CatalogueExplorer
-        basePath={`/categories/${category.slug}`}
-        initialState={initialState}
-        lockedCategory={category.slug}
-        pageSize={8}
-      />
+      <Suspense
+        fallback={
+          <CatalogueExplorer
+            basePath={`/categories/${category.slug}`}
+            initialState={defaultState}
+            lockedCategory={category.slug}
+            pageSize={8}
+          />
+        }
+      >
+        <CategoryCatalogueClient categorySlug={category.slug} pageSize={8} />
+      </Suspense>
     </Stack>
   );
 }

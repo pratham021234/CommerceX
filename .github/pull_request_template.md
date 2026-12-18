@@ -46,7 +46,7 @@
 
 ## Checklist
 
-- [ ] Code follows [Engineering Standards](documentation/04-engineering-standards/engineering-standards.md) and package boundaries
+- [ ] Code follows [Engineering Standards](../documentation/04-engineering-standards/engineering-standards.md) and package boundaries
 - [ ] Formatting check passes (`pnpm run format:check`)
 - [ ] Lint passes (`pnpm run lint`)
 - [ ] TypeScript checks pass (`pnpm run typecheck` and `pnpm run typecheck:workspaces`)

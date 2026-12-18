@@ -57,6 +57,9 @@ registerHooks({
           export function usePathname() {
             return '/';
           }
+          export function useSearchParams() {
+            return new URLSearchParams();
+          }
           export function notFound() {
             throw new Error('NEXT_NOT_FOUND');
           }
