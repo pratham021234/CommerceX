@@ -106,12 +106,14 @@ CommerceX uses a **modular monolith** architecture structured inside a TypeScrip
 ### Quality Verification Commands
 
 ```text
+pnpm run check                  # Run format:check, lint, typecheck, typecheck:workspaces, and env:test
 pnpm run lint                   # Run type-aware ESLint checks across the repository
 pnpm run lint:fix               # Auto-fix safe ESLint issues
 pnpm run format                 # Format files with Prettier
 pnpm run format:check           # Verify deterministic Prettier formatting
 pnpm run typecheck              # Run root TypeScript project reference build check
 pnpm run typecheck:workspaces   # Run tsc --noEmit across all 8 workspaces
+pnpm run env:test               # Run automated unit tests for scripts/check-env.mjs
 ```
 
 ### Local Infrastructure Commands
@@ -158,14 +160,14 @@ CommerceX plans a multi-layered testing pyramid organized under `tests/`:
 
 ## Development Roadmap
 
-| Phase                                           | Focus                                                                                                                       | Status                              |
-| :---------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------- | :---------------------------------- |
-| **Phase 0 — Foundation, Architecture & Infra**  | Repository structure, governance, standards, architecture, ADRs, pnpm workspaces, TS, ESLint, Prettier, Docker, env/secrets | **In Progress (Step 0.6 Complete)** |
-| **Phase 1 — App Scaffolding & Database Schema** | App framework setup, Prisma schema/migrations, seed data, and CI quality gates                                              | Planned                             |
-| **Phase 2 — Core Domain & API**                 | Catalog, pricing, promotions, inventory, cart, checkout, and REST API foundation                                            | Planned                             |
-| **Phase 3 — Storefront & Ops Console**          | Customer storefront and Business Manager-inspired Operations Console                                                        | Planned                             |
-| **Phase 4 — Providers, Orders & Security**      | Simulated payment/shipping/tax providers, order/return lifecycle, RBAC, and audit logging                                   | Planned                             |
-| **Phase 5 — Quality, Performance & CI/CD**      | Full test suites, security verification, performance benchmarks, and automated pipelines                                    | Planned                             |
+| Phase                                           | Focus                                                                                                                         | Status                              |
+| :---------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------- | :---------------------------------- |
+| **Phase 0 — Foundation, Architecture & CI**     | Repository structure, governance, standards, architecture, ADRs, pnpm, TS, ESLint, Prettier, Docker, env/secrets, CI pipeline | **In Progress (Step 0.7 Complete)** |
+| **Phase 1 — App Scaffolding & Database Schema** | App framework setup, Prisma schema/migrations, seed data, and runtime integration tests                                       | Planned                             |
+| **Phase 2 — Core Domain & API**                 | Catalog, pricing, promotions, inventory, cart, checkout, and REST API foundation                                              | Planned                             |
+| **Phase 3 — Storefront & Ops Console**          | Customer storefront and Business Manager-inspired Operations Console                                                          | Planned                             |
+| **Phase 4 — Providers, Orders & Security**      | Simulated payment/shipping/tax providers, order/return lifecycle, RBAC, and audit logging                                     | Planned                             |
+| **Phase 5 — Quality, Performance & CI/CD**      | Full test suites, security verification, performance benchmarks, and automated pipelines                                      | Planned                             |
 
 ---
 
@@ -201,10 +203,10 @@ CommerceX/
 │   ├── e2e/                             # End-to-end browser and workflow tests
 │   ├── security/                        # Security and authorization test suites
 │   └── performance/                     # Load and performance test scripts
-├── scripts/                             # Repository utility scripts (includes check-env.mjs)
+├── scripts/                             # Repository utility scripts (check-env.mjs & check-env.test.mjs)
 ├── postman/                             # API collections and environment templates
 ├── .github/
-│   ├── workflows/                       # CI/CD pipeline definitions
+│   ├── workflows/                       # GitHub Actions CI pipeline (ci.yml)
 │   ├── ISSUE_TEMPLATE/                  # Bug report and feature request templates
 │   └── pull_request_template.md         # Pull request checklist and template
 ├── compose.yaml                         # Local Docker Compose stack (PostgreSQL 16 + Redis 7)
@@ -222,9 +224,9 @@ CommerceX/
 
 ## Current Project Status
 
-- **Phase:** Phase 0, Step 0.6 — Environment Configuration & Secrets Management Complete.
-- **Implemented:** Repository foundation (Step 0.1), architecture & ADR documentation (Step 0.2), pnpm workspaces & strict TypeScript foundation (Step 0.3), ESLint & Prettier quality foundation (Step 0.4), local Docker Compose services for PostgreSQL (`postgres:16-alpine`) and Redis (`redis:7-alpine`) (Step 0.5), and environment/secrets management foundation with `scripts/check-env.mjs` (`env:check`), categorized `.env.example`, hardened `.gitignore`, and configuration boundary documentation (Step 0.6).
-- **Not Yet Implemented:** Application framework installation (Next.js, React, Fastify), Prisma ORM & migrations, BullMQ workers, Redis application caching, functional storefront/console/API code, and GitHub Actions workflows.
+- **Phase:** Phase 0, Step 0.7 — Git Workflow, Pull Request Standards & CI Pipeline Complete.
+- **Implemented:** Repository foundation (Step 0.1), architecture & ADR documentation (Step 0.2), pnpm workspaces & strict TypeScript foundation (Step 0.3), ESLint & Prettier quality foundation (Step 0.4), local Docker Compose services for PostgreSQL (`postgres:16-alpine`) and Redis (`redis:7-alpine`) (Step 0.5), environment/secrets management with `scripts/check-env.mjs` (Step 0.6), and contributor Git workflow ([git-workflow.md](documentation/04-engineering-standards/git-workflow.md)), recommended GitHub settings ([github-repository-settings.md](documentation/04-engineering-standards/github-repository-settings.md)), enhanced PR template, `env:test`, `check` script, and GitHub Actions CI ([ci.yml](.github/workflows/ci.yml)) (Step 0.7).
+- **Not Yet Implemented:** Application framework installation (Next.js, React, Fastify), Prisma ORM & migrations, BullMQ workers, Redis application caching, functional storefront/console/API code, and deployment pipelines (note: GitHub branch protection rules must be enabled manually in repository settings).
 
 ---
 

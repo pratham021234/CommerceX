@@ -170,15 +170,18 @@ Apply design patterns deliberately to solve concrete commerce complexity—never
 
 ## 14. Git Conventions
 
+See [Git Workflow Guide](git-workflow.md) and [GitHub Repository Settings Guide](github-repository-settings.md) for detailed commands and governance.
+
 - **Default Branch:** `main` is the primary integration branch and must always remain clean and buildable.
-- **Branch Naming:** Create short-lived feature/fix branches from `main`:
-  - `feat/<scope-or-summary>`
-  - `fix/<scope-or-summary>`
-  - `docs/<scope-or-summary>`
-  - `refactor/<scope-or-summary>`
-  - `test/<scope-or-summary>`
-  - `chore/<scope-or-summary>`
-- **Clean History:** Keep commits atomic and scoped to a single logical change. Never commit generated build artifacts, `node_modules/`, local `.env` files, or IDE junk.
+- **Branch Naming:** Create short-lived branches from `main`:
+  - `feature/<short-description>`
+  - `fix/<short-description>`
+  - `hotfix/<short-description>`
+  - `docs/<short-description>`
+  - `refactor/<short-description>`
+  - `test/<short-description>`
+  - `chore/<short-description>`
+- **Clean History:** Keep commits atomic and scoped to a single logical change. Never commit generated build artifacts, `node_modules/`, local `.env` files, or IDE junk. Never rewrite shared `main` history or rename `main`.
 
 ---
 
@@ -194,7 +197,7 @@ Follow the [Conventional Commits](https://www.conventionalcommits.org/) specific
 [optional footer(s)]
 ```
 
-- **Allowed types:** `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
+- **Allowed types:** `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `build`, `ci`, `perf`, `revert`.
 - **Rules:**
   - Use imperative, lowercase summary lines under 72 characters without a trailing period (e.g., `feat(catalog): add master and variant product entities`).
   - Scope should match the module or documentation area (e.g., `product`, `pricing`, `checkout`, `ops-console`, `ci`, `security`).
@@ -207,6 +210,6 @@ Before opening or merging a pull request:
 
 1. Complete all sections of `.github/pull_request_template.md`.
 2. Keep PRs focused and reviewable; split large cross-cutting efforts into logical incremental PRs.
-3. Ensure `format:check`, `lint`, `typecheck`, `typecheck:workspaces`, and all automated test suites (once configured) pass cleanly with zero unapproved exceptions.
+3. Ensure `pnpm run check` (`format:check`, `lint`, `typecheck`, `typecheck:workspaces`, `env:test`), all automated test suites (once configured), and CI jobs pass cleanly with zero unapproved exceptions.
 4. Confirm documentation, `.env.example` (if new config keys were added), and `CHANGELOG.md` are updated where appropriate.
 5. Verify no secrets, credentials, or unintended files appear in the diff.
