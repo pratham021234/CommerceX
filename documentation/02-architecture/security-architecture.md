@@ -6,16 +6,16 @@ This document defines authentication, authorization, session security, ownership
 
 ## 1. Roles & Access Matrix
 
-| Role | Context | Scope & Permissions |
-| :--- | :--- | :--- |
-| **Guest** | Storefront | Browse active catalog/categories/search, manage own anonymous guest cart, initiate checkout. |
-| **Customer** | Storefront | All Guest capabilities + manage own profile, addresses, wishlist, submit product reviews, view own orders, request returns on own orders. |
-| **Support Agent** | Operations | Read-only customer lookup, read order/return details, assist with return status inquiries (no catalog/pricing/RBAC mutations). |
-| **Merchandiser** | Operations | Create/update master products, variants, categories, content blocks, and moderate reviews. |
-| **Inventory Manager** | Operations | View inventory, perform audited stock adjustments, update safety stock, inspect reservations and ledger. |
-| **Promotion Manager** | Operations | Create/update price books, price entries, promotional campaigns, and coupon codes. |
-| **Order Manager** | Operations | Manage order fulfillment transitions, cancellations, return approvals, and simulated refund triggers. |
-| **Administrator** | Operations | Full Operations Console permissions, including operator account lifecycle, role assignments, and audit log inspection. |
+| Role                  | Context    | Scope & Permissions                                                                                                                       |
+| :-------------------- | :--------- | :---------------------------------------------------------------------------------------------------------------------------------------- |
+| **Guest**             | Storefront | Browse active catalog/categories/search, manage own anonymous guest cart, initiate checkout.                                              |
+| **Customer**          | Storefront | All Guest capabilities + manage own profile, addresses, wishlist, submit product reviews, view own orders, request returns on own orders. |
+| **Support Agent**     | Operations | Read-only customer lookup, read order/return details, assist with return status inquiries (no catalog/pricing/RBAC mutations).            |
+| **Merchandiser**      | Operations | Create/update master products, variants, categories, content blocks, and moderate reviews.                                                |
+| **Inventory Manager** | Operations | View inventory, perform audited stock adjustments, update safety stock, inspect reservations and ledger.                                  |
+| **Promotion Manager** | Operations | Create/update price books, price entries, promotional campaigns, and coupon codes.                                                        |
+| **Order Manager**     | Operations | Manage order fulfillment transitions, cancellations, return approvals, and simulated refund triggers.                                     |
+| **Administrator**     | Operations | Full Operations Console permissions, including operator account lifecycle, role assignments, and audit log inspection.                    |
 
 ---
 
@@ -86,6 +86,7 @@ sequenceDiagram
 ## 5. IDOR / BOLA Prevention & Testing Strategy
 
 Broken Object Level Authorization (BOLA / IDOR) is prevented by design:
+
 1. **Repository-Level Tenant/Owner Scoping:** Storefront customer queries require `customerId` as a mandatory parameter (`findByIdForCustomer(orderId, customerId)`), executing `WHERE id = $1 AND customer_id = $2`. Unscoped `findById(orderId)` methods are prohibited for storefront customer handlers.
 2. **Opaque Non-Sequential IDs:** Use UUIDv4/UUIDv7 or ULID identifiers rather than guessable auto-incrementing integers (`1001`, `1002`) for external resource IDs.
 3. **Dedicated Security Tests (`tests/security/`):** Mandatory negative tests verify that Customer A receives `403`/`404` when attempting to read, modify, cancel, or request returns for Customer B's orders, carts, addresses, or profile, and that unprivileged Operations roles (e.g., `Support Agent`) receive `403` on catalog/price/RBAC mutation endpoints.

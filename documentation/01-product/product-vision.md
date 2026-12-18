@@ -25,11 +25,13 @@ CommerceX serves two primary user groups in its simulated retail operating model
 ## 3. Customer Personas
 
 ### Persona C1: Everyday Browser / Registered Shopper ("Maya")
+
 - **Context:** Shops across desktop and mobile web for apparel, electronics, or lifestyle goods.
 - **Goals:** Quickly search and filter products, inspect variant availability (size/color), view transparent pricing and active promotions, save items in a persistent cart, and check out reliably.
 - **Pain Points:** Out-of-stock surprises late in checkout, confusing coupon error messages, broken cart state across sessions, and unclear order/return status updates.
 
 ### Persona C2: Guest / Express Checkout Shopper ("Alex")
+
 - **Context:** Arrives directly on a product page and wants to purchase without mandatory upfront account creation.
 - **Goals:** Add items to a guest basket, estimate shipping and tax accurately, complete simulated payment in minimal steps, and receive a clear order confirmation reference.
 - **Pain Points:** Forced registration walls before checkout, slow page transitions, and lost basket contents on page reload.
@@ -39,16 +41,19 @@ CommerceX serves two primary user groups in its simulated retail operating model
 ## 4. Operations Personas
 
 ### Persona O1: Merchandiser & Pricing Specialist ("Priya")
+
 - **Context:** Manages product catalogs, category assignments, master/variant attributes, price books, and promotional campaigns in the Commerce Operations Console.
 - **Goals:** Create and update products safely, configure tiered or coupon-based promotions with effective date windows, and preview storefront merchandising impact without developer intervention.
 - **Pain Points:** Accidental price overrides without validation, overlapping promotion conflicts, and lack of visibility into who changed catalog or pricing records.
 
 ### Persona O2: Inventory & Fulfillment Operator ("David")
+
 - **Context:** Monitors stock levels across simulated inventory lists, investigates order holds, and processes order status transitions and return requests.
 - **Goals:** Adjust stock allocations accurately, prevent overselling during concurrent checkouts, track order lifecycle states, and issue simulated refunds/returns with full audit traceability.
 - **Pain Points:** Race conditions on low-stock SKUs, inconsistent order state transitions, and missing audit trails for manual adjustments.
 
 ### Persona O3: Platform & Security Administrator ("Elena")
+
 - **Context:** Oversees operator accounts, role assignments, system health, and operational audit logs.
 - **Goals:** Enforce least-privilege Role-Based Access Control (RBAC), inspect administrative audit trails, and verify simulated provider integration health.
 - **Pain Points:** Over-privileged admin accounts, untracked configuration mutations, and opaque error diagnostics.

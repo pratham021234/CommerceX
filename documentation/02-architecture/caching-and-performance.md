@@ -7,11 +7,13 @@ This document defines what may and may not be cached in Redis, cache isolation a
 ## 1. Authoritative Truth vs. Cacheable Data
 
 ### Strictly Non-Authoritative (Never Trusted From Cache for Decisions)
+
 - **Inventory Quantities for Checkout:** Never authorize inventory reservations from cached `AvailableToSell`. Final stock validation and reservation always run transactionally in PostgreSQL (`SELECT ... FOR UPDATE`).
 - **Pricing & Promotions for Order Totals:** Never compute final checkout line prices, discounts, or order totals from cached catalog/price snapshots. Checkout always resolves authoritative prices and promotions from PostgreSQL.
 - **Payment & Order State:** Never use Redis as the primary store for payment attempts, checkout idempotency truth, or order status.
 
 ### Safe Candidates for Selective Redis Caching
+
 1. **Public Category Tree & Navigation Menus:** Read-heavy, low-churn storefront navigation (`ttl: 5–15 min`, invalidated on category mutation).
 2. **Public Product Detail & Listing Read Projections:** Active SKU details and non-personalized display prices (`ttl: 1–5 min`, invalidated on product/price mutation). Note: availability badges in PDP/PLP may be briefly cached or queried fresh, while cart/checkout always verifies PostgreSQL.
 3. **Published Content Blocks:** Homepage banners and static CMS slots (`ttl: 5–15 min`, invalidated on publish).

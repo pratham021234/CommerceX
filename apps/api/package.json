@@ -5,6 +5,7 @@
   "type": "module",
   "description": "CommerceX REST API, application orchestration, persistence, and background workers",
   "scripts": {
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

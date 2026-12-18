@@ -80,19 +80,19 @@ CommerceX uses a **modular monolith** architecture structured inside a TypeScrip
 
 ## Proposed Technology Stack (Not Yet Implemented)
 
-> **Status Note:** In Phase 0, Step 0.3, only the **pnpm workspace structure** and **strict TypeScript foundation** (`typescript` devDependency) have been initialized. Application frameworks (Next.js, React, Fastify, Prisma, Redis, BullMQ), runtime services, and business logic are **not** installed or implemented yet. The stack below reflects the architectural target documented in [ADRs 001–012](documentation/09-architecture-decisions/README.md).
+> **Status Note:** In Phase 0, Steps 0.3–0.4, the **pnpm workspace structure**, **strict TypeScript foundation**, and **ESLint + Prettier code quality foundation** (`typescript`, `eslint`, `typescript-eslint`, `prettier`, `eslint-config-prettier` devDependencies) have been initialized. Application frameworks (Next.js, React, Fastify, Prisma, Redis, BullMQ), runtime services, and business logic are **not** installed or implemented yet. The stack below reflects the architectural target documented in [ADRs 001–012](documentation/09-architecture-decisions/README.md).
 
-| Layer | Proposed Technology |
-| :--- | :--- |
-| Language | TypeScript (strict mode) on Node.js 24 LTS (`tsconfig.base.json` initialized) |
-| Monorepo & Tooling | **pnpm workspaces** (`pnpm-workspace.yaml` initialized); ESLint & Prettier planned |
-| Frontend (Storefront & Ops Console) | Next.js, React, TypeScript, CSS Modules / SCSS |
-| Backend API & Validation | Fastify (`/api/v1` REST), Zod runtime schemas, OpenAPI, Pino structured logging |
-| Persistence | PostgreSQL (authoritative store + initial full-text search behind `SearchPort`), Prisma ORM, integer minor-unit money |
-| Caching & Background Jobs | Redis (non-authoritative cache & rate limiting) + BullMQ (outbox, reconciliation, reservation expiry) |
-| Testing | Vitest + `fastify.inject()` (unit, integration, contract, security), Playwright (E2E), k6 (performance) |
-| Containerization & CI/CD | Docker, Docker Compose, GitHub Actions |
-| API Testing & Docs | OpenAPI, Postman collections |
+| Layer                               | Proposed Technology                                                                                                             |
+| :---------------------------------- | :------------------------------------------------------------------------------------------------------------------------------ |
+| Language                            | TypeScript (strict mode, `~6.0.3` for typed lint compatibility) on Node.js 24 LTS (`tsconfig.base.json` initialized)            |
+| Monorepo & Tooling                  | **pnpm workspaces** (`pnpm-workspace.yaml`), **ESLint** (`eslint.config.js`), and **Prettier** (`.prettierrc.json`) initialized |
+| Frontend (Storefront & Ops Console) | Next.js, React, TypeScript, CSS Modules / SCSS                                                                                  |
+| Backend API & Validation            | Fastify (`/api/v1` REST), Zod runtime schemas, OpenAPI, Pino structured logging                                                 |
+| Persistence                         | PostgreSQL (authoritative store + initial full-text search behind `SearchPort`), Prisma ORM, integer minor-unit money           |
+| Caching & Background Jobs           | Redis (non-authoritative cache & rate limiting) + BullMQ (outbox, reconciliation, reservation expiry)                           |
+| Testing                             | Vitest + `fastify.inject()` (unit, integration, contract, security), Playwright (E2E), k6 (performance)                         |
+| Containerization & CI/CD            | Docker, Docker Compose, GitHub Actions                                                                                          |
+| API Testing & Docs                  | OpenAPI, Postman collections                                                                                                    |
 
 ---
 
@@ -102,6 +102,19 @@ CommerceX uses a **modular monolith** architecture structured inside a TypeScrip
 - Apply SOLID principles, explicit error hierarchies, structured logging, and schema-based input validation across all boundaries.
 - Maintain comprehensive engineering standards documented in [Engineering Standards](documentation/04-engineering-standards/engineering-standards.md).
 - Record major architectural trade-offs in Architecture Decision Records (ADRs).
+
+### Quality Verification Commands
+
+```text
+pnpm run lint                   # Run type-aware ESLint checks across the repository
+pnpm run lint:fix               # Auto-fix safe ESLint issues
+pnpm run format                 # Format files with Prettier
+pnpm run format:check           # Verify deterministic Prettier formatting
+pnpm run typecheck              # Run root TypeScript project reference build check
+pnpm run typecheck:workspaces   # Run tsc --noEmit across all 8 workspaces
+```
+
+> On Windows systems where PowerShell blocks `.ps1` shims, invoke `pnpm.cmd run <script>`.
 
 ---
 
@@ -129,14 +142,14 @@ CommerceX plans a multi-layered testing pyramid organized under `tests/`:
 
 ## Development Roadmap
 
-| Phase | Focus | Status |
-| :--- | :--- | :--- |
-| **Phase 0 — Foundation, Architecture & Monorepo** | Repository structure, governance, standards, architecture blueprints, ADRs, pnpm workspaces, and TypeScript foundation | **In Progress (Step 0.3 Complete)** |
-| **Phase 1 — Tooling & Local Infrastructure** | ESLint, Prettier, Docker/PostgreSQL/Redis local environment, and CI quality gates | Planned |
-| **Phase 2 — Core Domain & API** | Catalog, pricing, promotions, inventory, cart, checkout, and REST API foundation | Planned |
-| **Phase 3 — Storefront & Ops Console** | Customer storefront and Business Manager-inspired Operations Console | Planned |
-| **Phase 4 — Providers, Orders & Security** | Simulated payment/shipping/tax providers, order/return lifecycle, RBAC, and audit logging | Planned |
-| **Phase 5 — Quality, Performance & CI/CD** | Full test suites, security verification, performance benchmarks, and automated pipelines | Planned |
+| Phase                                            | Focus                                                                                                                         | Status                              |
+| :----------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------- | :---------------------------------- |
+| **Phase 0 — Foundation, Architecture & Quality** | Repository structure, governance, standards, architecture blueprints, ADRs, pnpm workspaces, TypeScript, ESLint, and Prettier | **In Progress (Step 0.4 Complete)** |
+| **Phase 1 — Local Infrastructure & CI**          | Docker/PostgreSQL/Redis local environment, database foundation, and CI quality gates                                          | Planned                             |
+| **Phase 2 — Core Domain & API**                  | Catalog, pricing, promotions, inventory, cart, checkout, and REST API foundation                                              | Planned                             |
+| **Phase 3 — Storefront & Ops Console**           | Customer storefront and Business Manager-inspired Operations Console                                                          | Planned                             |
+| **Phase 4 — Providers, Orders & Security**       | Simulated payment/shipping/tax providers, order/return lifecycle, RBAC, and audit logging                                     | Planned                             |
+| **Phase 5 — Quality, Performance & CI/CD**       | Full test suites, security verification, performance benchmarks, and automated pipelines                                      | Planned                             |
 
 ---
 
@@ -178,7 +191,10 @@ CommerceX/
 │   ├── workflows/                       # CI/CD pipeline definitions
 │   ├── ISSUE_TEMPLATE/                  # Bug report and feature request templates
 │   └── pull_request_template.md         # Pull request checklist and template
-├── package.json                         # Root private monorepo manifest & typecheck scripts
+├── eslint.config.js                     # ESLint flat config with type-aware TypeScript rules
+├── .prettierrc.json                     # Deterministic Prettier formatting rules
+├── .prettierignore                      # Prettier exclusion patterns
+├── package.json                         # Root private monorepo manifest & quality scripts
 ├── pnpm-workspace.yaml                  # Workspace discovery (apps/* and packages/*)
 ├── pnpm-lock.yaml                       # Deterministic workspace lockfile
 ├── tsconfig.base.json                   # Strict shared TypeScript compiler baseline
@@ -189,9 +205,9 @@ CommerceX/
 
 ## Current Project Status
 
-- **Phase:** Phase 0, Step 0.3 — Monorepo, pnpm Workspaces, and TypeScript Foundation Complete.
-- **Implemented:** Repository foundation (Step 0.1), full architecture & ADR documentation (Step 0.2), pnpm workspace configuration (`apps/*`, `packages/*`), all 8 private workspace packages with dependency boundaries, strict `tsconfig` foundations (browser vs. server), minimal placeholder entry points, and passing `typecheck` / `typecheck:workspaces` verification.
-- **Not Yet Implemented:** Functional storefront pages, Operations Console UI, backend API routes, business domain logic, Prisma schema/migrations, ESLint/Prettier, Docker Compose, PostgreSQL/Redis runtime, and GitHub Actions workflows.
+- **Phase:** Phase 0, Step 0.4 — ESLint, Prettier, and Code Quality Foundation Complete.
+- **Implemented:** Repository foundation (Step 0.1), architecture & ADR documentation (Step 0.2), pnpm workspaces & strict TypeScript foundation (Step 0.3), ESLint flat configuration with `typescript-eslint` typed linting, Prettier formatting rules, root & workspace quality scripts, and corrected package boundary documentation.
+- **Not Yet Implemented:** Functional storefront pages, Operations Console UI, backend API routes, business domain logic, Prisma schema/migrations, Docker Compose, PostgreSQL/Redis runtime, and GitHub Actions workflows.
 
 ---
 
@@ -200,6 +216,7 @@ CommerceX/
 CommerceX is an independently developed commerce engineering project. It is not an official Salesforce product and has not been deployed on Salesforce B2C Commerce. Its locally implemented commerce workflows and administrative console are independent implementations inspired by commerce engineering concepts.
 
 Specifically:
+
 - There is **no** connection to a Salesforce B2C Commerce sandbox, Business Manager instance, OCAPI/SCAPI runtime, SFRA cartridge pipeline, or Salesforce credentials.
 - No code in this repository runs inside the SFCC Rhino/Server-Side JavaScript runtime or ISML template engine.
 - Whenever SFCC terminology or patterns are referenced (in [documentation/03-sfcc-concepts/](documentation/03-sfcc-concepts/README.md) and elsewhere), CommerceX will clearly distinguish between official SFCC platform behavior and CommerceX's independent local architectural equivalents.

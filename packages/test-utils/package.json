@@ -18,6 +18,7 @@
     "@commercex/shared": "workspace:*"
   },
   "scripts": {
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   }
 }

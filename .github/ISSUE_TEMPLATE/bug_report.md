@@ -1,9 +1,9 @@
 ---
 name: Bug Report
 about: Report a defect or unexpected behavior in CommerceX
-title: "[BUG] "
+title: '[BUG] '
 labels: bug
-assignees: ""
+assignees: ''
 ---
 
 ## Description

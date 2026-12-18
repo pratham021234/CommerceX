@@ -17,33 +17,34 @@ This document defines the conceptual data ownership, key entities, relationships
 
 ## 2. Core Entity Ownership by Module
 
-| Module | Core Tables / Entities | Key Relationships & Notes |
-| :--- | :--- | :--- |
-| **Identity & Auth** | `auth_accounts`, `sessions`, `password_reset_tokens` | `auth_accounts` stores email, Argon2id hash, actor type (`CUSTOMER` vs `OPERATOR`), status. |
-| **Authorization** | `roles`, `permissions`, `role_permissions`, `operator_role_assignments` | Linked only to `OPERATOR` accounts; audited on mutation. |
-| **Customer** | `customers`, `customer_addresses`, `wishlist_items` | `customers.auth_account_id` 1:1; `wishlist_items` references `product_variants(id)`. |
-| **Catalogue** | `master_products`, `product_variants`, `product_attributes`, `product_media` | `product_variants` owns unique `sku` and lifecycle status (`DRAFT`, `ACTIVE`, `DISCONTINUED`). |
-| **Category & Merchandising** | `categories`, `category_product_assignments` | Self-referencing `categories.parent_id` with acyclic validation. |
-| **Search** | `product_search_documents` | Projection table with PostgreSQL `tsvector` index refreshed synchronously or via BullMQ job. |
-| **Pricing** | `price_books`, `price_entries` | `price_entries` holds `(price_book_id, variant_id, currency_code, unit_amount_minor, valid_from, valid_to)`. |
-| **Promotions** | `promotions`, `coupon_codes`, `coupon_redemptions` | Tracks priority, stackability flag, exclusion group, usage limits, and per-order redemption records. |
-| **Inventory** | `inventory_records`, `inventory_reservations`, `inventory_ledger_entries` | `inventory_records` keyed by `variant_id`; holds `on_hand`, `reserved`, `safety_stock`. |
-| **Cart** | `carts`, `cart_line_items`, `cart_applied_coupons` | Supports `guest_token_hash` or `customer_id`; `status` (`ACTIVE`, `MERGED`, `CONVERTED`, `EXPIRED`). |
-| **Checkout** | `checkout_idempotency_keys` | Stores `(idempotency_key, actor_scope, request_hash, status, response_payload, expires_at)`. |
-| **Orders** | `orders`, `order_line_items`, `order_promotion_snapshots`, `order_status_history` | Immutable snapshots of SKU title, unit price minor units, discounts, shipping, and tax at order placement. |
-| **Payment** | `payment_transactions`, `payment_attempts`, `refund_transactions` | Linked to `order_id`; stores provider reference, status, amount minor units, and sanitized status metadata only. |
-| **Shipping** | `shipping_methods`, `shipments` | `shipments` tracks carrier simulation reference, method code, and tracking state. |
-| **Tax** | `tax_calculations` | Stores simulated jurisdiction breakdown snapshot per order. |
-| **Returns** | `return_requests`, `return_line_items` | Enforces cumulative returned quantity <= original `order_line_items.quantity`. |
-| **Content & Reviews** | `content_blocks`, `product_reviews` | `product_reviews` enforces unique `(customer_id, variant_or_master_id)` and moderation status. |
-| **Notifications** | `email_outbox` | Transactional outbox rows processed asynchronously by BullMQ workers. |
-| **Audit** | `audit_logs` | Append-only operational audit trail with actor, action, target, correlation ID, and redacted diff. |
+| Module                       | Core Tables / Entities                                                            | Key Relationships & Notes                                                                                        |
+| :--------------------------- | :-------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------- |
+| **Identity & Auth**          | `auth_accounts`, `sessions`, `password_reset_tokens`                              | `auth_accounts` stores email, Argon2id hash, actor type (`CUSTOMER` vs `OPERATOR`), status.                      |
+| **Authorization**            | `roles`, `permissions`, `role_permissions`, `operator_role_assignments`           | Linked only to `OPERATOR` accounts; audited on mutation.                                                         |
+| **Customer**                 | `customers`, `customer_addresses`, `wishlist_items`                               | `customers.auth_account_id` 1:1; `wishlist_items` references `product_variants(id)`.                             |
+| **Catalogue**                | `master_products`, `product_variants`, `product_attributes`, `product_media`      | `product_variants` owns unique `sku` and lifecycle status (`DRAFT`, `ACTIVE`, `DISCONTINUED`).                   |
+| **Category & Merchandising** | `categories`, `category_product_assignments`                                      | Self-referencing `categories.parent_id` with acyclic validation.                                                 |
+| **Search**                   | `product_search_documents`                                                        | Projection table with PostgreSQL `tsvector` index refreshed synchronously or via BullMQ job.                     |
+| **Pricing**                  | `price_books`, `price_entries`                                                    | `price_entries` holds `(price_book_id, variant_id, currency_code, unit_amount_minor, valid_from, valid_to)`.     |
+| **Promotions**               | `promotions`, `coupon_codes`, `coupon_redemptions`                                | Tracks priority, stackability flag, exclusion group, usage limits, and per-order redemption records.             |
+| **Inventory**                | `inventory_records`, `inventory_reservations`, `inventory_ledger_entries`         | `inventory_records` keyed by `variant_id`; holds `on_hand`, `reserved`, `safety_stock`.                          |
+| **Cart**                     | `carts`, `cart_line_items`, `cart_applied_coupons`                                | Supports `guest_token_hash` or `customer_id`; `status` (`ACTIVE`, `MERGED`, `CONVERTED`, `EXPIRED`).             |
+| **Checkout**                 | `checkout_idempotency_keys`                                                       | Stores `(idempotency_key, actor_scope, request_hash, status, response_payload, expires_at)`.                     |
+| **Orders**                   | `orders`, `order_line_items`, `order_promotion_snapshots`, `order_status_history` | Immutable snapshots of SKU title, unit price minor units, discounts, shipping, and tax at order placement.       |
+| **Payment**                  | `payment_transactions`, `payment_attempts`, `refund_transactions`                 | Linked to `order_id`; stores provider reference, status, amount minor units, and sanitized status metadata only. |
+| **Shipping**                 | `shipping_methods`, `shipments`                                                   | `shipments` tracks carrier simulation reference, method code, and tracking state.                                |
+| **Tax**                      | `tax_calculations`                                                                | Stores simulated jurisdiction breakdown snapshot per order.                                                      |
+| **Returns**                  | `return_requests`, `return_line_items`                                            | Enforces cumulative returned quantity <= original `order_line_items.quantity`.                                   |
+| **Content & Reviews**        | `content_blocks`, `product_reviews`                                               | `product_reviews` enforces unique `(customer_id, variant_or_master_id)` and moderation status.                   |
+| **Notifications**            | `email_outbox`                                                                    | Transactional outbox rows processed asynchronously by BullMQ workers.                                            |
+| **Audit**                    | `audit_logs`                                                                      | Append-only operational audit trail with actor, action, target, correlation ID, and redacted diff.               |
 
 ---
 
 ## 3. Critical Business Consistency & Transaction Boundaries
 
 ### A. Inventory Consistency & Concurrency Protection
+
 - **Formula:**
   $$\text{AvailableToSell} = \text{OnHand} - \text{Reserved} - \text{SafetyStock}$$
 - **Database Invariants (`CHECK` Constraints):**
@@ -78,18 +79,22 @@ sequenceDiagram
 ```
 
 ### B. Pricing & Order Snapshot Immutability
+
 - Cart views dynamically compute live prices from `price_books` and `promotions`.
 - At checkout submission, prices, discounts, shipping, and tax are recomputed server-side inside the checkout flow and frozen into `order_line_items` and `orders`.
 - Later edits to a `PriceBook` or `Promotion` in the Operations Console **never** alter historical `orders`.
 
 ### C. Promotion Redemption Concurrency
+
 - Promotion global usage limits (`max_total_uses`) and per-customer limits (`max_uses_per_customer`) are enforced inside the checkout transaction by locking the `promotion` / `coupon_code` row or using conditional atomic increments (`UPDATE coupon_codes SET redeemed_count = redeemed_count + 1 WHERE id = $1 AND redeemed_count < max_uses`) before creating `coupon_redemptions`.
 
 ### D. Guest-to-Customer Cart Merge
+
 - On customer login with an active guest cart cookie:
   1. Open a transaction locking both the guest cart and the customer's active cart (if any).
   2. For each line item in the guest cart: validate SKU is `ACTIVE`, merge quantities into the customer cart capped by max line-item quantity and current `AvailableToSell`, and surface adjustment warnings if capped.
   3. Mark the guest cart status as `MERGED` and clear/rotate the guest cart cookie.
 
 ### E. Transactional Outbox for Side Effects
+
 - Order confirmation emails and search-index update triggers are written to `email_outbox` (or outbox tables) within the **same PostgreSQL transaction** as the order creation or catalog mutation, guaranteeing that committed database state is never lost if Redis/BullMQ is momentarily unavailable.

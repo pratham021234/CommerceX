@@ -1,9 +1,9 @@
 ---
 name: Feature Request
 about: Propose a new capability, enhancement, or documentation improvement
-title: "[FEAT] "
+title: '[FEAT] '
 labels: enhancement
-assignees: ""
+assignees: ''
 ---
 
 ## Summary

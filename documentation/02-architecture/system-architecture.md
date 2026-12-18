@@ -9,11 +9,13 @@
 CommerceX adopts a **modular monolith** architecture hosted inside a single TypeScript monorepo (`apps/` and `packages/`).
 
 ### What a Modular Monolith Means in CommerceX
+
 - **Single Backend Runtime (`apps/api`):** All 20 commerce domain capabilities execute inside one cohesive Fastify application process (paired with BullMQ background worker execution), backed by a primary PostgreSQL database and Redis for transient infrastructure state.
 - **Strict Logical Boundaries:** Inside the monolith, business domains (Catalogue, Pricing, Promotions, Inventory, Cart, Checkout, Orders, Payment, etc.) are isolated into well-defined internal modules and shared domain packages with explicit public application/port boundaries.
 - **Logical Data Ownership:** Although deployed on a single PostgreSQL instance, each module owns its tables and invariants. Cross-module operations never reach directly into another module's persistence tables; they invoke explicit application use cases or domain ports.
 
 ### Why Modular Monolith Over Microservices at This Stage
+
 1. **Transactional Integrity Across Commerce Flows:** Checkout requires atomic coordination across cart validation, pricing recalculation, promotion usage limits, inventory reservation, and order creation. A single ACID PostgreSQL transaction avoids premature distributed sagas and two-phase commit complexity.
 2. **Local Portability & Zero Ops Tax:** The project must run reliably on a single developer workstation via Docker Compose without Kubernetes, service meshes, distributed tracing collectors, or multi-repo CI orchestration.
 3. **Refactoring Velocity:** Module boundaries can be refined quickly using TypeScript compiler checks and workspace lint boundaries before any physical network splits harden early assumptions.
@@ -94,6 +96,7 @@ flowchart TB
 ## 4. Independent Applications
 
 ### A. Storefront — `apps/storefront`
+
 - **Technology:** Next.js (App Router), React, TypeScript, CSS Modules / SCSS, accessible component primitives.
 - **Responsibilities:**
   - Customer-facing retail shopping experience.
@@ -105,6 +108,7 @@ flowchart TB
 - **Strict Constraints:** Consumes only `apps/api` over `/api/v1`. Never accesses PostgreSQL, Redis, or `packages/domain` internal infrastructure directly.
 
 ### B. Operations Console — `apps/operations`
+
 - **Technology:** Next.js, React, TypeScript, CSS Modules / SCSS.
 - **Responsibilities:**
   - Internal commerce management workflows inspired by enterprise administration consoles (**not** Salesforce Business Manager).
@@ -116,6 +120,7 @@ flowchart TB
 - **Strict Constraints:** Consumes only `apps/api` over `/api/v1` with operator-scoped HTTP-only session cookies and server-enforced RBAC. UI role checks are purely cosmetic; authorization is enforced strictly by `apps/api`.
 
 ### C. API & Background Workers — `apps/api`
+
 - **Technology:** Node.js LTS, TypeScript, Fastify, Zod, Prisma ORM, BullMQ, Pino structured logging.
 - **Responsibilities:**
   - Expose versioned REST endpoints under `/api/v1` for both Storefront and Operations Console.
@@ -129,19 +134,19 @@ flowchart TB
 
 ## 5. Proposed Technology Stack and Rationale
 
-| Layer | Choice | Rationale | Key Trade-off |
-| :--- | :--- | :--- | :--- |
-| **Language** | TypeScript (strict) | End-to-end type safety across domain, API contracts, and React UIs; catches invariant mismatches at compile time. | Compilation step and strict typing discipline required. |
-| **Frontend** | Next.js + React + CSS Modules / SCSS | Industry-standard React SSR/CSR hybrid with strong routing, SEO-friendly storefront rendering, and scoped styling without runtime CSS overhead. | Next.js App Router caching requires care so personalized cart/auth pages are never statically cached. |
-| **Backend** | Fastify (Node.js) | Low overhead, first-class TypeScript support, encapsulation via plugins, schema-friendly validation, built-in `fastify.inject()` testing, Pino logging. | Smaller ecosystem than Express, though Fastify's plugin architecture fits modular monoliths better. |
-| **Validation** | Zod | Runtime schema parsing at HTTP, env, and webhook boundaries with automatic TypeScript inference and OpenAPI schema generation support. | Slight runtime parsing cost at edges (negligible vs DB I/O). |
-| **Primary DB** | PostgreSQL | ACID transactions, row-level locking (`SELECT ... FOR UPDATE`), constraints, JSONB support, and built-in full-text search. | Requires careful migration and indexing discipline. |
-| **ORM** | Prisma | Type-safe schema-driven queries, explicit versioned SQL migrations, clean transaction API (`$transaction`). | Complex locking/FTS queries may use parameterized `$queryRaw` inside repository implementations. |
-| **Monetary Representation** | Integer minor units (`bigint` / `int` cents) + explicit `Money` value object | Eliminates IEEE-754 floating-point rounding errors (e.g., `0.1 + 0.2 !== 0.3`). | Requires explicit currency minor-unit scaling metadata (`USD: 2`, `JPY: 0`). |
-| **Cache & Queues** | Redis + BullMQ | Fast ephemeral caching, distributed rate limiting, and reliable background job retries/backoff without adding RabbitMQ/Kafka. | Redis is non-authoritative; Postgres remains source of truth. |
-| **Search (Initial)** | PostgreSQL Full-Text Search behind `SearchPort` | Zero extra container footprint initially while keeping domain decoupled for future OpenSearch/Algolia/Meilisearch swap. | Less advanced typo tolerance and faceting than dedicated search engines. |
-| **Testing** | Vitest + `fastify.inject()` + Playwright | Fast native ESM/TS test runner, fast in-process HTTP integration tests, and real-browser E2E coverage. | Requires discipline to maintain test data isolation across suites. |
-| **Quality & Ops** | ESLint, Prettier, Docker Compose, GitHub Actions, OpenAPI | Reproducible local stack, automated quality gates, and machine-readable API contracts. | Initial setup investment in Phase 1. |
+| Layer                       | Choice                                                                       | Rationale                                                                                                                                               | Key Trade-off                                                                                         |
+| :-------------------------- | :--------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------- |
+| **Language**                | TypeScript (strict)                                                          | End-to-end type safety across domain, API contracts, and React UIs; catches invariant mismatches at compile time.                                       | Compilation step and strict typing discipline required.                                               |
+| **Frontend**                | Next.js + React + CSS Modules / SCSS                                         | Industry-standard React SSR/CSR hybrid with strong routing, SEO-friendly storefront rendering, and scoped styling without runtime CSS overhead.         | Next.js App Router caching requires care so personalized cart/auth pages are never statically cached. |
+| **Backend**                 | Fastify (Node.js)                                                            | Low overhead, first-class TypeScript support, encapsulation via plugins, schema-friendly validation, built-in `fastify.inject()` testing, Pino logging. | Smaller ecosystem than Express, though Fastify's plugin architecture fits modular monoliths better.   |
+| **Validation**              | Zod                                                                          | Runtime schema parsing at HTTP, env, and webhook boundaries with automatic TypeScript inference and OpenAPI schema generation support.                  | Slight runtime parsing cost at edges (negligible vs DB I/O).                                          |
+| **Primary DB**              | PostgreSQL                                                                   | ACID transactions, row-level locking (`SELECT ... FOR UPDATE`), constraints, JSONB support, and built-in full-text search.                              | Requires careful migration and indexing discipline.                                                   |
+| **ORM**                     | Prisma                                                                       | Type-safe schema-driven queries, explicit versioned SQL migrations, clean transaction API (`$transaction`).                                             | Complex locking/FTS queries may use parameterized `$queryRaw` inside repository implementations.      |
+| **Monetary Representation** | Integer minor units (`bigint` / `int` cents) + explicit `Money` value object | Eliminates IEEE-754 floating-point rounding errors (e.g., `0.1 + 0.2 !== 0.3`).                                                                         | Requires explicit currency minor-unit scaling metadata (`USD: 2`, `JPY: 0`).                          |
+| **Cache & Queues**          | Redis + BullMQ                                                               | Fast ephemeral caching, distributed rate limiting, and reliable background job retries/backoff without adding RabbitMQ/Kafka.                           | Redis is non-authoritative; Postgres remains source of truth.                                         |
+| **Search (Initial)**        | PostgreSQL Full-Text Search behind `SearchPort`                              | Zero extra container footprint initially while keeping domain decoupled for future OpenSearch/Algolia/Meilisearch swap.                                 | Less advanced typo tolerance and faceting than dedicated search engines.                              |
+| **Testing**                 | Vitest + `fastify.inject()` + Playwright                                     | Fast native ESM/TS test runner, fast in-process HTTP integration tests, and real-browser E2E coverage.                                                  | Requires discipline to maintain test data isolation across suites.                                    |
+| **Quality & Ops**           | ESLint, Prettier, Docker Compose, GitHub Actions, OpenAPI                    | Reproducible local stack, automated quality gates, and machine-readable API contracts.                                                                  | Initial setup investment in Phase 1.                                                                  |
 
 ---
 
@@ -156,6 +161,7 @@ flowchart TB
 ## 7. Future Extraction Path
 
 While CommerceX intentionally avoids microservices now, its boundaries preserve clean extraction seams if scale ever warranted it:
+
 - **Search:** Already isolated behind `SearchPort`; indexing can move to an async BullMQ consumer feeding a dedicated search cluster.
 - **Notifications:** Already decoupled via an email outbox table and BullMQ worker.
 - **Catalog / Read Scaling:** Read models can be cached or replicated independently because write models own canonical mutations.

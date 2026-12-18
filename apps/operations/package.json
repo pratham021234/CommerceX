@@ -5,6 +5,7 @@
   "type": "module",
   "description": "CommerceX internal Operations Console web application (inspired by commerce admin workflows, not SFCC Business Manager)",
   "scripts": {
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

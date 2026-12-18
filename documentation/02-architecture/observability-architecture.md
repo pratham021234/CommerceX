@@ -23,13 +23,13 @@ This document defines structured logging, correlation/request ID propagation, er
 
 ## 2. Error Classification & Diagnostic Context
 
-| Category | Base Class | Typical HTTP Status | Logged Level | Examples |
-| :--- | :--- | :---: | :---: | :--- |
-| **Domain Error** | `DomainError` | `409` / `422` | `info` / `warn` | `InsufficientInventoryError`, `PromotionNotEligibleError`, `InvalidOrderTransitionError` |
-| **Validation / Client Error** | `ValidationError` | `400` / `422` | `info` | Zod schema failure, malformed UUID |
-| **Auth / Ownership Error** | `AuthError` / `ForbiddenError` | `401` / `403` / `404` | `warn` | Invalid session, RBAC denial, BOLA/IDOR attempt |
-| **Provider / Dependency Error** | `InfrastructureError` | `502` / `503` | `error` / `warn` | Payment timeout, shipping simulator outage, Redis timeout |
-| **Unhandled / Invariant Bug** | `Error` (unexpected) | `500` | `error` | Unexpected null state, DB connection drop |
+| Category                        | Base Class                     |  Typical HTTP Status  |   Logged Level   | Examples                                                                                 |
+| :------------------------------ | :----------------------------- | :-------------------: | :--------------: | :--------------------------------------------------------------------------------------- |
+| **Domain Error**                | `DomainError`                  |     `409` / `422`     | `info` / `warn`  | `InsufficientInventoryError`, `PromotionNotEligibleError`, `InvalidOrderTransitionError` |
+| **Validation / Client Error**   | `ValidationError`              |     `400` / `422`     |      `info`      | Zod schema failure, malformed UUID                                                       |
+| **Auth / Ownership Error**      | `AuthError` / `ForbiddenError` | `401` / `403` / `404` |      `warn`      | Invalid session, RBAC denial, BOLA/IDOR attempt                                          |
+| **Provider / Dependency Error** | `InfrastructureError`          |     `502` / `503`     | `error` / `warn` | Payment timeout, shipping simulator outage, Redis timeout                                |
+| **Unhandled / Invariant Bug**   | `Error` (unexpected)           |         `500`         |     `error`      | Unexpected null state, DB connection drop                                                |
 
 ---
 

@@ -5,6 +5,7 @@
   "type": "module",
   "description": "CommerceX customer-facing B2C storefront web application",
   "scripts": {
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

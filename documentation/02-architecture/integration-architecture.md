@@ -8,13 +8,13 @@ This document defines external provider port contracts, local mock/simulator ada
 
 ## 1. Integration Ports and Initial Mock Adapters
 
-| Domain Port | Responsibility | Initial Implementation | Future Swappability |
-| :--- | :--- | :--- | :--- |
-| `PaymentProviderPort` | Authorize/capture simulated payment, query status (`getPaymentStatus`), issue refund. | `MockPaymentAdapter` (configurable success, decline, timeout, delayed webhook scenarios). | Stripe / Adyen / Braintree adapter. |
-| `ShippingProviderPort` | Validate destination serviceability, quote shipping methods/rates, create shipment label ref. | `MockShippingAdapter` (weight/zone rate table + simulated outage mode). | EasyPost / Shippo / carrier APIs. |
-| `TaxProviderPort` | Calculate simulated line-item and shipping taxes by jurisdiction. | `MockTaxAdapter` (configurable regional demo rates; explicitly not certified tax compliance). | Avalara / TaxJar / Vertex adapter. |
-| `EmailProviderPort` | Deliver transactional messages (order confirmation, password reset, return updates). | `MockEmailAdapter` (writes rendered payload to local log/dev sink or Mailpit in Docker). | SES / Postmark / SendGrid adapter. |
-| `SearchPort` | Index product projections and execute keyword/facet queries. | `PostgresSearchAdapter` (`tsvector` + GIN indexes + SQL facets). | OpenSearch / Meilisearch / Algolia adapter. |
+| Domain Port            | Responsibility                                                                                | Initial Implementation                                                                        | Future Swappability                         |
+| :--------------------- | :-------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------- | :------------------------------------------ |
+| `PaymentProviderPort`  | Authorize/capture simulated payment, query status (`getPaymentStatus`), issue refund.         | `MockPaymentAdapter` (configurable success, decline, timeout, delayed webhook scenarios).     | Stripe / Adyen / Braintree adapter.         |
+| `ShippingProviderPort` | Validate destination serviceability, quote shipping methods/rates, create shipment label ref. | `MockShippingAdapter` (weight/zone rate table + simulated outage mode).                       | EasyPost / Shippo / carrier APIs.           |
+| `TaxProviderPort`      | Calculate simulated line-item and shipping taxes by jurisdiction.                             | `MockTaxAdapter` (configurable regional demo rates; explicitly not certified tax compliance). | Avalara / TaxJar / Vertex adapter.          |
+| `EmailProviderPort`    | Deliver transactional messages (order confirmation, password reset, return updates).          | `MockEmailAdapter` (writes rendered payload to local log/dev sink or Mailpit in Docker).      | SES / Postmark / SendGrid adapter.          |
+| `SearchPort`           | Index product projections and execute keyword/facet queries.                                  | `PostgresSearchAdapter` (`tsvector` + GIN indexes + SQL facets).                              | OpenSearch / Meilisearch / Algolia adapter. |
 
 ---
 
@@ -98,6 +98,7 @@ sequenceDiagram
 ## 5. BullMQ Background Processing Architecture
 
 ### Queues & Responsibilities
+
 1. **`email-outbox`:** Polls/processes `email_outbox` rows via `EmailProviderPort`, marking rows `SENT` with provider message ID or recording failure metadata.
 2. **`inventory-reservation-expiry`:** Scheduled repeatable job + delayed per-reservation jobs that release `ACTIVE` reservations past `expires_at` if checkout was abandoned or never reconciled.
 3. **`payment-reconciliation`:** Reconciles `UNKNOWN` payment attempts after timeout, also triggered as fallback if webhook arrives late or is missed.
@@ -105,6 +106,7 @@ sequenceDiagram
 5. **`search-reindex`:** Incrementally updates `product_search_documents` when catalog, merchandising, price, or stock availability changes.
 
 ### Reliability Guarantees
+
 - **Retry Strategy & Exponential Backoff:** Transient job failures retry with exponential backoff + jitter (e.g., 5s, 25s, 125s, up to configurable `attempts`). Permanent validation errors do not retry endlessly.
 - **Idempotent Job Handlers:** Every BullMQ job checks database state before mutating (e.g., "is `email_outbox` row still `PENDING`?", "is `order.status` still `PAYMENT_PENDING_RECONCILIATION`?", "was `webhook_event_id` already processed?"). Retried or duplicated jobs produce zero duplicate business actions.
 - **Dead-Letter / Failed Job Recovery:** Jobs exhausting max attempts transition to a persisted failed state (`dead_letter` / `FAILED_PERMANENTLY`), surface in Operations diagnostics and structured `error` logs, and support safe manual replay after root-cause remediation.

@@ -12,8 +12,6 @@
     "declarationMap": true,
     "emitDeclarationOnly": true
   },
-  "references": [
-    { "path": "../shared" }
-  ],
+  "references": [{ "path": "../shared" }],
   "include": ["src/**/*.ts"]
 }

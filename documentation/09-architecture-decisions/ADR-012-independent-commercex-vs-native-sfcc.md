@@ -9,7 +9,7 @@ CommerceX is built to demonstrate architecture, backend, security, testing, and 
 
 ## Decision
 
-Develop CommerceX strictly as an **independent, locally runnable TypeScript commerce platform** whose architecture, Operations Console, and domain models are *inspired by* enterprise commerce and SFCC concepts, while explicitly documenting every conceptual mapping and architectural difference in `documentation/03-sfcc-concepts/commercex-vs-sfcc.md`.
+Develop CommerceX strictly as an **independent, locally runnable TypeScript commerce platform** whose architecture, Operations Console, and domain models are _inspired by_ enterprise commerce and SFCC concepts, while explicitly documenting every conceptual mapping and architectural difference in `documentation/03-sfcc-concepts/commercex-vs-sfcc.md`.
 
 ## Alternatives Considered
 

@@ -10,8 +10,8 @@ This document defines the REST API design, versioning strategy, validation bound
 
 - **Base Path & Versioning:** All endpoints live under `/api/v1` (e.g., `/api/v1/storefront/...` and `/api/v1/operations/...`).
 - **Breaking vs. Non-Breaking Changes:**
-  - *Non-breaking* (additive optional response fields, new endpoints, optional query filters) may ship within `/api/v1`.
-  - *Breaking* (removing/renaming fields, changing semantics or error codes) requires a new major path prefix (`/api/v2`) with documented deprecation headers (`Deprecation`, `Sunset`) on `/api/v1`.
+  - _Non-breaking_ (additive optional response fields, new endpoints, optional query filters) may ship within `/api/v1`.
+  - _Breaking_ (removing/renaming fields, changing semantics or error codes) requires a new major path prefix (`/api/v2`) with documented deprecation headers (`Deprecation`, `Sunset`) on `/api/v1`.
 - **Resource Naming:** Plural `kebab-case` nouns (`/products`, `/price-books`, `/return-requests`). Sub-resources express ownership (`/orders/{orderId}/returns`). Action sub-endpoints are used sparingly for explicit state transitions (`/orders/{orderId}/cancel`, `/checkout/submit`).
 - **HTTP Semantics:**
   - `GET`: Safe, idempotent reads (`200 OK`).
@@ -51,6 +51,7 @@ All `4xx` and `5xx` responses conform to one deterministic JSON envelope:
 ```
 
 ### Error Rules
+
 - `error.code`: Stable machine-readable uppercase snake-case identifier.
 - `error.message`: Safe, human-readable summary.
 - `error.requestId`: Matches the `X-Request-Id` response header and Pino structured log entry.
@@ -80,26 +81,28 @@ All `4xx` and `5xx` responses conform to one deterministic JSON envelope:
 
 ## 5. Cross-Cutting API Controls
 
-| Control | Implementation Design |
-| :--- | :--- |
-| **Authentication** | Secure HTTP-only session cookies (`sf_sid` for storefront customers, `ops_sid` for operations staff, plus `guest_cart` token cookie for anonymous carts). |
-| **Authorization & Ownership** | Route-level RBAC guards for `/api/v1/operations/**`; customer ownership enforcement (`resource.customerId === session.customerId`) on all `/api/v1/storefront/account/**` and `/orders/**` endpoints. |
-| **Idempotency** | Mandatory `Idempotency-Key` header (UUID v4) on `POST /api/v1/storefront/checkout/submit` and refund/capture commands. Stored in `checkout_idempotency_keys` with request-hash verification (`409` if same key reused with different payload). |
-| **Request & Correlation IDs** | Accept validated `X-Request-Id` / `X-Correlation-Id` or generate UUIDv7/ULID per request; echo `X-Request-Id` on every response. |
-| **Rate Limiting** | Redis-backed Fastify rate limiter with stricter buckets on `/auth/login`, `/auth/password-reset`, `/checkout/submit`, and coupon validation endpoints. |
-| **Webhook Verification** | Simulated external webhook endpoints (`/api/v1/webhooks/payments`) verify HMAC-SHA256 signatures (`X-Webhook-Signature`), timestamp tolerance windows, and event ID deduplication before processing. |
+| Control                       | Implementation Design                                                                                                                                                                                                                          |
+| :---------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Authentication**            | Secure HTTP-only session cookies (`sf_sid` for storefront customers, `ops_sid` for operations staff, plus `guest_cart` token cookie for anonymous carts).                                                                                      |
+| **Authorization & Ownership** | Route-level RBAC guards for `/api/v1/operations/**`; customer ownership enforcement (`resource.customerId === session.customerId`) on all `/api/v1/storefront/account/**` and `/orders/**` endpoints.                                          |
+| **Idempotency**               | Mandatory `Idempotency-Key` header (UUID v4) on `POST /api/v1/storefront/checkout/submit` and refund/capture commands. Stored in `checkout_idempotency_keys` with request-hash verification (`409` if same key reused with different payload). |
+| **Request & Correlation IDs** | Accept validated `X-Request-Id` / `X-Correlation-Id` or generate UUIDv7/ULID per request; echo `X-Request-Id` on every response.                                                                                                               |
+| **Rate Limiting**             | Redis-backed Fastify rate limiter with stricter buckets on `/auth/login`, `/auth/password-reset`, `/checkout/submit`, and coupon validation endpoints.                                                                                         |
+| **Webhook Verification**      | Simulated external webhook endpoints (`/api/v1/webhooks/payments`) verify HMAC-SHA256 signatures (`X-Webhook-Signature`), timestamp tolerance windows, and event ID deduplication before processing.                                           |
 
 ---
 
 ## 6. Representative Endpoint Groups (Design Reference Only)
 
 ### Storefront API (`/api/v1/storefront`)
+
 - **Auth & Customer:** `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `POST /auth/password-reset/request`, `POST /auth/password-reset/confirm`, `GET /account/profile`, `PATCH /account/profile`, `GET/POST/DELETE /account/addresses`, `GET/POST/DELETE /account/wishlist`
 - **Catalog & Search:** `GET /categories`, `GET /products`, `GET /products/:slug`, `GET /search`, `GET /products/:id/reviews`, `POST /products/:id/reviews`
 - **Cart:** `GET /cart`, `POST /cart/items`, `PATCH /cart/items/:lineItemId`, `DELETE /cart/items/:lineItemId`, `POST /cart/coupons`, `DELETE /cart/coupons/:code`
 - **Checkout & Orders:** `GET /checkout/shipping-methods`, `POST /checkout/validate`, `POST /checkout/submit`, `GET /orders`, `GET /orders/:orderId`, `POST /orders/:orderId/returns`
 
 ### Operations API (`/api/v1/operations`)
+
 - **Auth & RBAC:** `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`, `GET/POST/PATCH /users`, `GET/POST/PATCH /roles`
 - **Catalog & Merchandising:** `GET/POST/PATCH /products`, `POST /products/:id/variants`, `GET/POST/PATCH /categories`
 - **Pricing & Promotions:** `GET/POST/PATCH /price-books`, `PUT /price-books/:id/entries`, `GET/POST/PATCH /promotions`, `GET/POST /coupons`
@@ -108,5 +111,6 @@ All `4xx` and `5xx` responses conform to one deterministic JSON envelope:
 - **Content, Reviews & Audit:** `GET/POST/PATCH /content-blocks`, `GET/POST /reviews/:id/moderate`, `GET /audit-logs`
 
 ### System & Webhooks (`/api/v1`)
+
 - `GET /health/live`, `GET /health/ready`
 - `POST /webhooks/payments` (HMAC-verified simulated provider callback)

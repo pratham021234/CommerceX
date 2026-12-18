@@ -6,26 +6,46 @@ This document defines the technical, architectural, quality, and collaboration s
 
 ## 1. TypeScript and JavaScript Coding Conventions
 
-- **TypeScript First:** All application, domain, API, and test code must be written in strict TypeScript (`strict: true`, `noImplicitAny: true`, `strictNullChecks: true`, `noUncheckedIndexedAccess: true`). JavaScript (`.js`/`.mjs`/`.cjs`) is permitted only for root tool configuration files that require it.
+- **TypeScript First:** All application, domain, API, and test code must be written in strict TypeScript (`strict: true`, `noImplicitAny: true`, `strictNullChecks: true`, `noUncheckedIndexedAccess: true`, `noImplicitOverride: true`, `noFallthroughCasesInSwitch: true`). JavaScript (`.js`/`.mjs`/`.cjs`) is permitted only for root tool configuration files that require it (for example, `eslint.config.js`).
+- **Compiler & Linter Compatibility:** Pin `typescript` within the version range supported by `typescript-eslint` (`~6.0.3` for typed linting compatibility) so static type checking and ESLint type-aware analysis stay aligned.
 - **Explicit Contracts:** Public functions, methods, service interfaces, and DTOs must declare explicit parameter and return types. Avoid `any`; use `unknown` with runtime type narrowing or schema validation when handling untrusted input.
 - **Immutability by Default:** Prefer `const`, `readonly` properties, and pure transformations where practical. State transitions on domain entities must happen through explicit domain methods rather than ad-hoc property mutation.
 - **Async Discipline:** Use `async`/`await` consistently. Never leave floating promises unhandled; wrap external I/O and transactional operations with deterministic error handling and timeouts.
-- **Formatting & Linting:** Enforce consistent formatting (2-space indentation, LF line endings, trailing newline per `.editorconfig`) and zero lint errors or suppressed warnings without written justification.
+- **Formatting & Linting:** Enforce deterministic formatting via Prettier (`.prettierrc.json`) and zero lint errors via ESLint (`eslint.config.js`).
+
+### ESLint, Prettier & Quality Verification Rules
+
+- **ESLint Flat Config (`eslint.config.js`):**
+  - Uses `@eslint/js` recommended rules for JS config files and `typescript-eslint` `recommendedTypeChecked` (`projectService: true`) for `.ts`/`.tsx` files.
+  - Disallows explicit `any` (`@typescript-eslint/no-explicit-any: error`), unsafe assignments/calls/member access, floating/misused promises, unnecessary type assertions, duplicate imports, empty blocks/catch handlers (`no-empty`), and `console.*` calls (`no-console: error`; runtime services must use structured logging).
+  - Enforces type-only imports (`@typescript-eslint/consistent-type-imports`) and flags unused variables/parameters unless intentionally prefixed with `_` (`argsIgnorePattern: '^_'`, `varsIgnorePattern: '^_'`, `caughtErrorsIgnorePattern: '^_'`).
+  - Integrates `eslint-config-prettier` last to disable formatting rules that conflict with Prettier.
+- **Prettier (`.prettierrc.json` & `.prettierignore`):**
+  - Enforces 2-space indentation, single quotes, semicolons, trailing commas (`all`), LF line endings, and 100-character print width aligned with `.editorconfig`.
+  - Excludes `node_modules/`, `dist/`, `build/`, `.next/`, `coverage/`, `*.d.ts`, `*.tsbuildinfo`, and `pnpm-lock.yaml`.
+- **Justified Lint Exceptions:**
+  - Broad file-level disables (`/* eslint-disable ... */`) and silencing rules across a workspace are prohibited.
+  - Any rare, unavoidable exception must use a line-scoped `// eslint-disable-next-line <rule> -- <clear technical reason>` comment and be reviewed in the pull request.
+- **Required Quality Commands (run before opening a PR):**
+  - Root lint: `pnpm run lint` (or `pnpm.cmd run lint` on Windows PowerShell when `.ps1` execution is restricted)
+  - Workspace lint: `pnpm -r --workspace-concurrency=1 lint`
+  - Formatting check: `pnpm run format:check` (fix with `pnpm run format`)
+  - TypeScript checks: `pnpm run typecheck` and `pnpm run typecheck:workspaces`
 
 ---
 
 ## 2. Naming Conventions
 
-| Artifact | Convention | Example |
-| :--- | :--- | :--- |
-| Directories & package folders | `kebab-case` | `pricing-engine/`, `order-management/` |
-| Source & test files | `kebab-case` with role suffix | `cart.service.ts`, `promotion-rule.entity.ts`, `cart.service.spec.ts` |
-| Classes, Interfaces, Types, Enums | `PascalCase` | `OrderPlacementService`, `PaymentGatewayPort`, `OrderStatus` |
-| Variables, functions, methods | `camelCase` | `calculateLineItemDiscount`, `reserveInventory` |
-| True module-level constants | `UPPER_SNAKE_CASE` | `MAX_CART_LINE_ITEMS`, `DEFAULT_CURRENCY_CODE` |
-| Database tables & columns | `snake_case` | `order_items`, `created_at` |
-| REST API paths | `kebab-case` plural nouns | `/api/v1/cart-items`, `/api/v1/price-books` |
-| Environment variables | `UPPER_SNAKE_CASE` | `DATABASE_URL`, `JWT_ACCESS_SECRET` |
+| Artifact                          | Convention                    | Example                                                               |
+| :-------------------------------- | :---------------------------- | :-------------------------------------------------------------------- |
+| Directories & package folders     | `kebab-case`                  | `pricing-engine/`, `order-management/`                                |
+| Source & test files               | `kebab-case` with role suffix | `cart.service.ts`, `promotion-rule.entity.ts`, `cart.service.spec.ts` |
+| Classes, Interfaces, Types, Enums | `PascalCase`                  | `OrderPlacementService`, `PaymentGatewayPort`, `OrderStatus`          |
+| Variables, functions, methods     | `camelCase`                   | `calculateLineItemDiscount`, `reserveInventory`                       |
+| True module-level constants       | `UPPER_SNAKE_CASE`            | `MAX_CART_LINE_ITEMS`, `DEFAULT_CURRENCY_CODE`                        |
+| Database tables & columns         | `snake_case`                  | `order_items`, `created_at`                                           |
+| REST API paths                    | `kebab-case` plural nouns     | `/api/v1/cart-items`, `/api/v1/price-books`                           |
+| Environment variables             | `UPPER_SNAKE_CASE`            | `DATABASE_URL`, `JWT_ACCESS_SECRET`                                   |
 
 - **Avoid vague names:** Never name files or symbols `utils.ts`, `helpers.ts`, `data.ts`, or `manager.ts` without a specific domain qualifier (e.g., `currency-rounding.ts`, `basket-validation.ts`).
 - **Interface naming:** Do not prefix interfaces with `I` (use `InventoryRepository`, not `IInventoryRepository`). Use explicit role suffixes (`Port`, `Repository`, `Gateway`, `Handler`, `Policy`) where helpful.
@@ -143,7 +163,7 @@ Apply design patterns deliberately to solve concrete commerce complexity—never
 - **Living Documentation:** Architectural changes require corresponding updates to `documentation/02-architecture/`, `documentation/03-sfcc-concepts/` (when relevant), and `README.md`.
 - **Architecture Decision Records (ADRs):** Any decision introducing a major dependency, framework, database schema pattern, or cross-cutting mechanism must be recorded in `documentation/09-architecture-decisions/`.
 - **Accurate SFCC Positioning:** Always state clearly when a concept describes official Salesforce B2C Commerce behavior versus CommerceX's independent local implementation. Never imply native SFCC runtime integration or sandbox access.
-- **Code Comments:** Document *why* non-obvious invariants, workarounds, or trade-offs exist; write clear names and cohesive functions instead of commenting *what* obvious lines do.
+- **Code Comments:** Document _why_ non-obvious invariants, workarounds, or trade-offs exist; write clear names and cohesive functions instead of commenting _what_ obvious lines do.
 
 ---
 
@@ -186,6 +206,6 @@ Before opening or merging a pull request:
 
 1. Complete all sections of `.github/pull_request_template.md`.
 2. Keep PRs focused and reviewable; split large cross-cutting efforts into logical incremental PRs.
-3. Ensure all automated checks (type-checking, linting, unit/integration/security tests) pass cleanly once configured.
+3. Ensure `format:check`, `lint`, `typecheck`, `typecheck:workspaces`, and all automated test suites (once configured) pass cleanly with zero unapproved exceptions.
 4. Confirm documentation, `.env.example` (if new config keys were added), and `CHANGELOG.md` are updated where appropriate.
 5. Verify no secrets, credentials, or unintended files appear in the diff.

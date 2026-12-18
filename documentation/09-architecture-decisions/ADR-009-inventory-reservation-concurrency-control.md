@@ -10,6 +10,7 @@ When multiple customers concurrently purchase the final available unit of a SKU,
 ## Decision
 
 Model stock explicitly using `OnHand`, `Reserved`, and `SafetyStock` (`AvailableToSell = OnHand - Reserved - SafetyStock`), backed by:
+
 1. Deterministic row-level locking (`SELECT ... FOR UPDATE` ordered by `variant_id` ascending) inside a PostgreSQL transaction during checkout.
 2. Time-bounded `inventory_reservations` records (`expires_at`) released automatically by a BullMQ expiry job if checkout does not confirm.
 3. An append-only `inventory_ledger_entries` audit trail and database `CHECK` constraints preventing negative stock.
