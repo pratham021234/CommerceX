@@ -1,0 +1,93 @@
+.shell {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.skipLink {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 0.5rem 1rem;
+  background-color: var(--cx-accent);
+  color: var(--cx-accent-text);
+  z-index: 100;
+}
+
+.skipLink:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+.header {
+  background-color: var(--cx-surface);
+  border-bottom: 1px solid var(--cx-border);
+}
+
+.headerInner {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.625rem;
+  color: var(--cx-text);
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+.brandTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brandSubtitle {
+  font-size: 0.875rem;
+  color: var(--cx-text-muted);
+}
+
+.envBadge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  background-color: #eff6ff;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+.footer {
+  background-color: var(--cx-surface);
+  border-top: 1px solid var(--cx-border);
+}
+
+.footerInner {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+}
+
+.footerText {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--cx-text-muted);
+}

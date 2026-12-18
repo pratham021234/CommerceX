@@ -1,0 +1,44 @@
+:root {
+  --cx-bg: #f8fafc;
+  --cx-surface: #ffffff;
+  --cx-border: #e2e8f0;
+  --cx-text: #0f172a;
+  --cx-text-muted: #475569;
+  --cx-accent: #1d4ed8;
+  --cx-accent-text: #ffffff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--cx-bg);
+  color: var(--cx-text);
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--cx-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cx-accent);
+  outline-offset: 2px;
+}

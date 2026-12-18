@@ -2,20 +2,21 @@
 
 ## Purpose
 
-Defines versioned `/api/v1` API transport contracts, DTO types, and validation boundaries shared between `apps/api`, `apps/storefront`, and `apps/operations`.
+Defines versioned `/api/v1` API transport contracts, DTO types, and Zod validation boundaries shared between `apps/api`, `apps/storefront`, and `apps/operations`.
 
 ## Architectural Responsibility
 
-- Provide a single source of truth for request, response, pagination, and standard error envelope shapes.
+- Provide a single source of truth for request, response, health/readiness, pagination, and standard error envelope schemas.
 
 ## Allowed Dependencies
 
-- `@commercex/shared` only (plus runtime schema validation library such as Zod when added in later phases).
+- `zod`
+- `@commercex/shared` only.
 
 ## Must Not Contain
 
-- Database models, Prisma types, SQL details, business calculation logic, or React UI components.
+- Fastify, Next.js, React, Prisma models/types, SQL details, or business calculation logic.
 
 ## Current Implementation Status
 
-- **Phase 0, Step 0.3:** Workspace identity, strict TypeScript configuration, and placeholder entry point established. No Zod schemas or API DTOs defined yet.
+- **Phase 1, Step 1.1:** Implements `API_PREFIX_V1`, `apiErrorEnvelopeSchema`, `healthResponseSchema`, and `readinessResponseSchema` with Zod. Commerce domain DTOs will be added in later phases.

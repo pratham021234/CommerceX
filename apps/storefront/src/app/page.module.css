@@ -1,0 +1,49 @@
+.container {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.hero {
+  background-color: var(--cx-surface);
+  border: 1px solid var(--cx-border);
+  border-radius: 0.5rem;
+  padding: 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cx-accent);
+}
+
+.heading {
+  margin: 0 0 0.75rem;
+  font-size: 1.875rem;
+  line-height: 1.2;
+}
+
+.lead {
+  margin: 0;
+  max-width: 52rem;
+  color: var(--cx-text-muted);
+}
+
+.panel {
+  background-color: var(--cx-surface);
+  border: 1px dashed var(--cx-border);
+  border-radius: 0.5rem;
+  padding: 1.5rem 2rem;
+}
+
+.panelHeading {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.panelBody {
+  margin: 0;
+  color: var(--cx-text-muted);
+}

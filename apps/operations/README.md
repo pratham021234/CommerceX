@@ -2,25 +2,24 @@
 
 ## Purpose
 
-Independent internal Commerce Operations Console web application for managing catalog, categories, price books, promotions, inventory, orders, returns, customers, content, RBAC roles, and audit logs.
+Independent internal Commerce Operations Console web application built with Next.js App Router, React, and TypeScript (`127.0.0.1:3001`).
 
 > **Positioning Note:** This is an independently implemented management console inspired by enterprise commerce workflows. It is **not** Salesforce Business Manager.
 
 ## Architectural Responsibility
 
-- Provide role-scoped operator workflows consuming `apps/api` exclusively over `/api/v1/operations/**` with server-enforced RBAC.
+- Provide role-scoped operator workflows consuming `apps/api` exclusively over `/api/v1/operations/**` with server-enforced RBAC in upcoming phases.
 
 ## Allowed Dependencies
 
-- `@commercex/contracts`
-- `@commercex/shared`
-- `@commercex/config`
+- `next`, `react`, `react-dom`
+- `@commercex/contracts`, `@commercex/shared`, `@commercex/config`
 
 ## Must Not Contain or Depend On
 
-- **Must not** import `@commercex/api`, `@commercex/domain`, Prisma, PostgreSQL drivers, or Redis clients.
+- **Must not** import `@commercex/storefront`, `@commercex/api`, `@commercex/domain`, Prisma, PostgreSQL drivers, or Redis clients.
 - Must never rely on client-side UI visibility as a security boundary.
 
 ## Current Implementation Status
 
-- **Phase 0, Step 0.3:** Workspace identity, browser/TSX TypeScript configuration, and placeholder entry point established. Next.js, React, and admin UI components are **not** installed or implemented yet.
+- **Phase 1, Step 1.1:** Runnable Next.js 16 App Router application shell (`layout.tsx`, `page.tsx`, `not-found.tsx`, `error.tsx`, `loading.tsx`, `OperationsShell`, CSS Modules). No management modules, RBAC, or operational data are implemented yet.

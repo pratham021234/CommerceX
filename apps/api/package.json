@@ -5,6 +5,9 @@
   "type": "module",
   "description": "CommerceX REST API, application orchestration, persistence, and background workers",
   "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -b ../../tsconfig.json && tsc -p tsconfig.build.json",
+    "start": "node dist/server.js",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
@@ -12,6 +15,12 @@
     "@commercex/config": "workspace:*",
     "@commercex/contracts": "workspace:*",
     "@commercex/domain": "workspace:*",
-    "@commercex/shared": "workspace:*"
+    "@commercex/shared": "workspace:*",
+    "fastify": "5.12.10",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "tsx": "4.23.16"
   }
 }

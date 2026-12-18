@@ -9,8 +9,7 @@
     "rootDir": "./src",
     "outDir": "./dist",
     "declaration": true,
-    "declarationMap": true,
-    "emitDeclarationOnly": true
+    "declarationMap": true
   },
   "references": [{ "path": "../shared" }, { "path": "../domain" }, { "path": "../contracts" }],
   "include": ["src/**/*.ts"]

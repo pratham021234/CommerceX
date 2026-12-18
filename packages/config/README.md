@@ -2,14 +2,15 @@
 
 ## Purpose
 
-Centralizes shared configuration presets and environment validation boundaries for CommerceX applications.
+Centralizes composition-boundary runtime configuration validation schemas and shared tooling presets for CommerceX applications.
 
 ## Architectural Responsibility
 
-- Application composition-boundary configuration contracts and shared tooling presets.
+- Validate runtime environment variables via Zod (`parseApiRuntimeConfig`) at application startup boundaries without printing secret values.
 
 ## Allowed Dependencies
 
+- `zod`
 - Independent of domain logic and runtime application packages.
 
 ## Must Not Contain
@@ -19,4 +20,4 @@ Centralizes shared configuration presets and environment validation boundaries f
 
 ## Current Implementation Status
 
-- **Phase 0, Step 0.3:** Workspace identity, strict TypeScript configuration, and placeholder entry point established. No ESLint/Prettier or runtime env validators configured yet.
+- **Phase 1, Step 1.1:** Implements `parseApiRuntimeConfig(rawEnv)` for `@commercex/api` startup validation. Frontend runtime config schemas and database/Redis env validators will be added in later phases.

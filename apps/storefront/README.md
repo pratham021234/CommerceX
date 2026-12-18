@@ -2,24 +2,23 @@
 
 ## Purpose
 
-Customer-facing B2C retail web application for product discovery, search, product details, wishlist, cart, customer account, checkout, and order/return tracking.
+Customer-facing B2C retail web application built with Next.js App Router, React, and TypeScript (`127.0.0.1:3000`).
 
 ## Architectural Responsibility
 
-- Render responsive, accessible storefront UI consuming `apps/api` exclusively over `/api/v1` REST endpoints.
+- Render responsive, accessible storefront UI consuming `apps/api` exclusively over `/api/v1` REST endpoints in upcoming phases.
 
 ## Allowed Dependencies
 
-- `@commercex/contracts`
-- `@commercex/shared`
-- `@commercex/config`
+- `next`, `react`, `react-dom`
+- `@commercex/contracts`, `@commercex/shared`, `@commercex/config`
 
 ## Must Not Contain or Depend On
 
-- **Must not** import `@commercex/api`, `@commercex/domain`, Prisma, PostgreSQL drivers, or Redis clients.
+- **Must not** import `@commercex/api`, `@commercex/operations`, `@commercex/domain`, Prisma, PostgreSQL drivers, or Redis clients.
 - Must not compute authoritative prices, promotion discounts, or inventory reservations client-side.
 - Uses React/Next.js rather than SFCC ISML templates.
 
 ## Current Implementation Status
 
-- **Phase 0, Step 0.3:** Workspace identity, browser/TSX TypeScript configuration, and placeholder entry point established. Next.js, React, and UI components are **not** installed or implemented yet.
+- **Phase 1, Step 1.1:** Runnable Next.js 16 App Router application shell (`layout.tsx`, `page.tsx`, `not-found.tsx`, `error.tsx`, `loading.tsx`, `StorefrontShell`, CSS Modules). No commerce features (catalogue, search, cart, auth, checkout) are implemented yet.

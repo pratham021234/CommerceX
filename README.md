@@ -84,19 +84,19 @@ CommerceX uses a **modular monolith** architecture structured inside a TypeScrip
 
 ## Proposed Technology Stack (Not Yet Implemented)
 
-> **Status Note:** In Phase 0, Steps 0.3–0.4, the **pnpm workspace structure**, **strict TypeScript foundation**, and **ESLint + Prettier code quality foundation** (`typescript`, `eslint`, `typescript-eslint`, `prettier`, `eslint-config-prettier` devDependencies) have been initialized. Application frameworks (Next.js, React, Fastify, Prisma, Redis, BullMQ), runtime services, and business logic are **not** installed or implemented yet. The stack below reflects the architectural target documented in [ADRs 001–012](documentation/09-architecture-decisions/README.md).
+> **Status Note:** In Phase 1, Step 1.1, the three runnable application shells (`apps/storefront` on Next.js 16, `apps/operations` on Next.js 16, and `apps/api` on Fastify 5) plus shared Zod contracts/config validation (`packages/contracts`, `packages/config`) have been initialized. Database persistence (Prisma), Redis/BullMQ clients, authentication, and commerce features are **not** installed or implemented yet. The stack below reflects the architectural target documented in [ADRs 001–012](documentation/09-architecture-decisions/README.md).
 
-| Layer                               | Proposed Technology                                                                                                             |
-| :---------------------------------- | :------------------------------------------------------------------------------------------------------------------------------ |
-| Language                            | TypeScript (strict mode, `~6.0.3` for typed lint compatibility) on Node.js 24 LTS (`tsconfig.base.json` initialized)            |
-| Monorepo & Tooling                  | **pnpm workspaces** (`pnpm-workspace.yaml`), **ESLint** (`eslint.config.js`), and **Prettier** (`.prettierrc.json`) initialized |
-| Frontend (Storefront & Ops Console) | Next.js, React, TypeScript, CSS Modules / SCSS                                                                                  |
-| Backend API & Validation            | Fastify (`/api/v1` REST), Zod runtime schemas, OpenAPI, Pino structured logging                                                 |
-| Persistence                         | PostgreSQL (authoritative store + initial full-text search behind `SearchPort`), Prisma ORM, integer minor-unit money           |
-| Caching & Background Jobs           | Redis (non-authoritative cache & rate limiting) + BullMQ (outbox, reconciliation, reservation expiry)                           |
-| Testing                             | Vitest + `fastify.inject()` (unit, integration, contract, security), Playwright (E2E), k6 (performance)                         |
-| Containerization & CI/CD            | Docker, Docker Compose, GitHub Actions                                                                                          |
-| API Testing & Docs                  | OpenAPI, Postman collections                                                                                                    |
+| Layer                               | Proposed Technology                                                                                                                 |
+| :---------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------- |
+| Language                            | TypeScript (strict mode, `6.0.3` for typed lint compatibility) on Node.js 24 LTS (`tsconfig.base.json` initialized)                 |
+| Monorepo & Tooling                  | **pnpm workspaces** (`pnpm-workspace.yaml`), **ESLint** (`eslint.config.js`), and **Prettier** (`.prettierrc.json`) initialized     |
+| Frontend (Storefront & Ops Console) | **Next.js 16.5.3**, **React 19.3.1**, TypeScript, CSS Modules (shell only in Step 1.1)                                              |
+| Backend API & Validation            | **Fastify 5.12.10**, **Zod 4.6.7** runtime schemas, Pino structured logging (health shell in Step 1.1; OpenAPI & `/api/v1` planned) |
+| Persistence                         | PostgreSQL (authoritative store + initial full-text search behind `SearchPort`), Prisma ORM, integer minor-unit money               |
+| Caching & Background Jobs           | Redis (non-authoritative cache & rate limiting) + BullMQ (outbox, reconciliation, reservation expiry)                               |
+| Testing                             | Vitest + `fastify.inject()` (unit, integration, contract, security), Playwright (E2E), k6 (performance)                             |
+| Containerization & CI/CD            | Docker, Docker Compose, GitHub Actions                                                                                              |
+| API Testing & Docs                  | OpenAPI, Postman collections                                                                                                        |
 
 ---
 
@@ -119,6 +119,19 @@ pnpm run typecheck              # Run root TypeScript project reference build ch
 pnpm run typecheck:workspaces   # Run tsc --noEmit across all 8 workspaces
 pnpm run env:test               # Run automated unit tests for scripts/check-env.mjs
 ```
+
+### Application Run & Build Commands
+
+```text
+pnpm run dev:storefront         # Start Storefront Next.js shell on http://127.0.0.1:3000
+pnpm run dev:operations         # Start Operations Console Next.js shell on http://127.0.0.1:3001
+pnpm run dev:api                # Start Fastify API shell with tsx watch on http://127.0.0.1:4000
+pnpm run build:storefront       # Build Storefront production bundle
+pnpm run build:operations       # Build Operations Console production bundle
+pnpm run build:api              # Compile shared packages & API dist/server.js
+```
+
+See [Application Development Guide](documentation/05-infrastructure/application-development.md) for full startup, build, and troubleshooting instructions.
 
 ### Local Infrastructure Commands
 
@@ -164,14 +177,14 @@ CommerceX plans a multi-layered testing pyramid organized under `tests/`:
 
 ## Development Roadmap
 
-| Phase                                           | Focus                                                                                                                       | Status                          |
-| :---------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------- | :------------------------------ |
-| **Phase 0 — Foundation, Architecture & CI**     | Repository structure, governance, standards, architecture, ADRs, pnpm, TS, ESLint, Prettier, Docker, env/secrets, CI, audit | **Complete (Step 0.8 Audited)** |
-| **Phase 1 — App Scaffolding & Database Schema** | App framework setup, Prisma schema/migrations, seed data, and runtime integration tests                                     | Planned                         |
-| **Phase 2 — Core Domain & API**                 | Catalog, pricing, promotions, inventory, cart, checkout, and REST API foundation                                            | Planned                         |
-| **Phase 3 — Storefront & Ops Console**          | Customer storefront and Business Manager-inspired Operations Console                                                        | Planned                         |
-| **Phase 4 — Providers, Orders & Security**      | Simulated payment/shipping/tax providers, order/return lifecycle, RBAC, and audit logging                                   | Planned                         |
-| **Phase 5 — Quality, Performance & CI/CD**      | Full test suites, security verification, performance benchmarks, and automated pipelines                                    | Planned                         |
+| Phase                                        | Focus                                                                                                                       | Status                              |
+| :------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------- | :---------------------------------- |
+| **Phase 0 — Foundation, Architecture & CI**  | Repository structure, governance, standards, architecture, ADRs, pnpm, TS, ESLint, Prettier, Docker, env/secrets, CI, audit | **Complete (Step 0.8 Audited)**     |
+| **Phase 1 — App Shells, Config & DB Schema** | App runtime shells (`storefront`, `operations`, `api`), Prisma schema/migrations, seed data, and runtime integration tests  | **In Progress (Step 1.1 Complete)** |
+| **Phase 2 — Core Domain & API**              | Catalog, pricing, promotions, inventory, cart, checkout, and REST API foundation                                            | Planned                             |
+| **Phase 3 — Storefront & Ops Console**       | Customer storefront and Business Manager-inspired Operations Console                                                        | Planned                             |
+| **Phase 4 — Providers, Orders & Security**   | Simulated payment/shipping/tax providers, order/return lifecycle, RBAC, and audit logging                                   | Planned                             |
+| **Phase 5 — Quality, Performance & CI/CD**   | Full test suites, security verification, performance benchmarks, and automated pipelines                                    | Planned                             |
 
 ---
 
@@ -180,14 +193,14 @@ CommerceX plans a multi-layered testing pyramid organized under `tests/`:
 ```text
 CommerceX/
 ├── apps/
-│   ├── storefront/                      # @commercex/storefront — Storefront UI workspace (scaffold only)
-│   ├── operations/                      # @commercex/operations — Operations Console workspace (scaffold only)
-│   └── api/                             # @commercex/api — Commerce REST API & workers workspace (scaffold only)
+│   ├── storefront/                      # @commercex/storefront — Next.js 16 Storefront shell (:3000)
+│   ├── operations/                      # @commercex/operations — Next.js 16 Operations Console shell (:3001)
+│   └── api/                             # @commercex/api — Fastify 5 API shell (:4000, /health & /health/ready)
 ├── packages/
 │   ├── domain/                          # @commercex/domain — Pure domain models & ports (scaffold only)
-│   ├── contracts/                       # @commercex/contracts — Shared /api/v1 DTO contracts (scaffold only)
+│   ├── contracts/                       # @commercex/contracts — Shared Zod schemas & /api/v1 prefix constants
 │   ├── shared/                          # @commercex/shared — Minimal pure primitives (scaffold only)
-│   ├── config/                          # @commercex/config — Shared tooling/config boundaries (scaffold only)
+│   ├── config/                          # @commercex/config — Zod runtime config parser (parseApiRuntimeConfig)
 │   └── test-utils/                      # @commercex/test-utils — Dev/test fixtures & stubs (scaffold only)
 ├── infrastructure/                      # Future Docker, database, and local environment configurations
 ├── documentation/
@@ -229,9 +242,9 @@ CommerceX/
 
 ## Current Project Status
 
-- **Phase:** Phase 0, Step 0.8 — Architecture Documentation & Technical Blueprint Audit Complete (**Phase 0 Complete**).
-- **Implemented:** Repository foundation (Step 0.1), architecture & ADR documentation (Step 0.2), pnpm workspaces & strict TypeScript foundation (Step 0.3), ESLint & Prettier quality foundation (Step 0.4), local Docker Compose services for PostgreSQL (`postgres:16-alpine`) and Redis (`redis:7-alpine`) (Step 0.5), environment/secrets management with `scripts/check-env.mjs` (Step 0.6), Git workflow, PR template, `env:test`, `check` script, and GitHub Actions CI (`ci.yml`) (Step 0.7), and audited blueprints with commerce invariants, traceability matrix, 12 Mermaid diagrams, and [Phase 0 Foundation Completion](documentation/05-infrastructure/phase-0-foundation-completion.md) (Step 0.8).
-- **Not Yet Implemented:** Application framework installation (Next.js, React, Fastify), Prisma ORM & migrations, BullMQ workers, Redis application caching, functional storefront/console/API code, and deployment pipelines (note: GitHub Actions CI has not yet executed on a hosted runner, and GitHub branch protection rules must be enabled manually).
+- **Phase:** Phase 1, Step 1.1 — Runtime Frameworks & Application Shells Complete.
+- **Implemented:** Phase 0 foundations (Steps 0.1–0.8) plus runnable application shells for `apps/storefront` (Next.js 16 + React 19), `apps/operations` (Next.js 16 + React 19), and `apps/api` (Fastify 5 with `/health`, `/health/ready`, request/correlation IDs, Pino redaction, graceful shutdown, and Zod env validation via `@commercex/config` and `@commercex/contracts`), plus CI build checks in [ci.yml](.github/workflows/ci.yml) and [application-development.md](documentation/05-infrastructure/application-development.md).
+- **Not Yet Implemented:** Prisma ORM & database migrations, PostgreSQL/Redis application clients, BullMQ workers, authentication/RBAC, `/api/v1` commerce routes, UI component libraries, and commerce business logic.
 
 ---
 

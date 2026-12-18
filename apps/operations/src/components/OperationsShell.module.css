@@ -1,0 +1,125 @@
+.layout {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  min-height: 100vh;
+}
+
+.skipLink {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 0.5rem 1rem;
+  background-color: var(--ops-accent);
+  color: var(--ops-accent-text);
+  z-index: 100;
+}
+
+.skipLink:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+.sidebar {
+  background-color: var(--ops-sidebar);
+  color: var(--ops-sidebar-text);
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sidebarBrand {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #334155;
+}
+
+.brandLink {
+  display: flex;
+  flex-direction: column;
+  color: #ffffff;
+}
+
+.brandLink:hover {
+  text-decoration: none;
+}
+
+.brandName {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.brandRole {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.navList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.375rem;
+}
+
+.navItem {
+  font-size: 0.875rem;
+}
+
+.navLinkActive {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  background-color: #1e293b;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.navPlaceholder {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  color: #94a3b8;
+  cursor: default;
+}
+
+.contentColumn {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topHeader {
+  background-color: var(--ops-surface);
+  border-bottom: 1px solid var(--ops-border);
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.headerTitle {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.headerBadge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  background-color: #f0fdfa;
+  color: #115e59;
+  border: 1px solid #99f6e4;
+}
+
+.main {
+  flex: 1;
+  padding: 2rem 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

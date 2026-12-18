@@ -5,12 +5,23 @@
   "type": "module",
   "description": "CommerceX internal Operations Console web application (inspired by commerce admin workflows, not SFCC Business Manager)",
   "scripts": {
+    "dev": "next dev -p 3001 -H 127.0.0.1",
+    "build": "tsc -b ../../packages/contracts ../../packages/shared ../../packages/config && next build",
+    "start": "next start -p 3001 -H 127.0.0.1",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@commercex/config": "workspace:*",
     "@commercex/contracts": "workspace:*",
-    "@commercex/shared": "workspace:*"
+    "@commercex/shared": "workspace:*",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0"
   }
 }

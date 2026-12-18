@@ -48,6 +48,15 @@ jobs:
       - name: Run workspace TypeScript checks
         run: pnpm run typecheck:workspaces
 
+      - name: Build API
+        run: pnpm run build:api
+
+      - name: Build Storefront
+        run: pnpm run build:storefront
+
+      - name: Build Operations Console
+        run: pnpm run build:operations
+
   env-tests:
     name: Environment Utility Tests
     runs-on: ubuntu-latest
