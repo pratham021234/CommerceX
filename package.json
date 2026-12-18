@@ -15,7 +15,15 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc -b tsconfig.json",
-    "typecheck:workspaces": "pnpm -r --workspace-concurrency=1 typecheck"
+    "typecheck:workspaces": "pnpm -r --workspace-concurrency=1 typecheck",
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "infra:restart": "docker compose restart",
+    "infra:ps": "docker compose ps",
+    "infra:logs": "docker compose logs --tail=100",
+    "infra:logs:postgres": "docker compose logs --tail=100 postgres",
+    "infra:logs:redis": "docker compose logs --tail=100 redis",
+    "infra:config": "docker compose config"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
