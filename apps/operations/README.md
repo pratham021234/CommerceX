@@ -13,7 +13,7 @@ Independent internal Commerce Operations Console web application built with Next
 ## Allowed Dependencies
 
 - `next`, `react`, `react-dom`
-- `@commercex/contracts`, `@commercex/shared`, `@commercex/config`
+- `@commercex/ui`, `@commercex/contracts`, `@commercex/shared`, `@commercex/config`
 
 ## Must Not Contain or Depend On
 
@@ -22,4 +22,5 @@ Independent internal Commerce Operations Console web application built with Next
 
 ## Current Implementation Status
 
-- **Phase 1, Step 1.1:** Runnable Next.js 16 App Router application shell (`layout.tsx`, `page.tsx`, `not-found.tsx`, `error.tsx`, `loading.tsx`, `OperationsShell`, CSS Modules). No management modules, RBAC, or operational data are implemented yet.
+- **Phase 1, Step 1.1:** Runnable Next.js 16 App Router application shell (`layout.tsx`, `page.tsx`, `not-found.tsx`, `error.tsx`, `loading.tsx`, `OperationsShell`, CSS Modules).
+- **Phase 1, Step 1.2:** Styled with `@commercex/ui` operations theme tokens and shared accessible primitives, plus `OperationsSidebar`, `OperationsTopbar`, `OperationsPageHeader`, `OperationsToolbar`, `OperationsDataWorkspace`, and `OperationsShell` layout components. No management modules, RBAC, or operational data are implemented yet.

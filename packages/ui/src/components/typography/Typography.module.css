@@ -1,0 +1,98 @@
+.heading {
+  margin: 0;
+  color: var(--cx-color-text-primary);
+  font-family: var(--cx-font-sans);
+  font-weight: var(--cx-weight-bold);
+  letter-spacing: var(--cx-tracking-tight);
+}
+
+.size-display {
+  font-size: var(--cx-text-display-size);
+  line-height: var(--cx-text-display-lh);
+}
+
+.size-h1 {
+  font-size: var(--cx-text-h1-size);
+  line-height: var(--cx-text-h1-lh);
+}
+
+.size-h2 {
+  font-size: var(--cx-text-h2-size);
+  line-height: var(--cx-text-h2-lh);
+  font-weight: var(--cx-weight-semibold);
+}
+
+.size-h3 {
+  font-size: var(--cx-text-h3-size);
+  line-height: var(--cx-text-h3-lh);
+  font-weight: var(--cx-weight-semibold);
+}
+
+.size-h4 {
+  font-size: var(--cx-text-h4-size);
+  line-height: var(--cx-text-h4-lh);
+  font-weight: var(--cx-weight-semibold);
+  letter-spacing: var(--cx-tracking-normal);
+}
+
+.text {
+  margin: 0;
+  font-family: var(--cx-font-sans);
+  color: var(--cx-color-text-primary);
+}
+
+.variant-body {
+  font-size: var(--cx-text-body-size);
+  line-height: var(--cx-text-body-lh);
+}
+
+.variant-body-lg {
+  font-size: var(--cx-text-body-lg-size);
+  line-height: var(--cx-text-body-lg-lh);
+}
+
+.variant-sm {
+  font-size: var(--cx-text-sm-size);
+  line-height: var(--cx-text-sm-lh);
+}
+
+.variant-muted {
+  font-size: var(--cx-text-sm-size);
+  line-height: var(--cx-text-sm-lh);
+  color: var(--cx-color-text-muted);
+}
+
+.variant-mono {
+  font-family: var(--cx-font-mono);
+  font-size: var(--cx-text-sm-size);
+  line-height: var(--cx-text-sm-lh);
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cx-space-1);
+  font-family: var(--cx-font-sans);
+  font-size: var(--cx-text-label-size);
+  line-height: var(--cx-text-label-lh);
+  font-weight: var(--cx-weight-medium);
+  color: var(--cx-color-text-primary);
+}
+
+.labelDisabled {
+  color: var(--cx-color-text-muted);
+  cursor: not-allowed;
+}
+
+.requiredMark {
+  color: var(--cx-color-danger-fg);
+}
+
+@media (max-width: 640px) {
+  .size-display {
+    font-size: var(--cx-text-h1-size);
+  }
+  .size-h1 {
+    font-size: var(--cx-text-h2-size);
+  }
+}

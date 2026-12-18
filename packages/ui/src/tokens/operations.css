@@ -1,0 +1,25 @@
+:root,
+[data-theme='operations'] {
+  --cx-color-primary: #0f766e;
+  --cx-color-primary-hover: #115e59;
+  --cx-color-primary-contrast: #ffffff;
+  --cx-color-secondary: #e2e8f0;
+  --cx-color-secondary-hover: #cbd5e1;
+  --cx-color-secondary-contrast: #0f172a;
+  --cx-color-accent: #1d4ed8;
+
+  --cx-color-bg: #f1f5f9;
+  --cx-color-surface: #ffffff;
+  --cx-color-surface-elevated: #f8fafc;
+  --cx-color-border: #cbd5e1;
+  --cx-color-border-muted: #e2e8f0;
+
+  --cx-color-text-primary: #0f172a;
+  --cx-color-text-secondary: #334155;
+  --cx-color-text-muted: #475569;
+  --cx-color-focus-ring: #0f766e;
+
+  --cx-section-space: 2rem;
+  --cx-header-height: 3.5rem;
+  --cx-gutter: 1.5rem;
+}

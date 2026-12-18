@@ -15,6 +15,7 @@
     "@commercex/config": "workspace:*",
     "@commercex/contracts": "workspace:*",
     "@commercex/shared": "workspace:*",
+    "@commercex/ui": "workspace:*",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"

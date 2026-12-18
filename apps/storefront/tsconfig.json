@@ -17,7 +17,8 @@
   "references": [
     { "path": "../../packages/contracts" },
     { "path": "../../packages/shared" },
-    { "path": "../../packages/config" }
+    { "path": "../../packages/config" },
+    { "path": "../../packages/ui" }
   ],
   "include": [
     "next-env.d.ts",

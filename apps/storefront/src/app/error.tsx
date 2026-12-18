@@ -1,6 +1,6 @@
 'use client';
 
-import styles from './status.module.css';
+import { Alert, Button, Stack, Surface } from '@commercex/ui';
 
 export interface StorefrontErrorProps {
   readonly error: Error & { readonly digest?: string };
@@ -9,17 +9,16 @@ export interface StorefrontErrorProps {
 
 export default function StorefrontError({ error, reset }: StorefrontErrorProps) {
   return (
-    <section className={styles.box} role="alert" aria-labelledby="error-heading">
-      <h1 id="error-heading" className={styles.heading}>
-        Unable to Render Page
-      </h1>
-      <p className={styles.text}>
-        An unexpected error occurred while rendering this storefront view.
-        {error.digest ? ` Reference: ${error.digest}.` : ''}
-      </p>
-      <button type="button" onClick={reset} className={styles.button}>
-        Try Again
-      </button>
-    </section>
+    <Surface variant="outlined" padding="lg">
+      <Stack gap="md" align="start">
+        <Alert tone="danger" title="Unable to Render Page">
+          An unexpected error occurred while rendering this storefront view.
+          {error.digest ? ` Reference: ${error.digest}.` : ''}
+        </Alert>
+        <Button variant="primary" onClick={reset}>
+          Try Again
+        </Button>
+      </Stack>
+    </Surface>
   );
 }

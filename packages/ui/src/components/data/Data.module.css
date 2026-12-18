@@ -1,0 +1,106 @@
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: var(--cx-border-width-thin) solid var(--cx-color-border-muted);
+  border-radius: var(--cx-radius-md);
+  background-color: var(--cx-color-surface);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--cx-font-sans);
+  font-size: var(--cx-text-sm-size);
+  text-align: start;
+}
+
+.caption {
+  padding: var(--cx-space-3) var(--cx-space-4);
+  font-weight: var(--cx-weight-semibold);
+  color: var(--cx-color-text-secondary);
+  text-align: start;
+  border-bottom: var(--cx-border-width-thin) solid var(--cx-color-border-muted);
+}
+
+.thead {
+  background-color: var(--cx-color-surface-elevated);
+}
+
+.th {
+  padding: var(--cx-space-3) var(--cx-space-4);
+  font-size: var(--cx-text-label-size);
+  font-weight: var(--cx-weight-semibold);
+  color: var(--cx-color-text-secondary);
+  border-bottom: var(--cx-border-width-thin) solid var(--cx-color-border);
+  white-space: nowrap;
+}
+
+.td {
+  padding: var(--cx-space-3) var(--cx-space-4);
+  color: var(--cx-color-text-primary);
+  border-bottom: var(--cx-border-width-thin) solid var(--cx-color-border-muted);
+}
+
+.tr:last-child .td {
+  border-bottom: 0;
+}
+
+.tr:hover .td {
+  background-color: var(--cx-color-surface-elevated);
+}
+
+.alignEnd {
+  text-align: end;
+}
+
+.paginationNav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cx-space-3);
+}
+
+.paginationList {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cx-space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pageButton {
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding-inline: var(--cx-space-3);
+  border-radius: var(--cx-radius-sm);
+  border: var(--cx-border-width-thin) solid var(--cx-color-border);
+  background-color: var(--cx-color-surface);
+  color: var(--cx-color-text-primary);
+  font-family: var(--cx-font-sans);
+  font-size: var(--cx-text-sm-size);
+  font-weight: var(--cx-weight-medium);
+  cursor: pointer;
+}
+
+.pageButton:hover:not(:disabled) {
+  background-color: var(--cx-color-surface-elevated);
+}
+
+.pageButton:focus-visible {
+  outline: var(--cx-focus-ring-width) solid var(--cx-color-focus-ring);
+  outline-offset: var(--cx-focus-ring-offset);
+}
+
+.pageButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pageButtonCurrent {
+  background-color: var(--cx-color-primary);
+  color: var(--cx-color-primary-contrast);
+  border-color: var(--cx-color-primary);
+}

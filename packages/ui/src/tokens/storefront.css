@@ -1,0 +1,24 @@
+:root,
+[data-theme='storefront'] {
+  --cx-color-primary: #1c1917;
+  --cx-color-primary-hover: #292524;
+  --cx-color-primary-contrast: #fafaf9;
+  --cx-color-secondary: #f5f5f4;
+  --cx-color-secondary-hover: #e7e5e4;
+  --cx-color-secondary-contrast: #1c1917;
+  --cx-color-accent: #854d0e;
+
+  --cx-color-bg: #faf9f7;
+  --cx-color-surface: #ffffff;
+  --cx-color-surface-elevated: #f5f3ef;
+  --cx-color-border: #d6d3cd;
+  --cx-color-border-muted: #ebe8e2;
+
+  --cx-color-text-primary: #1c1917;
+  --cx-color-text-secondary: #44403c;
+  --cx-color-text-muted: #57534e;
+  --cx-color-focus-ring: #1c1917;
+
+  --cx-section-space: 4rem;
+  --cx-header-height: 4.5rem;
+}

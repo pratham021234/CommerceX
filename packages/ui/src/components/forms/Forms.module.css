@@ -1,0 +1,123 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cx-space-1);
+}
+
+.control {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: var(--cx-space-2) var(--cx-space-3);
+  border-radius: var(--cx-radius-md);
+  border: var(--cx-border-width-thin) solid var(--cx-color-border);
+  background-color: var(--cx-color-surface);
+  color: var(--cx-color-text-primary);
+  font-family: var(--cx-font-sans);
+  font-size: var(--cx-text-sm-size);
+  line-height: var(--cx-text-sm-lh);
+  transition: border-color var(--cx-transition-short);
+}
+
+.control:focus-visible {
+  outline: var(--cx-focus-ring-width) solid var(--cx-color-focus-ring);
+  outline-offset: var(--cx-focus-ring-offset);
+}
+
+.control:disabled {
+  background-color: var(--cx-color-surface-elevated);
+  color: var(--cx-color-text-muted);
+  cursor: not-allowed;
+}
+
+.controlError {
+  border-color: var(--cx-color-danger-fg);
+}
+
+.textarea {
+  min-height: 5.5rem;
+  resize: vertical;
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--cx-text-label-size);
+  color: var(--cx-color-text-muted);
+}
+
+.errorText {
+  margin: 0;
+  font-size: var(--cx-text-label-size);
+  font-weight: var(--cx-weight-medium);
+  color: var(--cx-color-danger-fg);
+}
+
+.choiceRow {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--cx-space-2);
+}
+
+.choiceInput {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-block-start: 0.125rem;
+  accent-color: var(--cx-color-primary);
+  cursor: pointer;
+}
+
+.choiceInput:disabled {
+  cursor: not-allowed;
+}
+
+.choiceInput:focus-visible {
+  outline: var(--cx-focus-ring-width) solid var(--cx-color-focus-ring);
+  outline-offset: var(--cx-focus-ring-offset);
+}
+
+.switchRow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cx-space-3);
+}
+
+.switchButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 2.75rem;
+  height: 1.5rem;
+  padding: 0.125rem;
+  border-radius: var(--cx-radius-pill);
+  border: var(--cx-border-width-thin) solid var(--cx-color-border);
+  background-color: var(--cx-color-secondary);
+  cursor: pointer;
+  transition: background-color var(--cx-transition-short);
+}
+
+.switchButton[aria-checked='true'] {
+  background-color: var(--cx-color-primary);
+  border-color: var(--cx-color-primary);
+}
+
+.switchButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.switchButton:focus-visible {
+  outline: var(--cx-focus-ring-width) solid var(--cx-color-focus-ring);
+  outline-offset: var(--cx-focus-ring-offset);
+}
+
+.switchThumb {
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: var(--cx-radius-pill);
+  background-color: var(--cx-color-surface);
+  box-shadow: var(--cx-shadow-sm);
+  transition: transform var(--cx-transition-short);
+}
+
+.switchButton[aria-checked='true'] .switchThumb {
+  transform: translateX(1.25rem);
+}

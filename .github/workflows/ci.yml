@@ -48,6 +48,9 @@ jobs:
       - name: Run workspace TypeScript checks
         run: pnpm run typecheck:workspaces
 
+      - name: Run UI component and accessibility tests
+        run: pnpm run ui:test
+
       - name: Build API
         run: pnpm run build:api
 

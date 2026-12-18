@@ -1,9 +1,12 @@
-import styles from './status.module.css';
+import { Inline, Spinner, Surface, Text } from '@commercex/ui';
 
 export default function OperationsLoading() {
   return (
-    <section className={styles.box} aria-busy="true" aria-live="polite">
-      <p className={styles.text}>Loading Operations Console workspace...</p>
-    </section>
+    <Surface variant="default" padding="lg" aria-busy="true" aria-live="polite">
+      <Inline gap="sm">
+        <Spinner size="sm" label="Loading Operations Console workspace" />
+        <Text variant="muted">Loading Operations Console workspace...</Text>
+      </Inline>
+    </Surface>
   );
 }

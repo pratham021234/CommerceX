@@ -1,0 +1,86 @@
+.breadcrumbsList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cx-space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: var(--cx-text-sm-size);
+}
+
+.breadcrumbItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cx-space-2);
+}
+
+.breadcrumbLink {
+  color: var(--cx-color-text-muted);
+  text-decoration: none;
+}
+
+.breadcrumbLink:hover {
+  color: var(--cx-color-text-primary);
+  text-decoration: underline;
+}
+
+.breadcrumbLink:focus-visible {
+  outline: var(--cx-focus-ring-width) solid var(--cx-color-focus-ring);
+  outline-offset: var(--cx-focus-ring-offset);
+}
+
+.breadcrumbCurrent {
+  color: var(--cx-color-text-primary);
+  font-weight: var(--cx-weight-semibold);
+}
+
+.breadcrumbSeparator {
+  color: var(--cx-color-text-muted);
+}
+
+.tabsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cx-space-1);
+  border-bottom: var(--cx-border-width-thin) solid var(--cx-color-border-muted);
+}
+
+.tabButton {
+  padding: var(--cx-space-3) var(--cx-space-4);
+  border: 0;
+  border-bottom: var(--cx-border-width-thick) solid transparent;
+  background-color: transparent;
+  color: var(--cx-color-text-muted);
+  font-family: var(--cx-font-sans);
+  font-size: var(--cx-text-sm-size);
+  font-weight: var(--cx-weight-medium);
+  cursor: pointer;
+  transition:
+    color var(--cx-transition-short),
+    border-color var(--cx-transition-short);
+}
+
+.tabButton:hover:not(:disabled) {
+  color: var(--cx-color-text-primary);
+}
+
+.tabButton:focus-visible {
+  outline: var(--cx-focus-ring-width) solid var(--cx-color-focus-ring);
+  outline-offset: -2px;
+}
+
+.tabButtonSelected {
+  color: var(--cx-color-primary);
+  border-bottom-color: var(--cx-color-primary);
+  font-weight: var(--cx-weight-semibold);
+}
+
+.tabButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tabPanel {
+  padding-block: var(--cx-space-4);
+}

@@ -1,0 +1,134 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.inline {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.inlineWrap {
+  flex-wrap: wrap;
+}
+
+.gap-none {
+  gap: var(--cx-space-0);
+}
+.gap-xs {
+  gap: var(--cx-space-1);
+}
+.gap-sm {
+  gap: var(--cx-space-2);
+}
+.gap-md {
+  gap: var(--cx-space-4);
+}
+.gap-lg {
+  gap: var(--cx-space-6);
+}
+.gap-xl {
+  gap: var(--cx-space-8);
+}
+
+.align-start {
+  align-items: flex-start;
+}
+.align-center {
+  align-items: center;
+}
+.align-end {
+  align-items: flex-end;
+}
+.align-stretch {
+  align-items: stretch;
+}
+
+.justify-start {
+  justify-content: flex-start;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-end {
+  justify-content: flex-end;
+}
+.justify-between {
+  justify-content: space-between;
+}
+
+.container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--cx-gutter);
+}
+
+.container-sm {
+  max-width: var(--cx-container-sm);
+}
+.container-md {
+  max-width: var(--cx-container-md);
+}
+.container-lg {
+  max-width: var(--cx-container-lg);
+}
+.container-xl {
+  max-width: var(--cx-container-xl);
+}
+
+.dividerHorizontal {
+  border: 0;
+  border-block-start: var(--cx-border-width-thin) solid var(--cx-color-border-muted);
+  margin: 0;
+  width: 100%;
+}
+
+.dividerVertical {
+  border: 0;
+  border-inline-start: var(--cx-border-width-thin) solid var(--cx-color-border-muted);
+  margin: 0;
+  align-self: stretch;
+}
+
+.surface {
+  background-color: var(--cx-color-surface);
+  border-radius: var(--cx-radius-md);
+  color: var(--cx-color-text-primary);
+}
+
+.surface-default {
+  border: var(--cx-border-width-thin) solid var(--cx-color-border-muted);
+}
+
+.surface-elevated {
+  background-color: var(--cx-color-surface-elevated);
+  border: var(--cx-border-width-thin) solid var(--cx-color-border-muted);
+  box-shadow: var(--cx-shadow-sm);
+}
+
+.surface-outlined {
+  border: var(--cx-border-width-thin) solid var(--cx-color-border);
+}
+
+.pad-none {
+  padding: var(--cx-space-0);
+}
+.pad-sm {
+  padding: var(--cx-space-3);
+}
+.pad-md {
+  padding: var(--cx-space-5);
+}
+.pad-lg {
+  padding: var(--cx-space-8);
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-inline: var(--cx-space-4);
+  }
+  .pad-lg {
+    padding: var(--cx-space-5);
+  }
+}

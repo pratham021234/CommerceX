@@ -1,3 +1,5 @@
+import '@commercex/ui/tokens.css';
+import '@commercex/ui/themes/storefront.css';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { StorefrontShell } from '../components/StorefrontShell';
@@ -9,7 +11,7 @@ export const metadata: Metadata = {
     template: '%s | CommerceX Storefront',
   },
   description:
-    'Independently developed B2C commerce storefront application shell built with Next.js App Router.',
+    'Independently developed B2C commerce storefront application foundation built with Next.js App Router and @commercex/ui.',
 };
 
 export interface RootLayoutProps {
@@ -18,7 +20,7 @@ export interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="storefront">
       <body>
         <StorefrontShell>{children}</StorefrontShell>
       </body>

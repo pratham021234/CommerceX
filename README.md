@@ -110,7 +110,7 @@ CommerceX uses a **modular monolith** architecture structured inside a TypeScrip
 ### Quality Verification Commands
 
 ```text
-pnpm run check                  # Run format:check, lint, typecheck, typecheck:workspaces, and env:test
+pnpm run check                  # Run format:check, lint, typecheck, typecheck:workspaces, env:test, and ui:test
 pnpm run lint                   # Run type-aware ESLint checks across the repository
 pnpm run lint:fix               # Auto-fix safe ESLint issues
 pnpm run format                 # Format files with Prettier
@@ -118,6 +118,7 @@ pnpm run format:check           # Verify deterministic Prettier formatting
 pnpm run typecheck              # Run root TypeScript project reference build check
 pnpm run typecheck:workspaces   # Run tsc --noEmit across all 8 workspaces
 pnpm run env:test               # Run automated unit tests for scripts/check-env.mjs
+pnpm run ui:test                # Run @commercex/ui component and accessibility tests
 ```
 
 ### Application Run & Build Commands
@@ -177,14 +178,14 @@ CommerceX plans a multi-layered testing pyramid organized under `tests/`:
 
 ## Development Roadmap
 
-| Phase                                        | Focus                                                                                                                       | Status                              |
-| :------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------- | :---------------------------------- |
-| **Phase 0 — Foundation, Architecture & CI**  | Repository structure, governance, standards, architecture, ADRs, pnpm, TS, ESLint, Prettier, Docker, env/secrets, CI, audit | **Complete (Step 0.8 Audited)**     |
-| **Phase 1 — App Shells, Config & DB Schema** | App runtime shells (`storefront`, `operations`, `api`), Prisma schema/migrations, seed data, and runtime integration tests  | **In Progress (Step 1.1 Complete)** |
-| **Phase 2 — Core Domain & API**              | Catalog, pricing, promotions, inventory, cart, checkout, and REST API foundation                                            | Planned                             |
-| **Phase 3 — Storefront & Ops Console**       | Customer storefront and Business Manager-inspired Operations Console                                                        | Planned                             |
-| **Phase 4 — Providers, Orders & Security**   | Simulated payment/shipping/tax providers, order/return lifecycle, RBAC, and audit logging                                   | Planned                             |
-| **Phase 5 — Quality, Performance & CI/CD**   | Full test suites, security verification, performance benchmarks, and automated pipelines                                    | Planned                             |
+| Phase                                        | Focus                                                                                                                                                              | Status                              |
+| :------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------- |
+| **Phase 0 — Foundation, Architecture & CI**  | Repository structure, governance, standards, architecture, ADRs, pnpm, TS, ESLint, Prettier, Docker, env/secrets, CI, audit                                        | **Complete (Step 0.8 Audited)**     |
+| **Phase 1 — App Shells, Config & DB Schema** | App runtime shells (`storefront`, `operations`, `api`), shared design system (`@commercex/ui`), Prisma schema/migrations, seed data, and runtime integration tests | **In Progress (Step 1.2 Complete)** |
+| **Phase 2 — Core Domain & API**              | Catalog, pricing, promotions, inventory, cart, checkout, and REST API foundation                                                                                   | Planned                             |
+| **Phase 3 — Storefront & Ops Console**       | Customer storefront and Business Manager-inspired Operations Console                                                                                               | Planned                             |
+| **Phase 4 — Providers, Orders & Security**   | Simulated payment/shipping/tax providers, order/return lifecycle, RBAC, and audit logging                                                                          | Planned                             |
+| **Phase 5 — Quality, Performance & CI/CD**   | Full test suites, security verification, performance benchmarks, and automated pipelines                                                                           | Planned                             |
 
 ---
 
@@ -201,6 +202,7 @@ CommerceX/
 │   ├── contracts/                       # @commercex/contracts — Shared Zod schemas & /api/v1 prefix constants
 │   ├── shared/                          # @commercex/shared — Minimal pure primitives (scaffold only)
 │   ├── config/                          # @commercex/config — Zod runtime config parser (parseApiRuntimeConfig)
+│   ├── ui/                              # @commercex/ui — Shared design tokens, themes & WCAG 2.2 AA React primitives
 │   └── test-utils/                      # @commercex/test-utils — Dev/test fixtures & stubs (scaffold only)
 ├── infrastructure/                      # Future Docker, database, and local environment configurations
 ├── documentation/
@@ -242,9 +244,9 @@ CommerceX/
 
 ## Current Project Status
 
-- **Phase:** Phase 1, Step 1.1 — Runtime Frameworks & Application Shells Complete.
-- **Implemented:** Phase 0 foundations (Steps 0.1–0.8) plus runnable application shells for `apps/storefront` (Next.js 16 + React 19), `apps/operations` (Next.js 16 + React 19), and `apps/api` (Fastify 5 with `/health`, `/health/ready`, request/correlation IDs, Pino redaction, graceful shutdown, and Zod env validation via `@commercex/config` and `@commercex/contracts`), plus CI build checks in [ci.yml](.github/workflows/ci.yml) and [application-development.md](documentation/05-infrastructure/application-development.md).
-- **Not Yet Implemented:** Prisma ORM & database migrations, PostgreSQL/Redis application clients, BullMQ workers, authentication/RBAC, `/api/v1` commerce routes, UI component libraries, and commerce business logic.
+- **Phase:** Phase 1, Step 1.2 — Shared Design System & Frontend Foundations Complete.
+- **Implemented:** Phase 0 foundations (Steps 0.1–0.8), Step 1.1 runnable shells (`apps/storefront`, `apps/operations`, `apps/api`), plus Step 1.2 `@commercex/ui` centralized CSS custom-property design tokens, distinct Storefront (`storefront.css`) and Operations (`operations.css`) themes, WCAG 2.2 AA React UI primitives, `StorefrontShell` and `OperationsShell` layout systems, `@commercex/ui` tests (`ui:test`), and [design-system.md](documentation/04-engineering-standards/design-system.md).
+- **Not Yet Implemented:** Prisma ORM & database migrations, PostgreSQL/Redis application clients, BullMQ workers, authentication/RBAC, `/api/v1` commerce routes, and commerce business logic.
 
 ---
 

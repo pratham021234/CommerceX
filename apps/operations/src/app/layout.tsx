@@ -1,3 +1,5 @@
+import '@commercex/ui/tokens.css';
+import '@commercex/ui/themes/operations.css';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { OperationsShell } from '../components/OperationsShell';
@@ -9,7 +11,7 @@ export const metadata: Metadata = {
     template: '%s | CommerceX Operations Console',
   },
   description:
-    'Independently developed internal commerce operations console foundation built with Next.js App Router. Not Salesforce Business Manager.',
+    'Independently developed internal commerce operations console built with Next.js App Router and @commercex/ui. Not Salesforce Business Manager.',
 };
 
 export interface RootLayoutProps {
@@ -18,7 +20,7 @@ export interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="operations">
       <body>
         <OperationsShell>{children}</OperationsShell>
       </body>

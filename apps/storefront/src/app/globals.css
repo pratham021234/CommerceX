@@ -1,13 +1,3 @@
-:root {
-  --cx-bg: #f8fafc;
-  --cx-surface: #ffffff;
-  --cx-border: #e2e8f0;
-  --cx-text: #0f172a;
-  --cx-text-muted: #475569;
-  --cx-accent: #1d4ed8;
-  --cx-accent-text: #ffffff;
-}
-
 *,
 *::before,
 *::after {
@@ -18,19 +8,16 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--cx-bg);
-  color: var(--cx-text);
-  font-family:
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    sans-serif;
-  line-height: 1.5;
+  background-color: var(--cx-color-bg);
+  color: var(--cx-color-text-primary);
+  font-family: var(--cx-font-sans);
+  font-size: var(--cx-text-body-size);
+  line-height: var(--cx-text-body-lh);
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--cx-accent);
+  color: var(--cx-color-primary);
   text-decoration: none;
 }
 
@@ -39,6 +26,6 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--cx-accent);
-  outline-offset: 2px;
+  outline: var(--cx-focus-ring-width) solid var(--cx-color-focus-ring);
+  outline-offset: var(--cx-focus-ring-offset);
 }

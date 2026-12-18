@@ -1,0 +1,109 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cx-space-2);
+  border-radius: var(--cx-radius-md);
+  border: var(--cx-border-width-thin) solid transparent;
+  font-family: var(--cx-font-sans);
+  font-weight: var(--cx-weight-semibold);
+  line-height: 1;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color var(--cx-transition-short),
+    border-color var(--cx-transition-short),
+    color var(--cx-transition-short);
+}
+
+.button:focus-visible {
+  outline: var(--cx-focus-ring-width) solid var(--cx-color-focus-ring);
+  outline-offset: var(--cx-focus-ring-offset);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.size-sm {
+  min-height: 2rem;
+  padding-inline: var(--cx-space-3);
+  font-size: var(--cx-text-label-size);
+}
+
+.size-md {
+  min-height: 2.5rem;
+  padding-inline: var(--cx-space-4);
+  font-size: var(--cx-text-sm-size);
+}
+
+.size-lg {
+  min-height: 3rem;
+  padding-inline: var(--cx-space-6);
+  font-size: var(--cx-text-body-size);
+}
+
+.variant-primary {
+  background-color: var(--cx-color-primary);
+  color: var(--cx-color-primary-contrast);
+}
+.variant-primary:hover:not(:disabled) {
+  background-color: var(--cx-color-primary-hover);
+}
+
+.variant-secondary {
+  background-color: var(--cx-color-secondary);
+  color: var(--cx-color-secondary-contrast);
+  border-color: var(--cx-color-border);
+}
+.variant-secondary:hover:not(:disabled) {
+  background-color: var(--cx-color-secondary-hover);
+}
+
+.variant-outline {
+  background-color: transparent;
+  color: var(--cx-color-text-primary);
+  border-color: var(--cx-color-border);
+}
+.variant-outline:hover:not(:disabled) {
+  background-color: var(--cx-color-surface-elevated);
+}
+
+.variant-ghost {
+  background-color: transparent;
+  color: var(--cx-color-text-primary);
+}
+.variant-ghost:hover:not(:disabled) {
+  background-color: var(--cx-color-surface-elevated);
+}
+
+.variant-danger {
+  background-color: var(--cx-color-danger-fg);
+  color: var(--cx-color-primary-contrast);
+}
+.variant-danger:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.iconButton {
+  padding-inline: 0;
+  aspect-ratio: 1 / 1;
+}
+
+.iconSize-sm {
+  width: 2rem;
+  min-height: 2rem;
+}
+.iconSize-md {
+  width: 2.5rem;
+  min-height: 2.5rem;
+}
+.iconSize-lg {
+  width: 3rem;
+  min-height: 3rem;
+}
