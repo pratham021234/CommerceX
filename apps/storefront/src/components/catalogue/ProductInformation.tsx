@@ -2,6 +2,7 @@ import { Badge, Divider, Heading, Inline, Stack, Text } from '@commercex/ui';
 import Link from 'next/link';
 import type { DemoProduct } from '../../data/catalogue';
 import { getCategoryDisplayName } from '../../lib/catalogue';
+import { WishlistToggleButton } from '../wishlist/WishlistToggleButton';
 import styles from './Catalogue.module.css';
 import { ProductBadge } from './ProductBadge';
 import { ProductDetailsAccordion } from './ProductDetailsAccordion';
@@ -50,6 +51,13 @@ export function ProductInformation({ product }: ProductInformationProps) {
         sizes={product.sizes}
         unavailableColorIds={product.unavailableColorIds}
         unavailableSizes={product.unavailableSizes}
+      />
+
+      <WishlistToggleButton
+        productId={product.id}
+        productName={product.name}
+        variant="button"
+        showFeedback
       />
 
       <ProductDetailsAccordion

@@ -10,9 +10,11 @@ import {
   STOREFRONT_UTILITY_NAV,
 } from '../navigation/routes';
 import styles from './StorefrontShell.module.css';
+import { useWishlist } from './wishlist/WishlistProvider';
 
 export function StorefrontHeader() {
   const pathname = usePathname() ?? '/';
+  const { count, isHydrated } = useWishlist();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
 
@@ -97,6 +99,7 @@ export function StorefrontHeader() {
             <ul className={styles.navList}>
               {STOREFRONT_UTILITY_NAV.map((item) => {
                 const active = isRouteActive(pathname, item.href, item.matchMode);
+                const showWishlistCount = item.id === 'wishlist' && isHydrated && count > 0;
                 return (
                   <li key={item.id}>
                     <Link
@@ -105,7 +108,18 @@ export function StorefrontHeader() {
                       className={active ? styles.navLinkActive : styles.navLink}
                       onClick={closeAllMenus}
                     >
-                      {item.label}
+                      <span>{item.label}</span>
+                      {showWishlistCount ? (
+                        <>
+                          <span className={styles.navCountPill} aria-hidden="true">
+                            {count}
+                          </span>
+                          <span className={styles.srOnly}>
+                            {' '}
+                            ({count} {count === 1 ? 'saved item' : 'saved items'})
+                          </span>
+                        </>
+                      ) : null}
                     </Link>
                   </li>
                 );
@@ -214,6 +228,7 @@ export function StorefrontHeader() {
               <ul className={styles.mobileNavList}>
                 {STOREFRONT_UTILITY_NAV.map((item) => {
                   const active = isRouteActive(pathname, item.href, item.matchMode);
+                  const showWishlistCount = item.id === 'wishlist' && isHydrated && count > 0;
                   return (
                     <li key={item.id}>
                       <Link
@@ -222,7 +237,18 @@ export function StorefrontHeader() {
                         className={active ? styles.mobileNavLinkActive : styles.mobileNavLink}
                         onClick={closeAllMenus}
                       >
-                        {item.label}
+                        <span>{item.label}</span>
+                        {showWishlistCount ? (
+                          <>
+                            <span className={styles.navCountPill} aria-hidden="true">
+                              {count}
+                            </span>
+                            <span className={styles.srOnly}>
+                              {' '}
+                              ({count} {count === 1 ? 'saved item' : 'saved items'})
+                            </span>
+                          </>
+                        ) : null}
                       </Link>
                     </li>
                   );

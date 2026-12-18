@@ -5,6 +5,7 @@ import { STOREFRONT_FOOTER_GROUPS } from '../navigation/routes';
 import { AnnouncementBar } from './homepage/AnnouncementBar';
 import { StorefrontHeader } from './StorefrontHeader';
 import styles from './StorefrontShell.module.css';
+import { WishlistProvider } from './wishlist/WishlistProvider';
 
 export function StorefrontFooter() {
   return (
@@ -69,16 +70,18 @@ export interface StorefrontShellProps {
 
 export function StorefrontShell({ children }: StorefrontShellProps) {
   return (
-    <div className={styles.shell}>
-      <a className={styles.skipLink} href="#main-content">
-        Skip to main content
-      </a>
-      <AnnouncementBar />
-      <StorefrontHeader />
-      <main id="main-content" className={styles.main}>
-        <Container size="lg">{children}</Container>
-      </main>
-      <StorefrontFooter />
-    </div>
+    <WishlistProvider>
+      <div className={styles.shell}>
+        <a className={styles.skipLink} href="#main-content">
+          Skip to main content
+        </a>
+        <AnnouncementBar />
+        <StorefrontHeader />
+        <main id="main-content" className={styles.main}>
+          <Container size="lg">{children}</Container>
+        </main>
+        <StorefrontFooter />
+      </div>
+    </WishlistProvider>
   );
 }

@@ -2,6 +2,7 @@ import { Heading, Text } from '@commercex/ui';
 import Link from 'next/link';
 import type { DemoProduct } from '../../data/catalogue';
 import { getCategoryDisplayName } from '../../lib/catalogue';
+import { WishlistToggleButton } from '../wishlist/WishlistToggleButton';
 import styles from './Catalogue.module.css';
 import { ProductBadge } from './ProductBadge';
 import { ProductImage } from './ProductImage';
@@ -20,19 +21,28 @@ export function ProductCard({ product, sizes }: ProductCardProps) {
     caption: product.name,
   };
   const categoryName = getCategoryDisplayName(product.categorySlug);
+  const productHref = `/products/${product.slug}`;
 
   return (
-    <Link href={`/products/${product.slug}`} className={styles.productCard}>
+    <article className={styles.productCard}>
       <div className={styles.productMediaWrap}>
         {product.badge ? (
           <div className={styles.productBadgeFloat}>
             <ProductBadge label={product.badge} />
           </div>
         ) : null}
-        <ProductImage image={leadImage} sizes={sizes} />
+        <WishlistToggleButton productId={product.id} productName={product.name} variant="icon" />
+        <Link
+          href={productHref}
+          className={styles.productCardMediaLink}
+          tabIndex={-1}
+          aria-hidden="true"
+        >
+          <ProductImage image={leadImage} sizes={sizes} />
+        </Link>
       </div>
 
-      <div className={styles.productCardBody}>
+      <Link href={productHref} className={styles.productCardBody}>
         <div className={styles.productCardTop}>
           <span className={styles.productCardCategory}>{categoryName} · Illustrative Item</span>
           <Heading level={3} size="h4">
@@ -45,7 +55,7 @@ export function ProductCard({ product, sizes }: ProductCardProps) {
           samplePriceMinorUnits={product.samplePriceMinorUnits}
           sampleCompareAtMinorUnits={product.sampleCompareAtMinorUnits}
         />
-      </div>
-    </Link>
+      </Link>
+    </article>
   );
 }

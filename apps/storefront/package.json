@@ -10,10 +10,11 @@
     "start": "next start -p 3000 -H 127.0.0.1",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit && tsc -p tests/tsconfig.json",
-    "test": "tsx --tsconfig tests/tsconfig.json --import ../../packages/ui/tests/css-module-loader.mjs --import ./tests/react-test-setup.mjs --test tests/routing-navigation.test.ts tests/homepage.test.tsx tests/catalogue.test.tsx",
+    "test": "tsx --tsconfig tests/tsconfig.json --import ../../packages/ui/tests/css-module-loader.mjs --import ./tests/react-test-setup.mjs --test tests/routing-navigation.test.ts tests/homepage.test.tsx tests/catalogue.test.tsx tests/wishlist.test.tsx",
     "test:routes": "tsx --tsconfig tests/tsconfig.json --import ../../packages/ui/tests/css-module-loader.mjs --test tests/routing-navigation.test.ts",
     "test:homepage": "tsx --tsconfig tests/tsconfig.json --import ../../packages/ui/tests/css-module-loader.mjs --import ./tests/react-test-setup.mjs --test tests/homepage.test.tsx",
-    "test:catalogue": "tsx --tsconfig tests/tsconfig.json --import ../../packages/ui/tests/css-module-loader.mjs --import ./tests/react-test-setup.mjs --test tests/catalogue.test.tsx"
+    "test:catalogue": "tsx --tsconfig tests/tsconfig.json --import ../../packages/ui/tests/css-module-loader.mjs --import ./tests/react-test-setup.mjs --test tests/catalogue.test.tsx",
+    "test:wishlist": "tsx --tsconfig tests/tsconfig.json --import ../../packages/ui/tests/css-module-loader.mjs --import ./tests/react-test-setup.mjs --test tests/wishlist.test.tsx"
   },
   "dependencies": {
     "@commercex/config": "workspace:*",

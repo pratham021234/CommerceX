@@ -60,6 +60,9 @@ jobs:
       - name: Run storefront catalogue and discovery tests
         run: pnpm run catalogue:test
 
+      - name: Run storefront wishlist tests
+        run: pnpm run wishlist:test
+
       - name: Build API
         run: pnpm run build:api
 

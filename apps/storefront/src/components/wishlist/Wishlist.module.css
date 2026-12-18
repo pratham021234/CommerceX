@@ -1,0 +1,106 @@
+.cardWishlistButton,
+.cardWishlistButtonSaved {
+  position: absolute;
+  inset-block-start: var(--cx-space-3);
+  inset-inline-end: var(--cx-space-3);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--cx-radius-pill);
+  border: var(--cx-border-width-thin) solid var(--cx-color-border);
+  background-color: var(--cx-color-surface);
+  color: var(--cx-color-text-primary);
+  cursor: pointer;
+  transition:
+    background-color var(--cx-transition-short),
+    border-color var(--cx-transition-short),
+    color var(--cx-transition-short);
+}
+
+.cardWishlistButton:hover {
+  border-color: var(--cx-color-primary);
+  background-color: var(--cx-color-surface-elevated);
+}
+
+.cardWishlistButtonSaved {
+  border-color: var(--cx-color-accent);
+  background-color: var(--cx-color-accent);
+  color: var(--cx-color-accent-contrast);
+}
+
+.cardWishlistButtonSaved:hover {
+  background-color: var(--cx-color-accent-hover);
+  border-color: var(--cx-color-accent-hover);
+}
+
+.cardWishlistButton:disabled,
+.cardWishlistButtonSaved:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pdpWishlistBlock {
+  display: grid;
+  gap: var(--cx-space-3);
+}
+
+.pdpWishlistButtonRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cx-space-3);
+}
+
+.pdpWishlistNote {
+  font-size: var(--cx-text-label-size);
+  color: var(--cx-color-text-muted);
+}
+
+.wishlistFeedbackRow {
+  display: grid;
+  gap: var(--cx-space-2);
+}
+
+.wishlistHeaderMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cx-space-3);
+  padding: var(--cx-space-4);
+  background-color: var(--cx-color-surface-elevated);
+  border: var(--cx-border-width-thin) solid var(--cx-color-border-muted);
+  border-radius: var(--cx-radius-md);
+}
+
+.wishlistGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--cx-grid-gap);
+}
+
+.wishlistItemFrame {
+  display: grid;
+  gap: var(--cx-space-2);
+  align-content: start;
+}
+
+.wishlistItemRemoveRow {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 1024px) {
+  .wishlistGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .wishlistGrid {
+    grid-template-columns: 1fr;
+  }
+}
