@@ -6,7 +6,10 @@
   --cx-color-secondary: #f5f5f4;
   --cx-color-secondary-hover: #e7e5e4;
   --cx-color-secondary-contrast: #1c1917;
-  --cx-color-accent: #854d0e;
+  --cx-color-accent: #9a3412;
+  --cx-color-accent-hover: #7c2d12;
+  --cx-color-accent-soft: #f9ebe4;
+  --cx-color-accent-contrast: #ffffff;
 
   --cx-color-bg: #faf9f7;
   --cx-color-surface: #ffffff;

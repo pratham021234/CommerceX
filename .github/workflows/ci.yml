@@ -54,6 +54,9 @@ jobs:
       - name: Run storefront and operations route and navigation tests
         run: pnpm run routes:test
 
+      - name: Run storefront homepage tests
+        run: pnpm run homepage:test
+
       - name: Build API
         run: pnpm run build:api
 

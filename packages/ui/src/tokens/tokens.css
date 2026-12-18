@@ -87,6 +87,9 @@
   --cx-color-secondary-hover: #e4e4e7;
   --cx-color-secondary-contrast: #18181b;
   --cx-color-accent: #1d4ed8;
+  --cx-color-accent-hover: #1e40af;
+  --cx-color-accent-soft: #eff6ff;
+  --cx-color-accent-contrast: #ffffff;
   --cx-color-bg: #f8fafc;
   --cx-color-surface: #ffffff;
   --cx-color-surface-elevated: #f8fafc;
