@@ -1,31 +1,40 @@
-import { Stack, Surface, Text } from '@commercex/ui';
-import Link from 'next/link';
-import { StorefrontPlaceholderPage } from '../../../components/StorefrontPageTemplate';
-import { STOREFRONT_CATEGORY_NAV, createStorefrontMetadata } from '../../../navigation/routes';
-import styles from '../../../components/StorefrontShell.module.css';
+import { Divider, Stack } from '@commercex/ui';
+import { CatalogueExplorer, CataloguePageHeader } from '../../../components/catalogue';
+import { CategoryGrid } from '../../../components/homepage/CategoryGrid';
+import { FeaturedCollection } from '../../../components/homepage/FeaturedCollection';
+import { DEMO_PRODUCTS } from '../../../data/catalogue';
+import { HOMEPAGE_CATEGORIES } from '../../../data/homepage';
+import { parseCatalogueSearchParams } from '../../../lib/catalogue';
+import { STOREFRONT_ROUTES, createStorefrontMetadata } from '../../../navigation/routes';
 
 export const metadata = createStorefrontMetadata('shop');
 
-export default function ShopPage() {
+export interface ShopPageProps {
+  readonly searchParams: Promise<Readonly<Record<string, string | string[] | undefined>>>;
+}
+
+export default async function ShopPage({ searchParams }: ShopPageProps) {
+  const resolvedSearchParams = await searchParams;
+  const initialState = parseCatalogueSearchParams(resolvedSearchParams);
+  const featuredProducts = DEMO_PRODUCTS.filter((product) => product.featured);
+
   return (
-    <StorefrontPlaceholderPage routeKey="shop">
-      <Surface variant="outlined" padding="lg">
-        <Stack gap="md">
-          <Text variant="body">
-            The Shop index connects shoppers to planned category routes. Category merchandising and
-            catalogue listings are not yet active.
-          </Text>
-          <ul className={styles.categoryList}>
-            {STOREFRONT_CATEGORY_NAV.map((category) => (
-              <li key={category.id}>
-                <Link href={category.href} className={styles.navLink}>
-                  {category.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Stack>
-      </Surface>
-    </StorefrontPlaceholderPage>
+    <Stack gap="xl">
+      <CataloguePageHeader
+        title={STOREFRONT_ROUTES.shop.title}
+        description="Browse illustrative departments, filter sample items across material and price bands, or inspect product details."
+        pathname="/shop"
+      />
+
+      <CategoryGrid categories={HOMEPAGE_CATEGORIES} />
+
+      <Divider />
+
+      <FeaturedCollection products={featuredProducts} />
+
+      <Divider />
+
+      <CatalogueExplorer basePath="/shop" initialState={initialState} pageSize={6} />
+    </Stack>
   );
 }

@@ -1,11 +1,11 @@
 import { Heading, Stack, Text } from '@commercex/ui';
 import Link from 'next/link';
-import type { DemoProductItem } from '../../data/homepage';
-import { ProductCard } from './ProductCard';
+import type { DemoProduct } from '../../data/catalogue';
+import { ProductCard } from '../catalogue/ProductCard';
 import styles from './Homepage.module.css';
 
 export interface FeaturedCollectionProps {
-  readonly products: ReadonlyArray<DemoProductItem>;
+  readonly products: ReadonlyArray<DemoProduct>;
 }
 
 export function FeaturedCollection({ products }: FeaturedCollectionProps) {
@@ -30,7 +30,11 @@ export function FeaturedCollection({ products }: FeaturedCollectionProps) {
 
         <div className={styles.cardGridFour}>
           {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard
+              key={product.id}
+              product={product}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            />
           ))}
         </div>
       </Stack>

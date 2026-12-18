@@ -1,3 +1,6 @@
+import { formatSamplePrice } from '../lib/catalogue';
+import { DEMO_CATEGORIES, DEMO_PRODUCTS } from './catalogue';
+
 export interface HomepageAnnouncement {
   readonly id: string;
   readonly badge: string;
@@ -105,106 +108,33 @@ export const HOMEPAGE_HERO: HomepageHeroContent = {
   imageHeight: 900,
 };
 
-export const HOMEPAGE_CATEGORIES: ReadonlyArray<DemoCategoryItem> = [
-  {
-    id: 'cat-new-arrivals',
-    slug: 'new-arrivals',
-    name: 'New Arrivals',
-    description: 'Seasonal textiles, stoneware, and travel essentials in balanced warm tones.',
-    href: '/categories/new-arrivals',
-    imageSrc: '/images/homepage/cat-new-arrivals.jpg',
-    imageAlt:
-      'Minimalist seasonal wardrobe arrangement with cream knitwear, cognac leather pouch, and stoneware cup',
-    isIllustrativeDemo: true,
-  },
-  {
-    id: 'cat-apparel',
-    slug: 'apparel',
-    name: 'Apparel',
-    description: 'Breathable linen and organic-weave silhouettes tailored for daily layering.',
-    href: '/categories/apparel',
-    imageSrc: '/images/homepage/cat-apparel.jpg',
-    imageAlt:
-      'Draped natural linen jacket and olive woven shirt hanging on a wooden rail against warm plaster',
-    isIllustrativeDemo: true,
-  },
-  {
-    id: 'cat-accessories',
-    slug: 'accessories',
-    name: 'Accessories',
-    description: 'Vegetable-tanned leather goods, solid hardware, and heavyweight canvas bags.',
-    href: '/categories/accessories',
-    imageSrc: '/images/homepage/cat-accessories.jpg',
-    imageAlt:
-      'Cognac leather bag strap detail paired with brass hardware and woven canvas pouch on travertine stone',
-    isIllustrativeDemo: true,
-  },
-  {
-    id: 'cat-homeware',
-    slug: 'homeware',
-    name: 'Homeware',
-    description: 'Kiln-fired ceramic vessels and woven table textiles for understated spaces.',
-    href: '/categories/homeware',
-    imageSrc: '/images/homepage/cat-homeware.jpg',
-    imageAlt:
-      'Matte terracotta ceramic pitcher, folded linen napkin, and stoneware cups arranged on an oak sideboard',
-    isIllustrativeDemo: true,
-  },
-];
+export const HOMEPAGE_CATEGORIES: ReadonlyArray<DemoCategoryItem> = DEMO_CATEGORIES.map(
+  (category) => ({
+    id: category.id,
+    slug: category.slug,
+    name: category.name,
+    description: category.description,
+    href: category.href,
+    imageSrc: category.imageSrc,
+    imageAlt: category.imageAlt,
+    isIllustrativeDemo: category.isIllustrativeDemo,
+  }),
+);
 
-export const HOMEPAGE_FEATURED_PRODUCTS: ReadonlyArray<DemoProductItem> = [
-  {
-    id: 'prod-merino-overshirt',
-    slug: 'merino-wool-overshirt',
-    name: 'Brushed Wool Blend Overshirt',
-    categoryLabel: 'Apparel · Illustrative Item',
-    materialNote: 'Warm oatmeal twill weave',
-    samplePriceDisplay: 'Sample: $165.00',
-    href: '/products/merino-wool-overshirt',
-    imageSrc: '/images/homepage/prod-merino-overshirt.jpg',
-    imageAlt: 'Oatmeal wool-blend overshirt folded neatly on an alabaster studio backdrop',
-    isIllustrativeDemo: true,
-  },
-  {
-    id: 'prod-canvas-tote',
-    slug: 'heavyweight-canvas-tote',
-    name: 'Heavyweight Field Canvas Tote',
-    categoryLabel: 'Accessories · Illustrative Item',
-    materialNote: 'Unbleached duck canvas & saddle straps',
-    samplePriceDisplay: 'Sample: $115.00',
-    href: '/products/heavyweight-canvas-tote',
-    imageSrc: '/images/homepage/prod-canvas-tote.jpg',
-    imageAlt:
-      'Structured unbleached natural canvas tote bag with terracotta-brown leather handles in studio light',
-    isIllustrativeDemo: true,
-  },
-  {
-    id: 'prod-stoneware-carafe',
-    slug: 'kiln-stoneware-carafe-set',
-    name: 'Kiln Terracotta Carafe Set',
-    categoryLabel: 'Homeware · Illustrative Item',
-    materialNote: 'Matte glazed stoneware vessel & tumblers',
-    samplePriceDisplay: 'Sample: $92.00',
-    href: '/products/kiln-stoneware-carafe-set',
-    imageSrc: '/images/homepage/prod-stoneware-carafe.jpg',
-    imageAlt:
-      'Matte terracotta stoneware carafe beside two matching ceramic tumblers on a pale stone plinth',
-    isIllustrativeDemo: true,
-  },
-  {
-    id: 'prod-leather-cardholder',
-    slug: 'vegetable-tanned-cardholder',
-    name: 'Vegetable-Tanned Cardholder',
-    categoryLabel: 'Accessories · Illustrative Item',
-    materialNote: 'Full-grain saddle leather with contrast stitch',
-    samplePriceDisplay: 'Sample: $68.00',
-    href: '/products/vegetable-tanned-cardholder',
-    imageSrc: '/images/homepage/prod-leather-cardholder.jpg',
-    imageAlt:
-      'Minimalist stitched saddle-brown leather cardholder photographed on a warm stone backdrop',
-    isIllustrativeDemo: true,
-  },
-];
+export const HOMEPAGE_FEATURED_PRODUCTS: ReadonlyArray<DemoProductItem> = DEMO_PRODUCTS.filter(
+  (product) => product.featured,
+).map((product) => ({
+  id: product.id,
+  slug: product.slug,
+  name: product.name,
+  categoryLabel: `${DEMO_CATEGORIES.find((c) => c.slug === product.categorySlug)?.name ?? product.categorySlug} · Illustrative Item`,
+  materialNote: product.shortDescription,
+  samplePriceDisplay: formatSamplePrice(product.samplePriceMinorUnits),
+  href: `/products/${product.slug}`,
+  imageSrc: product.images[0]?.src ?? '/images/homepage/prod-merino-overshirt.jpg',
+  imageAlt: product.images[0]?.alt ?? product.name,
+  isIllustrativeDemo: product.isIllustrativeDemo,
+}));
 
 export const HOMEPAGE_EDITORIAL: HomepageEditorialContent = {
   eyebrow: 'CommerceX Journal',

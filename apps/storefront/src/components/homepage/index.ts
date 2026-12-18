@@ -10,4 +10,4 @@ export {
   isValidDemoEmail,
   type NewsletterSectionProps,
 } from './NewsletterSection';
-export { ProductCard, type ProductCardProps } from './ProductCard';
+export { ProductCard, type ProductCardProps } from '../catalogue/ProductCard';

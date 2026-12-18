@@ -7,11 +7,11 @@ import {
   HeroSection,
   NewsletterSection,
 } from '../components/homepage';
+import { DEMO_PRODUCTS } from '../data/catalogue';
 import {
   HOMEPAGE_BRAND_VALUES,
   HOMEPAGE_CATEGORIES,
   HOMEPAGE_EDITORIAL,
-  HOMEPAGE_FEATURED_PRODUCTS,
   HOMEPAGE_HERO,
   HOMEPAGE_NEWSLETTER,
 } from '../data/homepage';
@@ -20,6 +20,8 @@ import { createStorefrontMetadata } from '../navigation/routes';
 export const metadata = createStorefrontMetadata('home');
 
 export default function StorefrontHomePage() {
+  const featuredProducts = DEMO_PRODUCTS.filter((product) => product.featured);
+
   return (
     <Stack gap="xl">
       <HeroSection content={HOMEPAGE_HERO} />
@@ -28,7 +30,7 @@ export default function StorefrontHomePage() {
 
       <Divider />
 
-      <FeaturedCollection products={HOMEPAGE_FEATURED_PRODUCTS} />
+      <FeaturedCollection products={featuredProducts} />
 
       <EditorialFeature content={HOMEPAGE_EDITORIAL} />
 
