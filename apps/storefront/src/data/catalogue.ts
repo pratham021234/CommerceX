@@ -42,9 +42,18 @@ export interface DemoProductAttribute {
   readonly value: string;
 }
 
+export interface DemoSizeGuideRow {
+  readonly size: string;
+  readonly chest: string;
+  readonly shoulder: string;
+  readonly sleeve: string;
+  readonly length: string;
+}
+
 export interface DemoProduct {
   readonly id: string;
   readonly slug: string;
+  readonly skuReference?: string;
   readonly name: string;
   readonly shortDescription: string;
   readonly description: string;
@@ -54,7 +63,10 @@ export interface DemoProduct {
   readonly samplePriceMinorUnits: number;
   readonly sampleCompareAtMinorUnits?: number;
   readonly colors: ReadonlyArray<DemoColorVariant>;
+  readonly unavailableColorIds?: ReadonlyArray<string>;
   readonly sizes: ReadonlyArray<string>;
+  readonly unavailableSizes?: ReadonlyArray<string>;
+  readonly materialsAndCare?: ReadonlyArray<string>;
   readonly attributes: ReadonlyArray<DemoProductAttribute>;
   readonly badge?: DemoProductBadge;
   readonly featured: boolean;
@@ -63,6 +75,37 @@ export interface DemoProduct {
   readonly relatedProductIds: ReadonlyArray<string>;
   readonly isIllustrativeDemo: true;
 }
+
+export const DEMO_APPAREL_SIZE_GUIDE: ReadonlyArray<DemoSizeGuideRow> = [
+  {
+    size: 'S',
+    chest: '38–40 in (97–102 cm)',
+    shoulder: '17.5 in (44.5 cm)',
+    sleeve: '24.5 in (62 cm)',
+    length: '27.5 in (70 cm)',
+  },
+  {
+    size: 'M',
+    chest: '40–42 in (102–107 cm)',
+    shoulder: '18.2 in (46.5 cm)',
+    sleeve: '25.2 in (64 cm)',
+    length: '28.5 in (72.5 cm)',
+  },
+  {
+    size: 'L',
+    chest: '42–44 in (107–112 cm)',
+    shoulder: '19.0 in (48.5 cm)',
+    sleeve: '25.8 in (65.5 cm)',
+    length: '29.2 in (74 cm)',
+  },
+  {
+    size: 'XL',
+    chest: '44–46 in (112–117 cm)',
+    shoulder: '19.8 in (50.5 cm)',
+    sleeve: '26.4 in (67 cm)',
+    length: '30.0 in (76 cm)',
+  },
+];
 
 export const DEMO_CATEGORIES: ReadonlyArray<DemoCategory> = [
   {
@@ -123,6 +166,7 @@ export const DEMO_PRODUCTS: ReadonlyArray<DemoProduct> = [
   {
     id: 'cx-prod-01',
     slug: 'merino-wool-overshirt',
+    skuReference: 'CX-APP-001',
     name: 'Brushed Wool Blend Overshirt',
     shortDescription: 'Warm oatmeal twill overshirt designed for midweight layering.',
     description:
@@ -156,7 +200,13 @@ export const DEMO_PRODUCTS: ReadonlyArray<DemoProduct> = [
       { id: 'olive', name: 'Olive', swatchHex: '#5c664d' },
       { id: 'charcoal', name: 'Charcoal', swatchHex: '#2c2926' },
     ],
+    unavailableColorIds: ['charcoal'],
     sizes: ['S', 'M', 'L', 'XL'],
+    materialsAndCare: [
+      '65% virgin wool and 35% organic cotton twill weave',
+      'Spot clean minor marks or air dry thoroughly between wears',
+      'Dry clean gently with cool pressing only; do not tumble dry',
+    ],
     attributes: [
       { label: 'Material Study', value: '65% Virgin Wool / 35% Organic Cotton Twill' },
       { label: 'Construction', value: 'Double-needle felled seams, dual chest pockets' },
@@ -173,6 +223,7 @@ export const DEMO_PRODUCTS: ReadonlyArray<DemoProduct> = [
   {
     id: 'cx-prod-02',
     slug: 'relaxed-linen-chore-jacket',
+    skuReference: 'CX-APP-002',
     name: 'Relaxed Linen Chore Jacket',
     shortDescription: 'Unlined European flax chore coat with deep patch pockets.',
     description:
@@ -199,6 +250,12 @@ export const DEMO_PRODUCTS: ReadonlyArray<DemoProduct> = [
       { id: 'stone-grey', name: 'Stone Grey', swatchHex: '#8d8980' },
     ],
     sizes: ['S', 'M', 'L', 'XL'],
+    unavailableSizes: ['XL'],
+    materialsAndCare: [
+      '100% washed long-staple flax linen',
+      'Machine wash cold with mild detergent on gentle cycle',
+      'Line dry in shade; steam lightly while damp',
+    ],
     attributes: [
       { label: 'Material Study', value: '100% Heavyweight Washed Flax Linen' },
       { label: 'Construction', value: 'Unlined french seams, three front patch pockets' },
@@ -281,7 +338,13 @@ export const DEMO_PRODUCTS: ReadonlyArray<DemoProduct> = [
       { id: 'natural-canvas', name: 'Undyed Cream', swatchHex: '#ede9df' },
       { id: 'charcoal', name: 'Charcoal', swatchHex: '#2c2926' },
     ],
+    unavailableColorIds: ['charcoal'],
     sizes: ['S', 'M', 'L', 'XL'],
+    materialsAndCare: [
+      '65% virgin wool and 35% organic cotton twill weave',
+      'Spot clean minor marks or air dry thoroughly between wears',
+      'Dry clean gently with cool pressing only; do not tumble dry',
+    ],
     attributes: [
       { label: 'Material Study', value: '100% Combed Merino Yarn' },
       { label: 'Gauge', value: '5-gauge half-cardigan rib' },

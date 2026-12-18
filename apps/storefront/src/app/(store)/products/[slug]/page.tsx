@@ -1,13 +1,12 @@
-import { Breadcrumbs, Divider, Stack, resolveBreadcrumbs } from '@commercex/ui';
+import { resolveBreadcrumbs } from '@commercex/ui';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
+  ProductDetailLayout,
   ProductGallery,
   ProductInformation,
   RelatedProducts,
 } from '../../../../components/catalogue';
-import styles from '../../../../components/catalogue/Catalogue.module.css';
 import { DEMO_PRODUCTS } from '../../../../data/catalogue';
 import { getProductBySlug, getRelatedProducts } from '../../../../lib/catalogue';
 import { STOREFRONT_BREADCRUMB_RULES } from '../../../../navigation/routes';
@@ -53,24 +52,11 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
   const relatedProducts = getRelatedProducts(product);
 
   return (
-    <Stack gap="xl">
-      <Breadcrumbs
-        items={breadcrumbs}
-        renderLink={(item, className) => (
-          <Link href={item.href ?? '/'} className={className}>
-            {item.label}
-          </Link>
-        )}
-      />
-
-      <div className={styles.pdpLayout}>
-        <ProductGallery productName={product.name} images={product.images} />
-        <ProductInformation product={product} />
-      </div>
-
-      <Divider />
-
-      <RelatedProducts products={relatedProducts} />
-    </Stack>
+    <ProductDetailLayout
+      breadcrumbs={breadcrumbs}
+      gallery={<ProductGallery productName={product.name} images={product.images} />}
+      information={<ProductInformation product={product} />}
+      relatedProducts={<RelatedProducts products={relatedProducts} />}
+    />
   );
 }

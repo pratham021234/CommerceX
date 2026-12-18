@@ -8,5 +8,6 @@ This section establishes the coding, architectural, quality, and collaboration s
 - [Design System](design-system.md) — Shared CSS custom-property tokens, Storefront/Operations themes, WCAG 2.2 AA UI primitives in `@commercex/ui`, and component usage rules.
 - [Storefront Homepage Architecture](storefront-homepage.md) — Homepage section hierarchy, reusable storefront components, demo asset provenance, responsive rules, and future integration points.
 - [Storefront Catalogue & Product Discovery](storefront-catalogue.md) — Typed demo catalogue model, minor-unit price filtering, URL search state, gallery/variant PDP presentation, and test strategy.
+- [Storefront Product Detail Experience](storefront-product-detail.md) — PDP layout architecture, gallery and modal lightbox, variant validation, expandable details accordion, and size guide boundaries.
 - [Git Workflow & Commit Standards](git-workflow.md) — Branch naming, PowerShell commands, Conventional Commits, conflict resolution, and PR lifecycle.
 - [GitHub Repository Settings Guide](github-repository-settings.md) — Recommended branch protection, merge rules, and least-privilege Actions settings (configured manually in GitHub UI).

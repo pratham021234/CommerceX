@@ -306,10 +306,60 @@
   overflow: hidden;
 }
 
-.galleryCaptionBar {
+.galleryMainTrigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.galleryEnlargeTag {
+  position: absolute;
+  inset-block-end: var(--cx-space-3);
+  inset-inline-end: var(--cx-space-3);
+  padding: var(--cx-space-1) var(--cx-space-3);
+  border-radius: var(--cx-radius-pill);
+  background-color: rgb(28 25 23 / 0.84);
+  color: var(--cx-color-primary-contrast);
+  font-size: var(--cx-text-label-size);
+  font-weight: var(--cx-weight-medium);
+}
+
+.galleryControlsBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cx-space-3);
   padding: var(--cx-space-2) var(--cx-space-3);
   background-color: var(--cx-color-surface-elevated);
   border-radius: var(--cx-radius-sm);
+}
+
+.lightboxBody {
+  display: grid;
+  gap: var(--cx-space-3);
+}
+
+.lightboxFrame {
+  background-color: var(--cx-color-surface-elevated);
+  border-radius: var(--cx-radius-md);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightboxImage {
+  width: 100%;
+  height: auto;
+  max-height: 60vh;
+  object-fit: contain;
+  display: block;
 }
 
 .thumbnailList {
@@ -353,6 +403,14 @@
   gap: var(--cx-space-2);
 }
 
+.variantLabelRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cx-space-2);
+}
+
 .variantChips {
   display: flex;
   flex-wrap: wrap;
@@ -362,7 +420,8 @@
 .colorOptionButton,
 .colorOptionButtonSelected,
 .sizeOptionButton,
-.sizeOptionButtonSelected {
+.sizeOptionButtonSelected,
+.variantOptionUnavailable {
   display: inline-flex;
   align-items: center;
   gap: var(--cx-space-2);
@@ -375,6 +434,69 @@
   font-family: var(--cx-font-sans);
   font-size: var(--cx-text-sm-size);
   cursor: pointer;
+}
+
+.variantOptionUnavailable {
+  background-color: var(--cx-color-surface-elevated);
+  border-style: dashed;
+  color: var(--cx-color-text-muted);
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.unavailableSuffix {
+  font-size: var(--cx-text-label-size);
+  color: var(--cx-color-text-muted);
+}
+
+.accordionRoot {
+  display: grid;
+  border-top: var(--cx-border-width-thin) solid var(--cx-color-border);
+}
+
+.accordionItem {
+  border-bottom: var(--cx-border-width-thin) solid var(--cx-color-border);
+}
+
+.accordionHeading {
+  margin: 0;
+}
+
+.accordionTrigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cx-space-3);
+  padding: var(--cx-space-4) 0;
+  border: 0;
+  background: transparent;
+  color: var(--cx-color-text-primary);
+  font-family: var(--cx-font-sans);
+  font-size: var(--cx-text-body-size);
+  font-weight: var(--cx-weight-semibold);
+  text-align: start;
+  cursor: pointer;
+}
+
+.accordionTrigger:hover {
+  color: var(--cx-color-accent);
+}
+
+.accordionIcon {
+  font-size: var(--cx-text-h4-size);
+  line-height: 1;
+}
+
+.accordionPanel {
+  padding-block-end: var(--cx-space-5);
+}
+
+.careList {
+  margin: 0;
+  padding-inline-start: var(--cx-space-5);
+  display: grid;
+  gap: var(--cx-space-1);
 }
 
 .colorOptionButtonSelected,

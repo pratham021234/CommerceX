@@ -1,9 +1,10 @@
-import { Divider, Heading, Inline, Stack, Surface, Text } from '@commercex/ui';
+import { Badge, Divider, Heading, Inline, Stack, Text } from '@commercex/ui';
 import Link from 'next/link';
 import type { DemoProduct } from '../../data/catalogue';
 import { getCategoryDisplayName } from '../../lib/catalogue';
 import styles from './Catalogue.module.css';
 import { ProductBadge } from './ProductBadge';
+import { ProductDetailsAccordion } from './ProductDetailsAccordion';
 import { ProductPrice } from './ProductPrice';
 import { ProductVariantSelector } from './ProductVariantSelector';
 
@@ -22,6 +23,11 @@ export function ProductInformation({ product }: ProductInformationProps) {
             {categoryName}
           </Link>
           <ProductBadge label={product.badge ?? 'Illustrative Item'} />
+          {product.skuReference ? (
+            <Badge tone="neutral" size="sm">
+              Ref: {product.skuReference}
+            </Badge>
+          ) : null}
         </Inline>
 
         <Heading level={1} size="h1">
@@ -38,25 +44,22 @@ export function ProductInformation({ product }: ProductInformationProps) {
 
       <Divider />
 
-      <Text variant="body">{product.description}</Text>
+      <ProductVariantSelector
+        productName={product.name}
+        colors={product.colors}
+        sizes={product.sizes}
+        unavailableColorIds={product.unavailableColorIds}
+        unavailableSizes={product.unavailableSizes}
+      />
 
-      <ProductVariantSelector colors={product.colors} sizes={product.sizes} />
-
-      <Surface variant="outlined" padding="md">
-        <Stack gap="sm">
-          <Heading level={3} size="h4">
-            Product Specifications
-          </Heading>
-          <dl className={styles.attributeList}>
-            {product.attributes.map((attribute) => (
-              <div key={attribute.label} className={styles.attributeRow}>
-                <dt className={styles.attributeTerm}>{attribute.label}</dt>
-                <dd className={styles.attributeDetail}>{attribute.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </Stack>
-      </Surface>
+      <ProductDetailsAccordion
+        description={product.description}
+        categoryName={categoryName}
+        productType={product.productType}
+        skuReference={product.skuReference}
+        materialsAndCare={product.materialsAndCare}
+        attributes={product.attributes}
+      />
     </div>
   );
 }

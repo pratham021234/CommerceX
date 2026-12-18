@@ -6,10 +6,13 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import {
   CatalogueExplorer,
   ProductCard,
+  ProductDetailsAccordion,
   ProductGallery,
   ProductGrid,
   ProductInformation,
+  ProductLightbox,
   RelatedProducts,
+  SizeGuideDialog,
 } from '../src/components/catalogue';
 import { DEMO_CATEGORIES, DEMO_PRODUCTS, type DemoProduct } from '../src/data/catalogue';
 import {
@@ -17,8 +20,11 @@ import {
   formatMinorUnitsUsd,
   formatSamplePrice,
   getCategoryBySlug,
+  getDefaultAvailableColorId,
+  getDefaultAvailableSize,
   getProductBySlug,
   getRelatedProducts,
+  isVariantOptionUnavailable,
   matchesPriceBand,
   normalizeSearchQuery,
   paginateCatalogueProducts,
@@ -28,6 +34,9 @@ import {
   selectVariantSize,
   serializeCatalogueSearchParams,
   sortCatalogueProducts,
+  stepGalleryImageIndex,
+  toggleAccordionSection,
+  validateVariantSelection,
   type CatalogueQueryState,
 } from '../src/lib/catalogue';
 
@@ -259,13 +268,146 @@ void describe('@commercex/storefront catalogue & discovery', () => {
     );
     assert.match(galleryHtml, /aria-pressed="true"/);
     assert.match(galleryHtml, /View image 1 of 3/);
+    assert.match(galleryHtml, /aria-label="Previous image"/);
+    assert.match(galleryHtml, /aria-label="Next image"/);
 
     const infoHtml = renderToStaticMarkup(<ProductInformation product={product} />);
     assert.match(infoHtml, /<h1[^>]*>Brushed Wool Blend Overshirt<\/h1>/);
+    assert.match(infoHtml, /Ref: CX-APP-001/);
     assert.match(infoHtml, /Illustrative Variants Only/);
-    assert.match(infoHtml, /Product Specifications/);
+    assert.match(infoHtml, /Materials and care/);
+    assert.match(infoHtml, /Specifications/);
+    assert.match(infoHtml, /Purchasing Unavailable \(Demo Only\)/);
+    assert.match(infoHtml, /\(Unavailable\)/);
 
     const emptyRelatedHtml = renderToStaticMarkup(<RelatedProducts products={[]} />);
     assert.match(emptyRelatedHtml, /No Related Products Available/);
+  });
+
+  void it('handles gallery stepping, lightbox, single/empty gallery states, variant validation, accordion, and size guide eligibility', () => {
+    const firstProduct = DEMO_PRODUCTS[0];
+    const toteProduct = DEMO_PRODUCTS.find((p) => p.slug === 'heavyweight-canvas-tote');
+    assert.ok(firstProduct);
+    assert.ok(toteProduct);
+
+    // Circular gallery stepping for prev/next & arrow keys
+    assert.equal(stepGalleryImageIndex(0, 3, -1), 2);
+    assert.equal(stepGalleryImageIndex(2, 3, 1), 0);
+    assert.equal(stepGalleryImageIndex(0, 0, 1), 0);
+
+    // Empty & single-image gallery graceful rendering
+    const emptyGalleryHtml = renderToStaticMarkup(
+      <ProductGallery productName="Empty Product" images={[]} />,
+    );
+    assert.match(emptyGalleryHtml, /No Product Imagery Available/);
+
+    const singleGalleryHtml = renderToStaticMarkup(
+      <ProductGallery productName={firstProduct.name} images={[firstProduct.images[0]!]} />,
+    );
+    assert.match(singleGalleryHtml, /Image 1 of 1/);
+    assert.equal(singleGalleryHtml.includes('Previous image'), false);
+
+    // Lightbox open vs closed rendering
+    const closedLightbox = renderToStaticMarkup(
+      <ProductLightbox
+        open={false}
+        productName={firstProduct.name}
+        images={firstProduct.images}
+        activeIndex={0}
+        onSelectIndex={() => {}}
+        onClose={() => {}}
+      />,
+    );
+    assert.equal(closedLightbox, '');
+
+    const openLightbox = renderToStaticMarkup(
+      <ProductLightbox
+        open
+        productName={firstProduct.name}
+        images={firstProduct.images}
+        activeIndex={1}
+        onSelectIndex={() => {}}
+        onClose={() => {}}
+      />,
+    );
+    assert.match(openLightbox, /role="dialog"/);
+    assert.match(openLightbox, /aria-modal="true"/);
+    assert.match(openLightbox, /Image 2 of 3/);
+    assert.match(openLightbox, /Close Lightbox/);
+
+    // Unavailable options & required-option validation
+    assert.equal(isVariantOptionUnavailable('charcoal', firstProduct.unavailableColorIds), true);
+    assert.equal(isVariantOptionUnavailable('oatmeal', firstProduct.unavailableColorIds), false);
+    assert.equal(
+      getDefaultAvailableColorId(firstProduct.colors, firstProduct.unavailableColorIds),
+      'oatmeal',
+    );
+    assert.equal(getDefaultAvailableSize(['XL', 'L'], ['XL']), 'L');
+
+    const missingValidation = validateVariantSelection({
+      colors: firstProduct.colors,
+      sizes: firstProduct.sizes,
+      selectedColorId: undefined,
+      selectedSize: 'M',
+    });
+    assert.equal(missingValidation.isValid, false);
+    assert.deepEqual(missingValidation.missingOptions, ['color']);
+    assert.match(missingValidation.message ?? '', /color/);
+
+    const unavailableValidation = validateVariantSelection({
+      colors: firstProduct.colors,
+      sizes: firstProduct.sizes,
+      selectedColorId: 'charcoal',
+      selectedSize: 'M',
+      unavailableColorIds: firstProduct.unavailableColorIds,
+    });
+    assert.equal(unavailableValidation.isValid, false);
+    assert.deepEqual(unavailableValidation.unavailableOptions, ['color']);
+
+    // Size guide only renders when product has size options
+    const apparelSizeGuide = renderToStaticMarkup(
+      <SizeGuideDialog productName={firstProduct.name} sizes={firstProduct.sizes} />,
+    );
+    assert.match(apparelSizeGuide, /Size guide/);
+
+    const accessorySizeGuide = renderToStaticMarkup(
+      <SizeGuideDialog productName={toteProduct.name} sizes={toteProduct.sizes} />,
+    );
+    assert.equal(accessorySizeGuide, '');
+
+    // Accordion toggling and missing optional metadata resilience
+    assert.deepEqual(toggleAccordionSection(['details'], 'materials-care'), [
+      'details',
+      'materials-care',
+    ]);
+    assert.deepEqual(toggleAccordionSection(['details', 'specifications'], 'details'), [
+      'specifications',
+    ]);
+
+    const minimalProduct: DemoProduct = {
+      ...toteProduct,
+      skuReference: undefined,
+      materialsAndCare: undefined,
+      attributes: [],
+      sizes: [],
+    };
+    const minimalInfoHtml = renderToStaticMarkup(<ProductInformation product={minimalProduct} />);
+    assert.match(
+      minimalInfoHtml,
+      /Detailed care guidelines are not specified on this illustrative demo record/,
+    );
+    assert.equal(minimalInfoHtml.includes('Size guide'), false);
+
+    const accordionHtml = renderToStaticMarkup(
+      <ProductDetailsAccordion
+        description="Test description"
+        categoryName="Accessories"
+        productType="Bags & Carry"
+        attributes={[]}
+      />,
+    );
+    assert.match(accordionHtml, /aria-expanded="true"/);
+    assert.match(accordionHtml, /aria-expanded="false"/);
+    assert.match(accordionHtml, /aria-controls=/);
   });
 });

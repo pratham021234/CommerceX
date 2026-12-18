@@ -426,6 +426,43 @@ export function selectGalleryImageIndex(requestedIndex: number, totalImages: num
   return Math.min(Math.max(0, intIndex), totalImages - 1);
 }
 
+/**
+ * Steps circularly through product gallery images for previous/next and arrow-key navigation.
+ */
+export function stepGalleryImageIndex(
+  currentIndex: number,
+  totalImages: number,
+  delta: -1 | 1,
+): number {
+  if (totalImages <= 0) {
+    return 0;
+  }
+  const bounded = selectGalleryImageIndex(currentIndex, totalImages);
+  return (bounded + delta + totalImages) % totalImages;
+}
+
+export function isVariantOptionUnavailable(
+  optionId: string,
+  unavailableIds?: ReadonlyArray<string>,
+): boolean {
+  return Boolean(unavailableIds?.includes(optionId));
+}
+
+export function getDefaultAvailableColorId(
+  colors: ReadonlyArray<DemoColorVariant>,
+  unavailableColorIds?: ReadonlyArray<string>,
+): string | undefined {
+  const firstAvailable = colors.find((c) => !isVariantOptionUnavailable(c.id, unavailableColorIds));
+  return firstAvailable?.id;
+}
+
+export function getDefaultAvailableSize(
+  sizes: ReadonlyArray<string>,
+  unavailableSizes?: ReadonlyArray<string>,
+): string | undefined {
+  return sizes.find((s) => !isVariantOptionUnavailable(s, unavailableSizes));
+}
+
 export function selectVariantColor(
   colors: ReadonlyArray<DemoColorVariant>,
   requestedColorId?: string,
@@ -444,4 +481,90 @@ export function selectVariantSize(
     return undefined;
   }
   return sizes.find((s) => s === requestedSize) ?? sizes[0];
+}
+
+export interface VariantValidationInput {
+  readonly colors: ReadonlyArray<DemoColorVariant>;
+  readonly sizes: ReadonlyArray<string>;
+  readonly selectedColorId?: string;
+  readonly selectedSize?: string;
+  readonly unavailableColorIds?: ReadonlyArray<string>;
+  readonly unavailableSizes?: ReadonlyArray<string>;
+}
+
+export interface VariantValidationResult {
+  readonly isValid: boolean;
+  readonly missingOptions: ReadonlyArray<'color' | 'size'>;
+  readonly unavailableOptions: ReadonlyArray<'color' | 'size'>;
+  readonly message?: string;
+}
+
+/**
+ * Validates required illustrative variant selections and unavailable-option rules.
+ */
+export function validateVariantSelection({
+  colors,
+  sizes,
+  selectedColorId,
+  selectedSize,
+  unavailableColorIds,
+  unavailableSizes,
+}: VariantValidationInput): VariantValidationResult {
+  const missingOptions: Array<'color' | 'size'> = [];
+  const unavailableOptions: Array<'color' | 'size'> = [];
+
+  if (colors.length > 0) {
+    const matchedColor = colors.find((c) => c.id === selectedColorId);
+    if (!matchedColor) {
+      missingOptions.push('color');
+    } else if (isVariantOptionUnavailable(matchedColor.id, unavailableColorIds)) {
+      unavailableOptions.push('color');
+    }
+  }
+
+  if (sizes.length > 0) {
+    const matchedSize = sizes.find((s) => s === selectedSize);
+    if (!matchedSize) {
+      missingOptions.push('size');
+    } else if (isVariantOptionUnavailable(matchedSize, unavailableSizes)) {
+      unavailableOptions.push('size');
+    }
+  }
+
+  if (missingOptions.length > 0) {
+    const optionText = missingOptions.join(' and ');
+    return {
+      isValid: false,
+      missingOptions,
+      unavailableOptions,
+      message: `Please choose an illustrative ${optionText} option before previewing a configuration.`,
+    };
+  }
+
+  if (unavailableOptions.length > 0) {
+    return {
+      isValid: false,
+      missingOptions,
+      unavailableOptions,
+      message: 'One or more selected options are explicitly marked unavailable in this demo.',
+    };
+  }
+
+  return {
+    isValid: true,
+    missingOptions,
+    unavailableOptions,
+  };
+}
+
+/**
+ * Immutably toggles an open section ID inside ProductDetailsAccordion.
+ */
+export function toggleAccordionSection(
+  openIds: ReadonlyArray<string>,
+  sectionId: string,
+): ReadonlyArray<string> {
+  return openIds.includes(sectionId)
+    ? openIds.filter((id) => id !== sectionId)
+    : [...openIds, sectionId];
 }
