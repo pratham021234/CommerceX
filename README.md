@@ -53,32 +53,46 @@ See [Product Vision](documentation/01-product/product-vision.md) for detailed pe
 
 ## Planned Architecture (High-Level)
 
-CommerceX is structured as a modular monorepo separating deployable applications, shared domain/infrastructure packages, and operational tooling:
+CommerceX uses a **modular monolith** architecture structured inside a TypeScript monorepo separating three independent applications and pure shared packages:
 
-- **Presentation Layer (`apps/`):** Storefront web application and Commerce Operations Console.
-- **Application & API Layer (`apps/`, `packages/`):** REST API endpoints, request validation, authentication/authorization guards, rate limiting, and orchestration use cases.
-- **Domain Layer (`packages/`):** Framework-agnostic commerce domain modules (catalog, pricing, promotions, inventory, basket/cart, checkout, orders, customers) following SOLID and object-oriented domain design principles.
-- **Integration & Adapter Layer (`packages/`):** Port/adapter abstractions for persistence, caching, search indexing, and simulated payment, shipping, and tax providers.
-- **Infrastructure & Operations (`infrastructure/`, `scripts/`):** Local containerization, database migrations/seeding, observability setup, and CI/CD automation.
+- **Storefront (`apps/storefront`):** Customer-facing Next.js/React web application (discovery, search, PDP, wishlist, cart, checkout, customer account, orders/returns) communicating exclusively with `apps/api` over `/api/v1`.
+- **Operations Console (`apps/operations`):** Independent internal Next.js/React management application inspired by enterprise commerce workflows (not Salesforce Business Manager), communicating exclusively with `apps/api` under server-enforced RBAC.
+- **Commerce API & Workers (`apps/api`):** Fastify REST API host (`/api/v1`), application use cases, BullMQ background workers, Prisma/PostgreSQL persistence, Redis caching, and port adapters for simulated payment, shipping, tax, email, and search providers.
+- **Shared Packages (`packages/`):** Pure domain core (`packages/domain`), Zod API contracts (`packages/contracts`), minimal shared primitives (`packages/shared`), shared tooling config (`packages/config`), and deterministic test utilities (`packages/test-utils`).
 
-> Architectural blueprints and Architecture Decision Records (ADRs) will live in [documentation/02-architecture/](documentation/02-architecture/README.md) and [documentation/09-architecture-decisions/](documentation/09-architecture-decisions/README.md).
+### Architecture Blueprints & ADRs
+
+- [Architecture Documentation Index](documentation/02-architecture/README.md)
+  - [System Architecture](documentation/02-architecture/system-architecture.md)
+  - [Domain Architecture](documentation/02-architecture/domain-architecture.md)
+  - [Package Boundaries & Dependency Matrix](documentation/02-architecture/package-boundaries.md)
+  - [Data Architecture](documentation/02-architecture/data-architecture.md)
+  - [API Architecture](documentation/02-architecture/api-architecture.md)
+  - [Integration & Background Processing](documentation/02-architecture/integration-architecture.md)
+  - [Security Architecture](documentation/02-architecture/security-architecture.md)
+  - [Caching & Performance](documentation/02-architecture/caching-and-performance.md)
+  - [Testing Architecture](documentation/02-architecture/testing-architecture.md)
+  - [Observability & Debugging](documentation/02-architecture/observability-architecture.md)
+- [SFCC vs. CommerceX Boundary](documentation/03-sfcc-concepts/commercex-vs-sfcc.md)
+- [Architecture Decision Records (ADRs 001–012)](documentation/09-architecture-decisions/README.md)
 
 ---
 
 ## Proposed Technology Stack (Not Yet Implemented)
 
-> **Status Note:** No application dependencies, frameworks, or runtime services have been installed or configured in Phase 0, Step 0.1. The stack below represents the proposed target architecture for upcoming phases.
+> **Status Note:** No application dependencies, frameworks, or runtime services have been installed or configured in Phase 0 (Steps 0.1–0.2). The stack below reflects the architectural decisions documented in [ADRs 001–012](documentation/09-architecture-decisions/README.md).
 
 | Layer | Proposed Technology |
 | :--- | :--- |
 | Language | TypeScript (strict mode) on Node.js LTS |
-| Monorepo & Tooling | Workspace package manager + task runner, ESLint, Prettier |
-| Frontend (Storefront & Ops Console) | React / Next.js (TypeScript) |
-| Backend API | Node.js REST API framework (Express / Fastify / NestJS — to be finalized via ADR) |
-| Persistence | PostgreSQL (relational transactional data) + Redis (sessions, caching, rate limiting) |
-| Testing | Vitest / Jest (unit, integration, contract), Playwright (E2E), k6 (performance) |
+| Monorepo & Tooling | Workspace package manager + ESLint, Prettier |
+| Frontend (Storefront & Ops Console) | Next.js, React, TypeScript, CSS Modules / SCSS |
+| Backend API & Validation | Fastify (`/api/v1` REST), Zod runtime schemas, OpenAPI, Pino structured logging |
+| Persistence | PostgreSQL (authoritative store + initial full-text search behind `SearchPort`), Prisma ORM, integer minor-unit money |
+| Caching & Background Jobs | Redis (non-authoritative cache & rate limiting) + BullMQ (outbox, reconciliation, reservation expiry) |
+| Testing | Vitest + `fastify.inject()` (unit, integration, contract, security), Playwright (E2E), k6 (performance) |
 | Containerization & CI/CD | Docker, Docker Compose, GitHub Actions |
-| API Testing & Docs | OpenAPI / Swagger, Postman collections |
+| API Testing & Docs | OpenAPI, Postman collections |
 
 ---
 
@@ -117,8 +131,8 @@ CommerceX plans a multi-layered testing pyramid organized under `tests/`:
 
 | Phase | Focus | Status |
 | :--- | :--- | :--- |
-| **Phase 0 — Foundation** | Repository structure, governance files, engineering standards, product vision, and documentation scaffolding | **In Progress (Step 0.1)** |
-| **Phase 1 — Architecture & Tooling** | Monorepo tooling, TypeScript configuration, ADRs, SFCC concept mapping, local infra setup | Planned |
+| **Phase 0 — Foundation & Architecture** | Repository structure, governance, standards, product vision, architecture blueprints, and ADRs | **In Progress (Step 0.2 Complete)** |
+| **Phase 1 — Workspace & Infrastructure Tooling** | Monorepo tooling, TypeScript configuration, local Docker/Postgres/Redis setup | Planned |
 | **Phase 2 — Core Domain & API** | Catalog, pricing, promotions, inventory, cart, checkout, and REST API foundation | Planned |
 | **Phase 3 — Storefront & Ops Console** | Customer storefront and Business Manager-inspired Operations Console | Planned |
 | **Phase 4 — Providers, Orders & Security** | Simulated payment/shipping/tax providers, order/return lifecycle, RBAC, and audit logging | Planned |
@@ -162,9 +176,9 @@ CommerceX/
 
 ## Current Project Status
 
-- **Phase:** Phase 0, Step 0.1 — Repository Foundation Established.
-- **Implemented:** Directory layout, governance files, root documentation, product vision, engineering standards, and Git initialization.
-- **Not Yet Implemented:** Application framework setup, package installation, backend API, database schema, storefront UI, Operations Console, and automated CI workflows.
+- **Phase:** Phase 0, Step 0.2 — Architecture and Technology Decisions Complete.
+- **Implemented:** Repository foundation (Step 0.1), full system/domain/package/data/API/integration/security/caching/testing/observability architecture specifications, SFCC-to-CommerceX boundary mapping, and ADRs 001–012.
+- **Not Yet Implemented:** Workspace initialization, package installation, backend API code, Prisma schema/migrations, storefront UI, Operations Console, Docker configuration, and automated CI workflows.
 
 ---
 
